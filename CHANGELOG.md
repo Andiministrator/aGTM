@@ -223,6 +223,17 @@ Removed data keys: `aGTM.d.session_ready`, `aGTM.d.consent_sent`.
 The full per-change rationale follows; it is long because it doubles as the design
 record. If you only want to know what to touch, the points above are it.
 
+### Fixed — Klaro: a purpose with several services counted as granted when they were declined
+
+`cc_klaro` 1.2: the purpose check read the whole list of a purpose's services instead of one
+service at a time (`s_p[p]` instead of `s_p[p][i]`). The lookup in Klaro's consent object then
+found nothing, and a purpose with two or more services was reported as granted although the
+visitor had declined every one of them. That opened every condition built on Klaro purposes:
+`gtmPurposes`, the sGTM Client's *Consent Purpose* for the user-ID cookie, and `uidc`.
+Conditions on Klaro services and purposes with a single service were not affected.
+Update `cmp/cc_klaro.min.js`; sGTM Client users re-import the Client template (the embedded
+copy is synced by the build). Test: `test/cmp/klaro.test.js`.
+
 ### Fixed — `init()` after `config()` no longer logs the error `e1`
 
 `init()` called `config()` unconditionally. On the documented order — `config()` first, then

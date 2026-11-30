@@ -867,6 +867,8 @@ This will replace the standard GTM URL (https://www.googletagmanager.com/gtm.js)
 In addition you need to set the GTM Container with the configuration option "gtm".
 Don't use the configuration option "gtmJS".
 
+The URL is used as given: aGTM only appends `?id=<container ID>&l=<dataLayer name>` (the parameter name follows "idParam"), plus "env" and, if set, `&uidc=`. So any path works, including the "Tag serving path" Google now shows in the "Google Tag Manager: Web Container" client, as long as the server behind it answers that path. Behind a reverse proxy that forwards a path prefix (e.g. `/rp/tp/gtm.js`), the sGTM client serving gtm.js must accept the prefix: in a test on 2026-11-29, Google's built-in Web Container client answered only `/gtm.js` without a prefix and returned 400 for the prefixed path.
+
 ### Loading the GTM code direct as Javascript (Base64-encoded)
 
 In case you have the output of your Google Tag Manager container stored in a database or somewhere else, you can use this option.
