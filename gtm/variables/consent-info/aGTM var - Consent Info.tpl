@@ -28,6 +28,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "SELECT",
     "name": "mode",
     "displayName": "Return Mode",
+    "help": "Consent Info: aGTM's consent object (aGTM.d.consent: hasResponse, purposes, services, vendors, …). Google Consent Mode: the signals last set by the \"aGTM - Consent Mode\" tag — all four ad/analytics signals \"denied\" until that tag has run, or if it is not used. All Data: both as {consent, cm}. Before aGTM has loaded, an empty object is returned.",
     "macrosInSelect": false,
     "selectItems": [
       {
@@ -49,6 +50,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "CHECKBOX",
     "name": "base64",
     "checkboxText": "Return it as Base64 String",
+    "help": "Returns the object as a JSON string encoded in Base64, e.g. to pass it in a URL parameter or a single text field.",
     "simpleValueType": true
   }
 ]

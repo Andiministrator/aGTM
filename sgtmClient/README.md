@@ -107,26 +107,12 @@ This documentationis structured like the sections from the sGTM Config Dialog an
 You'll need at least one entry for the GTM Container Setup.
 And if you set the Consent Check to "Yes" you'll need to select a CMP in Consent Check and at least one Consent Check Condition for the Google Tag Manager to fire.
 
-### Use different aGTM Setups using ID's
-
-If you use only one aGTM Client and one client-side GTM, you can leave this Section empty.
-The Client will claim every request than, does'nt matter if (or which) id is set in the url.
-
-Otherwise you could enter different GTM Container IDs that should be allowed to fire.
-Is the at least one "Allowed (a)GTM ID" is configured, no other ID will be allowed.
-**Attention!** If there is no ID configured, all possible IDs are allowed (the filter is deactivated in this case). That means, if you use a Query Parameter "id" as an GTM variable for the GTM Container ID, you can specify the GTM Container ID via URL, e.g. https://ssgtm.yourdomain.com/aGTM.js?id=GTM-XYZ123. But if the filter is inactive, every ID can be placed and someone could abuse the serverside GTM through that.
-
-The ID has not to be a GTM Container ID, you could use any string here as allowed ID.
-So you could configure different clients with different configuration options but with own (allowed) IDs.
-Or you could use it to load a normal container for the Live/Production Website and a configuration with environment string for the Staging Website.
-
 ### GTM Container Setup
 
 **"Fire only GTM container matching the ID in URL"** decides what the `?id=` parameter does
-to the table below — and it is a different question from the "Allowed IDs" filter above:
+to the table below:
 
-- **unchecked (default):** `?id=` is only *validated* against the allowed IDs. **Every**
-  container configured in the table is served. This is the setting you want when one
+- **unchecked (default):** `?id=` is ignored: every container configured in the table is served. This is the setting you want when one
   request should load several containers.
 - **checked:** `?id=` additionally *filters* the table — only the container whose ID matches
   is served. A request that carries no `?id=` at all then matches nothing and loads no
@@ -309,15 +295,15 @@ You'll find different configuration options here:
 
 #### Fire GTM dataLayer Event "aPageview"
 
-After the GTM Container and the aGTM library has loaded and the user has given consent (if configured), a DataLayer Event will be send with the name "aPageview".
+If ticked, aGTM pushes one dataLayer event `aPageview` per page load, directly after `aGTM_ready` when the first GTM container loads. It is not queued for consent: if a container with *Consent Check* = no loads before the decision, `aPageview` is pushed at that moment.
 
 #### Send Virtual Pageviews
 
 If ticked, aGTM sends virtual pageviews (as Event "vPageview") if the URL changes (HistoryChange), but the page doesn't reload.
 
-#### Fire GTM dataLayer Events "DOMloaded" and "PAGEready"
+#### Fire GTM dataLayer Events "aDOMready" and "aPAGEready"
 
-If this is ticked. aGTM will automatically fire dataLayer Events for DOMloaded and PAGEready.
+If ticked, aGTM pushes the dataLayer events `aDOMready` (DOM content loaded) and `aPAGEready` (page fully loaded), once per page each. Like other aGTM events they wait for consent: they are queued until the consent check passes.
 
 #### Capture JavaScript errors as "exception" events
 
@@ -435,7 +421,7 @@ Controls when the user ID cookie is set:
 | Value | Behaviour |
 |---|---|
 | `always` | Cookie is set on every request **once a `C.*` id exists** — i.e. regardless of the consent state, but not before the id has been minted |
-| `never` | No `Set-Cookie` header is ever sent, not even to delete one; the fingerprint-based ID is used |
+| `never` | The Client writes no user ID cookie; the fingerprint-based ID is used. Its only `Set-Cookie` is a deletion: when a visitor has objected (`aGTMoptout` cookie or `?aGTMoptout` in the page URL), a user ID cookie the request still carries, e.g. from an earlier mode, is removed (F-263) |
 | `consent` | Cookie is only set or refreshed when the consent **on record** in the Session API grants the required services (a real CMP answer, not the auto-denial block). No record, a Session API outage or an answer without a decision neither refresh nor delete an existing cookie — it keeps its id and runs out unless consent is confirmed; the consent POST confirms it on the first page after the record expired, as long as the consent store is live — with the store off, encrypted or cross-site-blocked, cookies minted earlier run out (since v1.5, F-277). Exception: with **no** requirement filled in, an existing cookie is still refreshed as before (F-165). A withdrawal on record stops the refresh and — with *Delete Cookie if Consent is denied* — deletes the cookie on `/aGTM.js` too, not only on the consent POST |
 
 > **A stored consent is only handed to a visitor whose uid is cookie-bound (since v1.5).**
@@ -523,7 +509,7 @@ If checked, a fingerprint-based user ID `F{lim}1{lim}{tenant}{lim}{hash}.{date}`
 
 #### Consent Service / Purpose / Vendor
 
-The consent requirement for the user-ID cookie: the service, purpose or vendor that must be granted before the Client creates the stable `C.*` cookie id (promote or local mint) — in every cookie mode except `never`, where the fields are hidden. Mirrors the GTM Container Setup consent check logic.
+The consent requirement for the user-ID cookie: the service, purpose or vendor that must be granted before the Client creates the stable `C.*` cookie id (promote or local mint) — in every cookie mode except `never`, where the fields are hidden. Unlike the Consent Check Conditions (AND, comma-separated lists), each field takes one literal name, and the requirement is granted when any filled field matches (OR).
 
 **Fill in at least one.** With all three empty, **no user-ID cookie is created** (since v1.5, F-165). Without a requirement the Client cannot tell a rejection from an approval: most CMPs still report their essential services after "deny all" (CCM19, measured: six "technically necessary" services), and the old default turned exactly that into a 365-day cookie. When the empty requirement blocks a cookie, the consent POST answers with the header `x-agtm-uid-cookie: no-consent-requirement` (visible in the browser's network tab; with *debug* on, also a log line). Deliberately no warn line: the same visitor re-sends the decision on every page view, and a per-request warning would be one log line per page view.
 
@@ -537,7 +523,7 @@ Deliberate opt-out of the rule above: with this ticked and all three fields empt
 
 #### Debug Suffix
 
-An optional suffix appended to the `/aGTM.js` path for debug/staging variants. Useful for testing different configurations without affecting production traffic.
+Appended as `_<suffix>` to the server-side fingerprint ID (`F.*`) — only there, never to a cookie ID. Every visitor without a cookie then gets a different Session API key, i.e. a fresh session separate from the records without the suffix. For tests on a staging container; leave it empty in production.
 
 ---
 

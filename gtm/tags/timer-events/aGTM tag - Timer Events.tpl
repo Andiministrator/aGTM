@@ -39,7 +39,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Seconds",
         "name": "seconds",
         "type": "TEXT",
-        "valueHint": "Enter the Seconds ro wait for firing the event. You can use a point to separate the Milliseconds. E.g. 0.2 would mean 200 Milliseconds.",
+        "valueHint": "Seconds after the tag fired, e.g. 5 or 0.2 (= 200 ms).",
         "valueValidators": [
           {
             "type": "NON_EMPTY"
@@ -51,7 +51,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Repeat",
         "name": "repeat",
         "type": "TEXT",
-        "valueHint": "How many times should this Timer be repeated? Use 0 for unlimited repeatings.",
+        "valueHint": "Total number of events (1 = once). 0 = unlimited.",
         "valueValidators": [
           {
             "type": "NON_EMPTY"
@@ -63,7 +63,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Event Name",
         "name": "eventname",
         "type": "TEXT",
-        "valueHint": "The Event Name for the dataLayer. You can you the placeholder [s] if you want to add the seconds",
+        "valueHint": "dataLayer event name. [s] is replaced by the elapsed seconds, e.g. timer_[s] → timer_5, timer_10, …",
         "valueValidators": [
           {
             "type": "NON_EMPTY"
@@ -73,12 +73,12 @@ ___TEMPLATE_PARAMETERS___
             "args": [
               "\\w[\\w\\d_\\.\\[\\]-]*"
             ],
-            "errorMessage": "The Event Name has to start with a letter and can contain letters, digits, the placeholder [s] and these characters: .-_"
+            "errorMessage": "Use letters, digits and . - _ only (plus the placeholder [s])."
           }
         ]
       }
     ],
-    "help": "Enter the seconds (comma-separated) when a Timer Event should be fired."
+    "help": "One row per timer. The timer starts when this tag fires. Seconds: delay of the (first) event, one number only (0.5 = 500 ms). Repeat: how many events this timer sends in total (1 = once, 3 = after 5 s, 10 s and 15 s for Seconds = 5; 0 = endless). For several different delays add several rows."
   },
   {
     "type": "SIMPLE_TABLE",
@@ -98,12 +98,13 @@ ___TEMPLATE_PARAMETERS___
         "type": "TEXT"
       }
     ],
-    "help": "\u003cstrong\u003eAttention!\u003c/strong\u003e The parameters are set at the time the tag is triggered, not when the actual text copy event occurs."
+    "help": "Extra fields added to every timer event. Attention: the values are resolved when this tag fires (when the timers start), not when each timer event is sent."
   },
   {
     "type": "CHECKBOX",
     "name": "ua_event",
     "checkboxText": "Add event_category, event_action and event_label",
+    "help": "Adds the legacy Universal Analytics fields event_category (\"User Experience\"), event_action (= event name) and event_label (= \"<seconds>s x <repeat>\", e.g. \"5s x 3\"). Not needed for GA4.",
     "simpleValueType": true
   }
 ]

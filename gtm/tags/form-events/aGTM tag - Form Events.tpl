@@ -33,6 +33,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "submitevent",
     "displayName": "Event Name for Form Submit",
+    "help": "Event name when a form is submitted (the browser's submit event; a form sent purely by script without that event is not seen). Carries form_id, form_name, form_destination, form_length, class, target.",
     "simpleValueType": true,
     "valueValidators": [
       {
@@ -45,6 +46,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "clickevent",
     "displayName": "Event Name, if a user clicks into a form",
+    "help": "Event name when a visitor enters a form field (input, textarea or select receives focus). Carries form_id, form_name, form_class, form_destination, form_length, form_clicks, field_id, field_name, field_type, field_position.",
     "simpleValueType": true,
     "defaultValue": "form_click",
     "valueValidators": [
@@ -57,6 +59,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "maxclicks",
     "displayName": "Maximum of form field clicks",
+    "help": "How many form_click events are sent per form and page. Each time a field of the form receives focus (mouse click or keyboard) counts as one. Default 1 = only the first interaction per form. Forms without id, name and action share one counter.",
     "simpleValueType": true,
     "valueValidators": [
       {
@@ -83,12 +86,13 @@ ___TEMPLATE_PARAMETERS___
         "type": "TEXT"
       }
     ],
-    "help": "\u003cstrong\u003eAttention!\u003c/strong\u003e The parameters are set at the time the tag is triggered, not when the actual text copy event occurs."
+    "help": "Extra fields added to every form event. Attention: the values are resolved when this tag fires (e.g. on page load), not when the form is used."
   },
   {
     "type": "CHECKBOX",
     "name": "ua_event",
     "checkboxText": "Add event_category, event_action and event_label",
+    "help": "Adds the legacy Universal Analytics fields event_category (\"User Experience\"), event_action (= event name) and event_label (= the form destination, i.e. its action URL). Not needed for GA4.",
     "simpleValueType": true
   }
 ]

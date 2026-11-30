@@ -70,13 +70,14 @@ ___TEMPLATE_PARAMETERS___
     "name": "eventprefix",
     "displayName": "Event Prefix",
     "simpleValueType": true,
-    "help": "To mark the iFrame Events, you can add a Prefix to the Event Name. Leave it blank, if not needed.",
+    "help": "Text put in front of the event name of forwarded iFrame events. It is only applied if \"Add the Prefix to ALL Events\" is checked, or to events matched by an \"Add Prefix\" row in the Event Filter below. Must not start with aGTM or gtm.",
     "defaultValue": "iframe_"
   },
   {
     "type": "CHECKBOX",
     "name": "addprefixtoall",
     "checkboxText": "Add the Prefix to ALL Events",
+    "help": "Put the Event Prefix in front of every forwarded event. When checked, \"Add Prefix\" rows in the Event Filter are ignored.",
     "simpleValueType": true
   },
   {
@@ -105,7 +106,7 @@ ___TEMPLATE_PARAMETERS___
             }
           ],
           "simpleValueType": true,
-          "help": "If you use one or more include filters, no event will be sent unless it matches an include filter. Include filters are processed before exclude filters. Prefix filters are processed last."
+          "help": "Include: if at least one include row exists, only matching events are forwarded. Exclude: matching events are dropped. Add Prefix: the Event Prefix is put in front of matching events (ignored when \"Add the Prefix to ALL Events\" is checked). Order: include, then exclude, then prefix. Without \"Is RegEx?\" the pattern must equal the event name exactly; with it, the pattern is a case-insensitive regular expression that matches anywhere in the name (use ^…$ for an exact match)."
         },
         "isUnique": false
       },
@@ -154,7 +155,7 @@ ___TEMPLATE_PARAMETERS___
         "isUnique": true
       }
     ],
-    "help": "Enter the names of dataLayer variables, that should be used"
+    "help": "Names of dataLayer variables of THIS (top) page whose current values are added to every forwarded iFrame event. The values are read when this tag fires. A field of the same name sent by the iFrame overwrites them. \"event\" and control fields (starting with _ or gtm.) are ignored."
   },
   {
     "type": "SIMPLE_TABLE",
@@ -174,7 +175,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "TEXT"
       }
     ],
-    "help": "This parameter will overwrite existing event parameters."
+    "help": "Fixed fields added to every forwarded event; they overwrite fields of the same name sent by the iFrame. \"event\" and control fields (starting with _ or gtm.) cannot be set here."
   }
 ]
 

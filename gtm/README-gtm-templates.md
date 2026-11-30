@@ -84,7 +84,7 @@ placeholder row in *Configure GTM Container*, every field is on its template def
 | Field | Value in the file | Why |
 |---|---|---|
 | *Fire GTM dataLayer Event "aPageview"* (`aPageview`) | on | the web container's tags fire on `aPageview` |
-| *Fire GTM dataLayer Events "DOMloaded" and "PAGEready"* (`dlStateEvents`) | on | the event tags (forms, scroll, copy, click) fire on `aPAGEready` |
+| *Fire GTM dataLayer Events "aDOMready" and "aPAGEready"* (`dlStateEvents`) | on | the event tags (forms, scroll, copy, click) fire on `aPAGEready` |
 | *Tenant ID* (`tenant_id`) | `example` | required field. Without a Session API any short identifier works; with one it must match the tenant set up there (it is part of the API path and of the user-ID cookie) |
 
 Fill in:

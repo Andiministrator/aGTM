@@ -33,6 +33,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "eventname",
     "displayName": "Event Name",
+    "help": "dataLayer event name for a click on an element matching the Selector. The click is detected on mousedown. The event carries text, href, host, outbound, type, id, name, class, parentID, parentClass, src, target, tagName, html and action: \"click\".",
     "simpleValueType": true,
     "valueValidators": [
       {
@@ -45,6 +46,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "selector",
     "displayName": "Selector",
+    "help": "CSS selector of the elements to track, e.g. a (all links) or a, button. Elements added to the page later are tracked too, as long as the selector is a plain tag name or the element is inside a newly added block.",
     "simpleValueType": true,
     "defaultValue": "a",
     "valueValidators": [
@@ -57,6 +59,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "downloadevent",
     "displayName": "Event Name, if the clicked object is a (download) file.",
+    "help": "Event name used when the link points to a file (pdf, doc(x), xls(x), ppt(x), csv, txt, rtf, zip, rar, 7z, gz, exe, images, audio, video, …; lower-case extensions only). The event additionally carries file_name and file_extension. This name wins over the outbound event name. Leave empty to send file clicks with the normal Event Name.",
     "simpleValueType": true,
     "defaultValue": "file_download"
   },
@@ -71,12 +74,13 @@ ___TEMPLATE_PARAMETERS___
         "name": "cross_domains",
         "displayName": "Cross Domains",
         "simpleValueType": true,
-        "help": "Enter the internal Domains, that are no Outbound Domains. Comma-separated"
+        "help": "Comma-separated list of your own domains whose links should NOT count as outbound (e.g. example.com,example-shop.de). The current page's hostname is always added automatically. Spaces and other characters are removed."
       },
       {
         "type": "SELECT",
         "name": "cross_matching",
         "displayName": "CrossDomain Matching",
+        "help": "How links are compared with the list above. Domain Level (default): only the last two parts of the hostname count, so shop.example.com and www.example.com are both internal for example.com. Caution: for two-part endings such as .co.uk every *.co.uk site would count as internal — use Hostname Level there. Hostname Level: the full hostname must match an entry exactly.",
         "macrosInSelect": true,
         "selectItems": [
           {
@@ -95,6 +99,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "TEXT",
         "name": "outbound_event",
         "displayName": "Event Name for Outbound Clicks",
+        "help": "Event name for clicks on links (<a>) that lead to a domain not covered by Cross Domains. Leave empty to use the normal Event Name for these clicks too; the event then still carries outbound: 1.",
         "simpleValueType": true,
         "defaultValue": "click_outbound",
         "valueHint": "click_outbound"
@@ -110,13 +115,14 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "CHECKBOX",
         "name": "usecontact",
-        "checkboxText": "Use a different Event Name, if the clicked object is an email address or a phone number.",
+        "checkboxText": "Use a separate event name for email and phone clicks",
         "simpleValueType": true
       },
       {
         "type": "TEXT",
         "name": "contactprefix",
-        "displayName": "Prefix, if the string is an email address or a phone number",
+        "displayName": "Prefix for email/phone click events",
+        "help": "The event is named prefix + \"email\" or prefix + \"phone\", e.g. contact_email. A click counts as email/phone when the link starts with mailto: / tel: or the link text looks like an email address or phone number. The Copy Events tag uses the same default names — give one of them another prefix, or tell them apart by action (\"click\" / \"copy\").",
         "simpleValueType": true,
         "defaultValue": "contact_"
       },
@@ -154,7 +160,7 @@ ___TEMPLATE_PARAMETERS___
             "isUnique": false
           }
         ],
-        "help": "Enter string pattern to exclude text. Text that fits the pattern is blurred out."
+        "help": "Masks text in the href and text fields of every click event (not only email/phone clicks). Each row replaces matches of the pattern with the Replacement Text. Without \"RegEx?\" only the first exact, case-sensitive occurrence is replaced; with \"RegEx?\" the pattern is a regular expression and all matches are replaced, case-insensitively. Note: the html field (the element's HTML, max. 512 chars) is NOT filtered."
       }
     ]
   },
@@ -169,7 +175,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "fire_double_events",
         "checkboxText": "Double Events active",
         "simpleValueType": true,
-        "help": "If a link is a File Download or an EMail/Phone Click and at the same time an Outbound Link, fire both events."
+        "help": "If a link is both a file download (or an email/phone click with the option above enabled) and an outbound link, send two events: first the download/contact event, then the outbound event. Requires an Outbound event name."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -189,12 +195,13 @@ ___TEMPLATE_PARAMETERS___
             "type": "TEXT"
           }
         ],
-        "help": "\u003cstrong\u003eAttention!\u003c/strong\u003e The parameters are set at the time the tag is triggered, not when the actual text copy event occurs."
+        "help": "Extra fields added to every click event. Attention: the values are resolved when this tag fires (e.g. on page load), not at the moment of the click — a variable that changes later keeps its old value."
       },
       {
         "type": "CHECKBOX",
         "name": "ua_event",
         "checkboxText": "Add event_category, event_action and event_label",
+        "help": "Adds the legacy Universal Analytics fields event_category (\"User Experience\"), event_action (= event name) and event_label (= link text, after the Text Filter). Not needed for GA4.",
         "simpleValueType": true
       }
     ]

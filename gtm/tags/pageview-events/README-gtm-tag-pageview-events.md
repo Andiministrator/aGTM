@@ -27,7 +27,7 @@
 
 ## Introduction
 
-With this template, you can define when a Pageview event should be fired and specify what information it should include, such as browser or device data, page metadata like the Canonical or Robots tags, or even a bot detection. The template can also act as an event listener for `DOMready` and `PAGEready`, making it versatile for various tracking needs.
+With this template, you can define when a Pageview event should be fired and specify what information it should include, such as browser or device data, page metadata like the Canonical or Robots tags, or even a bot detection. The event is sent when the tag fires; to send it at DOM ready or page load, use a *DOM Ready* or *Window Loaded* trigger (see [When Should the Pageview Event Fire](#when-should-the-pageview-event-fire)).
 
 ---
 
@@ -44,11 +44,12 @@ With this template, you can define when a Pageview event should be fired and spe
 
 ### When Should the Pageview Event Fire
 - **Parameter**: `pv_fire`
-- **Options**:
-  - `early`: Fires the event as soon as possible.
-  - `dom`: Fires when the DOM is fully loaded.
-  - `page`: Fires after all page resources have loaded.
+- **Options**: `early` (As early as possible), `dom` (At DOMready), `page` (At PAGEready)
 - **Default**: `early`
+- **Current behaviour:** all three options send the event **immediately when the tag
+  fires** — `dom` and `page` do not wait for DOM ready or page load, and the event
+  keeps the Pageview Event Name. To send the event at DOM ready or page load, fire
+  the tag with a *DOM Ready* or *Window Loaded* trigger.
 
 ### Maximum Event Firings
 - **Parameter**: `max_fire`

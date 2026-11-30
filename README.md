@@ -194,7 +194,7 @@ To use it as normal, follow these steps:
      ,gtmServices: '' /* The service(s) that must be agreed to (comma-separated), e.g. 'Google Tag Manager' - only for a CMP that reports services (e.g. Usercentrics, Borlabs, CCM19); every condition that is set must match, so leave it empty for Cookiebot */
      ,gtmVendors: '' /* The vendor(s) that must be agreed to (comma-separated) - only for a CMP that reports vendors; leave it empty otherwise */
      ,gdl: 'dataLayer' /* Name of GTM dataLayer */
-     ,dlStateEvents: true /* Fire GTM dataLayer Events for DOMloaded and PAGEready */
+     ,dlStateEvents: true /* Fire GTM dataLayer Events aDOMready and aPAGEready */
      ,useListener: false /* Use an event listener to check the consent (true). If it is false, a timer will be used (default) to check the consent */
      ,consent_events: 'cmpEvent,cmpUpdate' /* string with consent events (comma-separated) for updating the consent (leave it blank you you don't know, what it is) */
    /* aGTM Config End */
@@ -308,7 +308,7 @@ Possible Values:
 
 ### dlStateEvents
 
-Fires GTM dataLayer Events for `DOMloaded` and `PAGEready`
+Fires the GTM dataLayer Events `aDOMready` (DOM content loaded) and `aPAGEready` (page fully loaded), once per page each; like other aGTM events they wait for consent
 
 - Type: boolean
 - Example: `true`

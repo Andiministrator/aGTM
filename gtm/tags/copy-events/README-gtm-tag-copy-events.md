@@ -68,7 +68,7 @@ The event name to be pushed to the `dataLayer` when a user copies text. Default 
 
 ### Contact Detection (`usecontact`)
 
-Checkbox to enable detection of whether the copied text is an email address or phone number. If enabled, a prefix will be added to the event name.
+Checkbox to enable detection of whether the copied text is an email address or phone number. If enabled and the copied text is an email address or phone number, the event is named prefix + `email` / prefix + `phone` (e.g. `contact_email`) instead of the Event Name.
 
 - **Prefix** (`contactprefix`): The prefix to use if the text is an email address or phone number. Default is `contact_`.
 

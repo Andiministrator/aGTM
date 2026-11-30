@@ -40,7 +40,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "gtm_id_match",
         "checkboxText": "Fire only GTM container matching the ID in URL",
         "simpleValueType": true,
-        "help": "If not checked, all of the following GTM Containers will be fired."
+        "help": "If checked, only the table row whose GTM Container ID equals the ?id= parameter of the /aGTM.js request is served. A request without ?id= then loads no container at all (warning in the container log). If not checked, all containers in the table are served, whatever ?id= says."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -131,7 +131,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Fire GTM dataLayer Event \"aPageview\"",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked. aGTM will automatically fire a dataLayer Event for aPageview."
+        "help": "If ticked, aGTM pushes one dataLayer event aPageview per page load, directly after aGTM_ready when the first GTM container loads. It is not queued for consent: if a container with Consent Check = no loads before the decision, aPageview is pushed at that moment."
       },
       {
         "type": "CHECKBOX",
@@ -139,7 +139,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Fire GTM dataLayer Event \"vPageview\" (deprecated)",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked. aGTM will automatically fire a dataLayer Event for vPageview."
+        "help": "Deprecated: fires the same one-time pageview event as aPageview under the older name vPageview. Keep it only for containers whose triggers still listen to vPageview; use aPageview otherwise. Send Virtual Pageviews also uses the event name vPageview (for URL changes), so with both ticked a vPageview trigger fires for both."
       },
       {
         "type": "CHECKBOX",
@@ -152,10 +152,10 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "CHECKBOX",
         "name": "dlStateEvents",
-        "checkboxText": "Fire GTM dataLayer Events \"DOMloaded\" and \"PAGEready\"",
+        "checkboxText": "Fire GTM dataLayer Events \"aDOMready\" and \"aPAGEready\"",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked. aGTM will automatically fire dataLayer Events for DOMloaded and PAGEready."
+        "help": "If ticked, aGTM pushes the dataLayer events \"aDOMready\" (DOM content loaded) and \"aPAGEready\" (page fully loaded), once per page each. Like other aGTM events they wait for consent: they are queued until the consent check passes. Leave it unticked if you use GTM's own DOM Ready / Window Loaded triggers."
       },
       {
         "type": "CHECKBOX",
@@ -184,6 +184,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "SELECT",
         "name": "cmp",
+        "help": "The consent tool (CMP) on your website. aGTM embeds the matching consent check into /aGTM.js; it reads the visitor's decision from the CMP and fills aGTM.d.consent (purposes / services / vendors). The Consent Check Conditions and the user ID cookie requirement are evaluated against these values. Cookiebot: choose \"Cookiebot\" for the classic Cookiebot script, \"Usercentrics v3 and newer Cookiebot\" for a banner that exposes the Usercentrics v3 API (__ucCmp). Not set / Custom: no built-in check - tick Custom CMP Check and supply your own code; without any consent check (here, custom or in the Pre-aGTM Init Script), containers with Consent Check = yes do not load.",
         "displayName": "Used CMP (Consent Tool)",
         "macrosInSelect": true,
         "selectItems": [
@@ -201,7 +202,7 @@ ___TEMPLATE_PARAMETERS___
           },
           {
             "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},aGTM.d.consent.req_ctr\u003daGTM.d.consent.req_ctr||0,aGTM.d.consent.blocked\u003d\"boolean\"\u003d\u003dtypeof aGTM.d.consent.blocked\u0026\u0026aGTM.d.consent.blocked,\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof Clickskeks||\"function\"!\u003dtypeof Clickskeks.getCurrentAllowedConfig)return!1;var e\u003dClickskeks.getCurrentAllowedConfig(),t\u003d[],o\u003d0;for(var a in e)e[a]\u0026\u0026t.push(a),o++;if(!o)return!1;aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\";var c\u003d\"Consent partially accepted\";return t.length?o\u003d\u003dt.length\u0026\u0026(c\u003d\"Consent full accepted\"):c\u003d\"Consent declined\",aGTM.d.consent.feedback\u003dc,aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
-            "displayValue": "Clickkeks"
+            "displayValue": "Clickskeks"
           },
           {
             "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"function\"!\u003dtypeof __cmp)return!1;var n\u003d__cmp(\"getCMPData\");if(\"object\"!\u003dtypeof n)return!1;if(\"boolean\"!\u003dtypeof n.consentExists||!n.consentExists)return!1;if(\"boolean\"!\u003dtypeof n.userChoiceExists||!n.userChoiceExists)return!1;if(\"object\"!\u003dtypeof n.purposeConsents||\"object\"!\u003dtypeof n.purposesList||\"object\"!\u003dtypeof n.purposeLI)return!1;if(\"object\"!\u003dtypeof n.vendorConsents||\"object\"!\u003dtypeof n.vendorsList||\"object\"!\u003dtypeof n.vendorLI)return!1;for(var s\u003d0,o\u003d0,t\u003d[],i\u003d[],r\u003d0;r\u003cn.purposesList.length;r++)o++,n.purposeConsents[n.purposesList[r].id]||n.purposeLI[n.purposesList[r].id]?(i.push(n.purposesList[r].id),t.push(\"string\"\u003d\u003dtypeof n.purposesList[r].name?n.purposesList[r].name.replace(/,/g,\"\"):n.purposesList[r].id)):0,n.purposeConsents[n.purposesList[r].id]\u0026\u0026s++;var p\u003d[],a\u003d[];for(r\u003d0;r\u003cn.vendorsList.length;r++)o++,n.vendorConsents[n.vendorsList[r].id]||n.vendorLI[n.vendorsList[r].id]?(a.push(n.vendorsList[r].id),p.push(\"string\"\u003d\u003dtypeof n.vendorsList[r].name?n.vendorsList[r].name.replace(/,/g,\"\"):n.vendorsList[r].id)):0,n.vendorConsents[n.vendorsList[r].id]\u0026\u0026s++;aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.purposeIDs\u003d\",\"+i.join(\",\")+\",\",aGTM.d.consent.vendors\u003d\",\"+p.join(\",\")+\",\",aGTM.d.consent.vendorIDs\u003d\",\"+a.join(\",\")+\",\";var d\u003d\"Consent available\";return o\u003d\u003ds?d\u003d\"Consent full accepted\":o\u0026\u0026!s?d\u003d\"Consent declined\":o\u0026\u0026s\u003co\u0026\u0026(d\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dd,\"string\"\u003d\u003dtypeof n.consentstring\u0026\u0026(aGTM.d.consent.consent_id\u003dn.consentstring),aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
@@ -294,6 +295,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "CHECKBOX",
         "name": "cmp_custom_active",
+        "help": "Only when Used CMP is \"Not set / Custom\": uses the code below as the consent check instead of a built-in one.",
         "checkboxText": "Custom CMP Check",
         "simpleValueType": true,
         "enablingConditions": [
@@ -307,6 +309,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "TEXT",
         "name": "cmp_custom_code",
+        "help": "JavaScript that defines aGTM.f.consent_check = function(action){...}. aGTM calls it with \"init\" and \"update\". It must fill aGTM.d.consent.purposes / services / vendors as comma-wrapped strings (e.g. \",analytics,\"), set aGTM.d.consent.hasResponse = true once the visitor has decided, and return true; return false while no decision is available. The default code is a placeholder that grants nothing, so containers with Consent Check = yes stay unloaded until you replace it. The code is inserted into /aGTM.js verbatim - a syntax error breaks the whole script.",
         "displayName": "Your Code for CMP Check",
         "simpleValueType": true,
         "defaultValue": "aGTM.f.consent_check \u003d aGTM.f.consent_check || function (action) { if (!aGTM.d.config) { aGTM.f.log(\u0027e2\u0027, null); return false; } if (typeof action!\u003d\u0027string\u0027 || (action!\u003d\u0027init\u0027\u0026\u0026action!\u003d\u0027update\u0027)) { aGTM.f.log(\u0027e3\u0027, {action:action}); return false; } aGTM.d.consent \u003d aGTM.d.consent || {}; if (action\u003d\u003d\u0027init\u0027 \u0026\u0026 aGTM.d.consent.hasResponse) return true; var purposes \u003d typeof aGTM.c.purposes\u003d\u003d\u0027string\u0027 ? \u0027,\u0027+aGTM.c.purposes+\u0027,\u0027 : \u0027\u0027; var services \u003d typeof aGTM.c.services\u003d\u003d\u0027string\u0027 ? \u0027,\u0027+aGTM.c.services+\u0027,\u0027 : \u0027\u0027; var vendors \u003d typeof aGTM.c.vendors\u003d\u003d\u0027string\u0027 ? \u0027,\u0027+aGTM.c.vendors+\u0027,\u0027 : \u0027\u0027; aGTM.d.consent.purposes \u003d purposes; aGTM.d.consent.services \u003d services; aGTM.d.consent.vendors \u003d vendors; aGTM.d.consent.feedback \u003d \u0027no valid check fct given, cfg used\u0027; aGTM.d.consent.hasResponse \u003d true; aGTM.f.log(\u0027m2\u0027, JSON.parse(JSON.stringify(aGTM.d.consent))); return true; };",
@@ -359,7 +362,7 @@ ___TEMPLATE_PARAMETERS___
         ],
         "newRowButtonText": "Add Consent Check",
         "notSetText": "EMPTY MEANS NO GTM: since v1.5 an empty table is fail-closed — with no condition here, aGTM loads no GTM at all. Add at least one condition, or tick the opt-out below if you deliberately want no consent gate.",
-        "help": "Defines what has to be granted before aGTM loads GTM.<br/><br/><b>Empty = no GTM (changed in v1.5).</b> With no row, aGTM loads no container at all. Up to v1.4 an empty table meant the opposite — the check passed for everybody and GTM loaded even after Deny all. If that is what you actually want, say so with the opt-out below; leaving the form blank no longer expresses it.<br/><br/><b>Type:</b> pick the one your CMP adapter actually fills — not every adapter fills all three (purposes only: cookiebot, onetrust, orestbida, shopify, clickskeks · services only: ccm19, shopware6, acris, perspectivefunnel · purposes+vendors: consentmanager, sourcepoint). A type your adapter never fills means GTM never loads at all.<br/><br/><b>Value:</b> the exact string the CMP emits (Cookiebot: the keys of <code>Cookiebot.consent</code>, e.g. statistics · CCM19: the embedding name from the CCM19 backend), not a free-text label. <b>Two very different jobs — pick deliberately.</b> If this table is meant to <i>gate</i> (no GTM unless the visitor agreed to something), then <b>do not name the essential/necessary category</b>: many CMPs report it even after Deny all, so the gate would stand open for everyone. If instead you deliberately load GTM as an <b>essential service</b> — regardless of what the visitor chooses, but only once a choice exists — then the non-selectable category is exactly the right entry. The table then means <i>wait for a decision</i> instead of <i>wait for a yes</i>.<br/><br/><b>One row per type.</b> For several requirements put them comma-separated into a single value; they are combined with AND. Up to v1.4 a second row of the same type silently overwrote the first, so the gate that ran was weaker than the one shown here. As of v1.5 the values are <b>merged</b>: an older configuration carrying such a pair now requires both, and the container log carries one <code>warn</code> line per affected type with the resulting value. That is <b>stricter</b> than before, so it is the first place to look if GTM stopped loading after the update; merge the rows into one and the line goes away. The Type column also refuses a new duplicate row. Rows that carry no requirement are refused with their own log line — a value that is not a string, a type outside the six known ones, or a row that adds nothing (empty, blank, or a repetition).<br/><br/><b>Scope — three states, and they are not symmetric:</b><br/>1. <b>Empty (default):</b> no GTM for anybody, on either path. The library refuses before the auto-denial fallback is ever reached.<br/>2. <b>Empty + the opt-out below:</b> GTM loads for everybody, and the auto-denial checkbox becomes powerless too — the granted result wins before it is consulted.<br/>3. <b>Filled:</b> this table gates the normal CMP path (a visitor who actually decided), while the auto-denial path is governed by the Load GTM even under server-side auto-denial checkbox. Only in this state are the two an AND over two different visitor populations.<br/><br/><b>Accept it like this:</b> click Deny all, then read <code>aGTM.d.consent.gtmConsent</code> in the browser console — it must be false."
+        "help": "Defines what has to be granted before aGTM loads GTM.<br/><br/>This table only decides whether GTM loads in the browser. It does not decide the user ID cookie - that requirement is set in Consent Service / Purpose / Vendor under Session &amp; User Data, with different rules (one name per field, OR).<br/><br/><b>Empty = no GTM (changed in v1.5).</b> With no row, aGTM loads no container at all. Up to v1.4 an empty table meant the opposite — the check passed for everybody and GTM loaded even after Deny all. If that is what you actually want, say so with the opt-out below; leaving the form blank no longer expresses it.<br/><br/><b>Type:</b> pick the one your CMP adapter actually fills — not every adapter fills all three (purposes only: cookiebot, onetrust, orestbida, shopify, clickskeks · services only: ccm19, shopware6, acris, perspectivefunnel · purposes+vendors: consentmanager, sourcepoint). A type your adapter never fills means GTM never loads at all.<br/><br/><b>Value:</b> the exact string the CMP emits (Cookiebot: the keys of <code>Cookiebot.consent</code>, e.g. statistics · CCM19: the embedding name from the CCM19 backend), not a free-text label. <b>Two very different jobs — pick deliberately.</b> If this table is meant to <i>gate</i> (no GTM unless the visitor agreed to something), then <b>do not name the essential/necessary category</b>: many CMPs report it even after Deny all, so the gate would stand open for everyone. If instead you deliberately load GTM as an <b>essential service</b> — regardless of what the visitor chooses, but only once a choice exists — then the non-selectable category is exactly the right entry. The table then means <i>wait for a decision</i> instead of <i>wait for a yes</i>.<br/><br/><b>One row per type.</b> For several requirements put them comma-separated into a single value; they are combined with AND. Up to v1.4 a second row of the same type silently overwrote the first, so the gate that ran was weaker than the one shown here. As of v1.5 the values are <b>merged</b>: an older configuration carrying such a pair now requires both, and the container log carries one <code>warn</code> line per affected type with the resulting value. That is <b>stricter</b> than before, so it is the first place to look if GTM stopped loading after the update; merge the rows into one and the line goes away. The Type column also refuses a new duplicate row. Rows that carry no requirement are refused with their own log line — a value that is not a string, a type outside the six known ones, or a row that adds nothing (empty, blank, or a repetition).<br/><br/><b>Scope — three states, and they are not symmetric:</b><br/>1. <b>Empty (default):</b> no GTM for anybody, on either path. The library refuses before the auto-denial fallback is ever reached.<br/>2. <b>Empty + the opt-out below:</b> GTM loads for everybody, and the auto-denial checkbox becomes powerless too — the granted result wins before it is consulted.<br/>3. <b>Filled:</b> this table gates the normal CMP path (a visitor who actually decided), while the auto-denial path is governed by the Load GTM even under server-side auto-denial checkbox. Only in this state are the two an AND over two different visitor populations.<br/><br/><b>Accept it like this:</b> click Deny all, then read <code>aGTM.d.consent.gtmConsent</code> in the browser console — it must be false."
       },
       {
         "type": "CHECKBOX",
@@ -386,11 +389,11 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "TEXT",
             "name": "consent_events",
-            "displayName": "Name(s) of Consent Event(s) in the dataLayer to update the Consent Data.",
+            "displayName": "Consent update events (fired via aGTM.f.fire)",
             "simpleValueType": true,
             "canBeEmptyString": true,
             "defaultValue": "",
-            "help": "Consent events (comma-separated) for updating the consent.\u003cbr /\u003e For more Information, read the \u003ca href\u003d\"https://github.com/Andiministrator/aGTM#updating-consent-information\"\u003eDocumentation Chapter Updating Consent Information\u003c/a\u003e.",
+            "help": "Comma-separated event names that make aGTM re-read the CMP (run the consent check again), e.g. cmpEvent,cmpUpdate. Only events that go through aGTM.f.fire() count — an event your CMP pushes directly into the dataLayer (dataLayer.push) is not seen here. With Enable Consent Store route on, the library also polls the CMP every 2 seconds, so this field is usually not needed. Optional attribute filter: cmpEvent[attr:value] triggers only when the event's attr equals value, cmpEvent[attr] when attr exists. For more information, read the documentation chapter Updating Consent Information.",
             "valueHint": "cmpEvent,cmpUpdate"
           }
         ]
@@ -466,6 +469,7 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "CHECKBOX",
             "name": "botCheckEnabled",
+            "help": "Turns the bot check on. Needs the API URL for Bot Check below. Costs one HTTP request to that service per /aGTM.js request - the visitor's response waits for it, up to 5 seconds. Bot Check Mode decides what happens to a detected bot. The ASN block list below works without this checkbox.",
             "checkboxText": "Enable Bot Check",
             "simpleValueType": true
           },
@@ -474,7 +478,7 @@ ___TEMPLATE_PARAMETERS___
             "name": "botCheck",
             "displayName": "API URL for Bot Check",
             "simpleValueType": true,
-            "help": "Optional \u003cb\u003eURL to check if a visitor is a bot\u003c/b\u003e. Leave empty to disable.\u003cbr /\u003e\u003cbr /\u003e\n\nIf set, a request will be sent to this URL with a \u003cb\u003eBase64-encoded JSON object\u003c/b\u003e:\u003cbr /\u003e\n\u003ccode\u003e{\"UserAgent\":\"\u0026lt;visitor user agent\u0026gt;\",\"ClientIP\":\"\u0026lt;visitor IP\u0026gt;\"}\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\nThe JSON object will be converted to URL-safe Base64 (base64url: + to -, / to _) and attached to the URL - your service must decode base64url accordingly.\u003cbr /\u003e\nExample URL structure for the field value \"https://api.example.com/botCheckService\" (no trailing slash - one is added automatically):\u003cbr /\u003e\n\u003ccode\u003ehttps://api.example.com/botCheckService/BASE64VALUEOFJSONOBJECT\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\n\n\u003cb\u003eExample request URL:\u003c/b\u003e\u003cbr /\u003e\n\u003ccode\u003ehttps://api.example.com/botCheckService/eyJVc2VyQWdlbnQiOiAiTW96aWxsYS8uLi4iLCAiQ2xpZW50SVAiOiAiODcuMTIxLjE5Mi42NCJ9\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\n\nThe service must respond with \u003ccode\u003eContent-Type: application/json\u003c/code\u003e and a JSON object containing an \u003cb\u003e\u003ccode\u003eisBot\u003c/code\u003e\u003c/b\u003e field (\u003ccode\u003etrue\u003c/code\u003e or \u003ccode\u003efalse\u003c/code\u003e).\u003cbr /\u003e\u003cbr /\u003e\n\n\u003cb\u003eThe HTTP status code is ignored\u003c/b\u003e - the body is read on any completed response. Services that signal the verdict through the status (e.g. \u003ccode\u003e403\u003c/code\u003e for a bot, \u003ccode\u003e200\u003c/code\u003e otherwise) therefore work as expected.\u003cbr /\u003e\u003cbr /\u003e\n\n\u003cb\u003eExample response:\u003c/b\u003e\u003cbr /\u003e\n\u003ccode\u003e{\"isBot\": false}\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\n\nIf \u003cb\u003e\u003ccode\u003eisBot\u003c/code\u003e \u003d true\u003c/b\u003e, the request will be aborted and the client-side GTM will \u003cb\u003enot\u003c/b\u003e be delivered.\u003cbr /\u003e\u003cbr /\u003e\n\n\u003cb\u003eOptional extra fields\u003c/b\u003e - if the response also carries \u003ccode\u003escore\u003c/code\u003e (number), \u003ccode\u003eband\u003c/code\u003e (string), \u003ccode\u003eprimarySignal\u003c/code\u003e (string) or \u003ccode\u003esignals\u003c/code\u003e (array of \u003ccode\u003e{type, category, score, confirmed}\u003c/code\u003e), they are passed to the browser as \u003ccode\u003eaGTM.d.bot\u003c/code\u003e for a non-blocked visitor. Use them in webGTM to \u003cb\u003emark\u003c/b\u003e borderline traffic (e.g. a traffic_type dimension); they never block on their own. Any other field, including each signal's \u003ccode\u003edetail\u003c/code\u003e object, is dropped and never reaches the page."
+            "help": "URL of your bot-check service. Used only when Enable Bot Check is ticked; with the checkbox on and this field empty, nothing is checked and the container log warns on every request.<br /><br />On every /aGTM.js request the Client sends a GET to this URL with a Base64-encoded JSON object: {\"UserAgent\":\"&lt;visitor user agent&gt;\",\"ClientIP\":\"&lt;visitor IP&gt;\"}, converted to URL-safe Base64 (base64url: + to -, / to _) and attached as the last path segment — your service must decode base64url accordingly. Enter the URL without a trailing slash; one is added automatically.<br /><br />Example: the field value https://api.example.com/botCheckService gives the request https://api.example.com/botCheckService/eyJVc2VyQWdlbnQiOiAiTW96aWxsYS8uLi4iLCAiQ2xpZW50SVAiOiAiODcuMTIxLjE5Mi42NCJ9<br /><br />The service must answer with a JSON body containing an isBot field (true or false), e.g. {\"isBot\": false}. The HTTP status code is ignored - the body is read on any completed response, so services that signal the verdict through the status (e.g. 403 for a bot, 200 otherwise) work as expected.<br /><br />The response to the visitor waits for this call, up to 5 seconds. If the service does not answer in time, fails, or returns no boolean isBot, the visitor is served normally (verdict band \"unknown\").<br /><br />What isBot: true does depends on Bot Check Mode: Block answers 403 and delivers no library (and therefore no GTM); Only mark delivers as usual.<br /><br />Optional extra fields - if the response also carries score (number), band (string), primarySignal (string) or signals (array of {type, category, score, confirmed}), they are passed to the browser as aGTM.d.bot for a non-blocked visitor. Use them in webGTM to mark borderline traffic (e.g. a traffic_type dimension); they never block on their own. Any other field, including each signal's detail object, is dropped and never reaches the page."
           },
           {
             "type": "SELECT",
@@ -500,7 +504,7 @@ ___TEMPLATE_PARAMETERS___
                 "type": "EQUALS"
               }
             ],
-            "help": "What happens when the bot check reports \u003ccode\u003eisBot: true\u003c/code\u003e.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eBlock\u003c/b\u003e (default) - the request is answered with 403 and no library is delivered. This is the intended protection.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eOnly mark\u003c/b\u003e - the verdict is passed to the browser as \u003ccode\u003eaGTM.d.bot\u003c/code\u003e, but nothing is blocked.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eWhy \u0026quot;only mark\u0026quot; exists:\u003c/b\u003e a blocked visitor is invisible - no library, no \u003ccode\u003eaGTM.d.bot\u003c/code\u003e, no way to tell a correctly blocked bot from a false positive. Run \u003cb\u003eonly mark\u003c/b\u003e first, count \u003ccode\u003eaGTM.d.bot.isBot \u003d\u003d\u003d true\u003c/code\u003e in webGTM for a while, and switch to \u003cb\u003eblock\u003c/b\u003e once you trust the rate. Recommended whenever you enable the bot check on an existing site.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eWhat \u0026quot;only mark\u0026quot; does to your data:\u003c/b\u003e a bot that would have been blocked now runs through the whole pipeline - fingerprint, session record, cookie, sources POST, GTM. That is bot traffic in your session store and in GA4 for the duration of the measurement. On a site where the check was never effective anyway this changes nothing; on one that has been blocking, weigh it.\u003cbr /\u003e\u003cbr /\u003e\nThe verdict carries the active mode as \u003ccode\u003eaGTM.d.bot.mode\u003c/code\u003e, and the aGTM Inspector raises a warning while \u0026quot;only mark\u0026quot; is on - otherwise a filter left switched off after a measurement stays invisible.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eHow to measure the mark phase:\u003c/b\u003e \u003ccode\u003eaGTM.d.bot\u003c/code\u003e is set while /aGTM.js executes, so the value is there for every visitor - but whatever carries it out to your analytics may not be. A webGTM variable is only read when a tag fires, tags need GTM, and GTM needs consent, so a consent-gated tag misses everyone who never answers the CMP (most non-human traffic) and the count becomes a false-positive detector for humans rather than a rate. A consent-free sender (a cookieless analytics call in the page, or a container with Consent Check \u003d no) sees all of them. Independent of that, the Client writes a \u003ccode\u003ewarn\u003c/code\u003e line for every bot it sees in mark mode - that log, or the filter service's own numbers, is complete either way."
+            "help": "What happens when the bot check reports isBot: true.<br /><br />Block (default) - the request is answered with 403 and no library is delivered. This is the intended protection. Block also answers 403 to every request for which no client IP can be determined (see Client IP Address); Only mark serves those.<br /><br />Only mark - the verdict is passed to the browser as aGTM.d.bot, but nothing is blocked.<br /><br />Why \"only mark\" exists: a blocked visitor is invisible - no library, no aGTM.d.bot, no way to tell a correctly blocked bot from a false positive. Run only mark first, count aGTM.d.bot.isBot === true in webGTM for a while, and switch to block once you trust the rate. Recommended whenever you enable the bot check on an existing site.<br /><br />What \"only mark\" does to your data: a bot that would have been blocked now runs through the whole pipeline - fingerprint, session record, cookie, sources POST, GTM. That is bot traffic in your session store and in GA4 for the duration of the measurement. On a site where the check was never effective anyway this changes nothing; on one that has been blocking, weigh it.<br /><br />The verdict carries the active mode as aGTM.d.bot.mode (only with Pass the verdict to the browser on). The aGTM Inspector lists it in its health check as a neutral note, not as a warning - so check the mode yourself after a measurement phase, a filter left on \"only mark\" is otherwise easy to miss.<br /><br />How to measure the mark phase: aGTM.d.bot is set while /aGTM.js executes, so the value is there for every visitor - but whatever carries it out to your analytics may not be. A webGTM variable is only read when a tag fires, tags need GTM, and GTM needs consent, so a consent-gated tag misses everyone who never answers the CMP (most non-human traffic) and the count becomes a false-positive detector for humans rather than a rate. A consent-free sender (a cookieless analytics call in the page, or a container with Consent Check = no) sees all of them. Independent of that, the Client writes a warn line for every bot it sees in mark mode - that log, or the filter service's own numbers, is complete either way."
           },
           {
             "type": "CHECKBOX",
@@ -530,13 +534,13 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "GROUP",
         "name": "ckSettings",
-        "displayName": "Consent-based GTM URL Parameter Handling",
+        "displayName": "⚠ No effect – do not use (see Consent Service under Session \u0026 User Data)",
         "groupStyle": "ZIPPY_OPEN_ON_PARAM",
         "subParams": [
           {
             "type": "PARAM_TABLE",
             "name": "ck_consent",
-            "displayName": "Consent-based GTM URL Parameter Handling",
+            "displayName": "Consent-based GTM URL Parameter Handling (no effect)",
             "paramTableColumns": [
               {
                 "param": {
@@ -574,7 +578,7 @@ ___TEMPLATE_PARAMETERS___
               }
             ],
             "newRowButtonText": "Add Consent Check",
-            "help": "\u003cp\u003e   Adds a \u003ccode\u003eck\u003c/code\u003e parameter to the GTM request URL (\u003ccode\u003egtm.js\u003c/code\u003e)    based on the user’s consent state. \u003c/p\u003e \u003cul\u003e   \u003cli\u003e\u003ccode\u003eck\u003d0\u003c/code\u003e → Feature inactive\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d1\u003c/code\u003e → Active, but no consent\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d2\u003c/code\u003e → Active, consent granted\u003c/li\u003e \u003c/ul\u003e \u003cp\u003e   Use this to pass consent information from your CMP to the client-side GTM (webGTM)    and the server-side GTM (sGTM). \u003c/p\u003e\n\u003cp\u003e⚠️ If multiple options are configured, all of them must be granted for the parameter value to switch to `2.\u003c/p\u003e\n\u003cp\u003e⚠️ \u003cb\u003eThis feature currently has no effect.\u003c/b\u003e The aGTM library does not read \u003ccode\u003eckPurposes\u003c/code\u003e/\u003ccode\u003eckServices\u003c/code\u003e/\u003ccode\u003eckVendors\u003c/code\u003e and never appends a \u003ccode\u003eck\u003c/code\u003e parameter to the gtm.js URL, so whatever you enter here is carried to the browser and ignored. It is kept only so existing configurations are not silently dropped; the same one-row-per-type rule as the Consent Check Conditions table applies to it.\u003c/p\u003e"
+            "help": "\u003cp\u003e⚠️ \u003cb\u003eThis feature has no effect - do not use it.\u003c/b\u003e The aGTM library does not read \u003ccode\u003eckPurposes\u003c/code\u003e/\u003ccode\u003eckServices\u003c/code\u003e/\u003ccode\u003eckVendors\u003c/code\u003e and never appends a \u003ccode\u003eck\u003c/code\u003e parameter to the gtm.js URL, so whatever you enter here is carried to the browser and ignored. \u003cb\u003eTo choose which consent allows the user ID cookie, use \"Consent Service\" (or Purpose/Vendor) under \"Session \u0026 User Data\".\u003c/b\u003e The field is kept only so existing configurations are not silently dropped on re-import.\u003c/p\u003e\n\u003cp\u003eOriginally intended: adds a \u003ccode\u003eck\u003c/code\u003e parameter to the GTM request URL (\u003ccode\u003egtm.js\u003c/code\u003e)    based on the user’s consent state. \u003c/p\u003e \u003cul\u003e   \u003cli\u003e\u003ccode\u003eck\u003d0\u003c/code\u003e → Feature inactive\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d1\u003c/code\u003e → Active, but no consent\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d2\u003c/code\u003e → Active, consent granted\u003c/li\u003e \u003c/ul\u003e \u003cp\u003e   Use this to pass consent information from your CMP to the client-side GTM (webGTM)    and the server-side GTM (sGTM). \u003c/p\u003e\n\u003cp\u003e⚠️ If multiple options are configured, all of them must be granted for the parameter value to switch to `2.\u003c/p\u003e"
           }
         ]
       },
@@ -592,7 +596,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "aGTM Debug Mode",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "Writes the Client's debug log and switches the library's debug mode on (the library then ignores the aGTMoptout cookie - except for a visitor who objected: the Client never passes debug to the library for them - only for an objection it sees: a cookie under the registrable domain of its host, or ?aGTMoptout in the page URL). Do not tick it on a live site."
+        "help": "Writes the Client's debug log - in every environment, including the live container - and switches the library's debug mode on. In debug mode the library ignores the aGTMoptout objection, except for visitors whose objection the Client can see (an aGTMoptout cookie on the registrable domain of this host, or ?aGTMoptout in the page URL): those never get debug. Do not tick it on a live site."
       }
     ]
   },
@@ -613,7 +617,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "NON_EMPTY"
           }
         ],
-        "help": "Tenant ID for the session API (e.g. cl_example). Used in all API calls."
+        "help": "Your tenant ID at the Session and Sources API (e.g. cl_example); required. It is part of every API path (/tp/session/{tenant}/...) and of every user ID this Client creates (F.* fingerprint and C.* cookie ID). Changing it later moves all visitors to a different set of session records."
       },
       {
         "type": "TEXT",
@@ -621,7 +625,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Session API URL",
         "simpleValueType": true,
         "defaultValue": "",
-        "help": "Base URL for session API WITHOUT tenant and user suffix, e.g. http://api:5000/tp/session"
+        "help": "Base URL of the Session API WITHOUT tenant and user suffix, e.g. https://api.example.com/tp/session - the Client appends /{tenant}/{uid}. Empty = no Session API: no session ID, counters or stored consent reach the page and there is no server-side auto-denial; the user ID cookie is then minted by the Client itself when the consent requirement is granted."
       },
       {
         "type": "CHECKBOX",
@@ -629,7 +633,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Enable Consent Store route",
         "simpleValueType": true,
         "defaultValue": true,
-        "help": "If checked, aGTM POSTs consent diffs to a fixed path <code>/aGTMconsent</code> on this sGTM host. The handler manages the user-ID cookie AND persists the consent into the Session API record. Uncheck to disable the consent-store mechanism entirely (no POSTs, no server-side persistence)."
+        "help": "If checked (default), aGTM POSTs every consent change to the fixed path /aGTMconsent next to /aGTM.js (the browser builds the URL from the script's own address, so a reverse-proxy prefix is kept). This route is where the user ID cookie is created and where the consent is stored in the Session API record. Unchecking it switches all of that off: no consent POSTs, no new user ID cookie for any visitor, no stored consent handed back on the next page view and no server-side auto-denial — the CMP decides on every page. An existing C.* cookie is still used as the ID; under Cookie Mode Always it is refreshed, under Consent Required it runs out. Leave it on unless you deliberately run without a user ID cookie."
       },
       {
         "type": "CHECKBOX",
@@ -668,7 +672,7 @@ ___TEMPLATE_PARAMETERS___
         ],
         "simpleValueType": true,
         "defaultValue": "always",
-        "help": "When to set the server-side user ID cookie. \u003cb\u003eThe value is always a minted \u003ccode\u003eC.*\u003c/code\u003e id, never the server-side fingerprint\u003c/b\u003e — that one is derived from IP, user agent, client hints and ASN/geo, so visitors behind the same NAT running the same browser share it.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eAlways\u003c/b\u003e — the cookie is written on every request once a \u003ccode\u003eC.*\u003c/code\u003e id exists. It does \u003cb\u003enot\u003c/b\u003e create one beforehand: the id is minted at the moment the visitor grants the consent requirement below (via \u003ccode\u003e/promote\u003c/code\u003e with a Session API, locally without one). \u003cb\u003eWith no requirement filled in, no id is minted\u003c/b\u003e unless you tick \u003ci\u003eCreate the user ID cookie without a consent requirement\u003c/i\u003e. A visitor who never answers the CMP therefore carries no cookie in this mode either.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eNever\u003c/b\u003e — no \u003ccode\u003eSet-Cookie\u003c/code\u003e header is ever sent, not even to delete one.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eConsent Required\u003c/b\u003e — written or refreshed only when the consent \u003cb\u003eon record\u003c/b\u003e grants the requirement below. Without a record (or during a Session API outage) an existing cookie is kept but not refreshed; the next consent POST with a grant refreshes it. Exception: with no requirement filled in, an existing cookie is still refreshed as before.\u003cbr /\u003e\u003cbr /\u003e\nThe requirement below is also handed to the library: the \u003ccode\u003egtm.js\u003c/code\u003e request to your own GTM URL then carries \u003ccode\u003euidc=1\u003c/code\u003e (granted) or \u003ccode\u003euidc=0\u003c/code\u003e, so the GTM Client can apply the same rule."
+        "help": "When to set the server-side user ID cookie. The value is always a minted C.* id, never the server-side fingerprint — that one is derived from IP, user agent, client hints and ASN/geo, so visitors behind the same NAT running the same browser share it.<br /><br />Which consent creates the id is set in Consent Service / Purpose / Vendor below — not in the Consent Check Conditions table, which only decides whether GTM loads.<br /><br />Always — the cookie is written on every request once a C.* id exists. It does not create one beforehand: the id is minted at the moment the visitor grants the consent requirement below (via /promote with a Session API, locally without one). With no requirement filled in, no id is minted unless you tick Create the user ID cookie without a consent requirement. A visitor who never answers the CMP therefore carries no cookie in this mode either. Once minted, the cookie is kept and refreshed even if the visitor later withdraws consent — choose Consent Required if a withdrawal should stop or delete it.<br /><br />Never — the Client writes no user ID cookie. Its only Set-Cookie is a deletion: when a visitor has objected (aGTMoptout cookie or ?aGTMoptout in the page URL), a user ID cookie the request still carries, e.g. from an earlier mode, is removed.<br /><br />Consent Required — written or refreshed only when the consent on record grants the requirement below. Without a record (or during a Session API outage) an existing cookie is kept but not refreshed; the next consent POST with a grant refreshes it. Exception: with no requirement filled in, an existing cookie is still refreshed as before.<br /><br />The requirement below is also handed to the library: the gtm.js request to your own GTM URL then carries uidc=1 (granted) or uidc=0, so the GTM Client can apply the same rule."
       },
       {
         "type": "TEXT",
@@ -683,7 +687,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "NOT_EQUALS"
           }
         ],
-        "help": "Service name that must be granted (in aGTM.d.consent.services) before the user ID cookie is created, e.g. the analytics service of your CMP. <b>Fill in at least one of Service, Purpose or Vendor</b> — with all three empty no user ID cookie is created at all, unless you tick the checkbox below. Most CMPs still report the essential services after \"deny all\", so an empty requirement would otherwise treat a rejection as consent."
+        "help": "Part of the user ID cookie's consent requirement (this field, Consent Purpose and Consent Vendor). It is separate from the Consent Check Conditions table, which only decides whether GTM loads. Enter exactly one service name as your CMP reports it in aGTM.d.consent.services - case-sensitive, no list, no surrounding spaces - e.g. the analytics service of your CMP. If more than one of the three fields is filled, granting any one of them is enough (OR). The cookie id is created - and under Cookie Mode Consent Required refreshed - only while this requirement is granted. Fill in at least one of Service, Purpose or Vendor: with all three empty no user ID cookie is created at all, unless you tick the checkbox below. Most CMPs still report their essential services after \"deny all\", so do not enter an essential service here."
       },
       {
         "type": "TEXT",
@@ -698,7 +702,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "NOT_EQUALS"
           }
         ],
-        "help": "Purpose name that must be granted (in aGTM.d.consent.purposes) before the user ID cookie is created. See Consent Service: at least one of the three fields is needed."
+        "help": "Part of the user ID cookie's consent requirement (see Consent Service). Exactly one purpose name as your CMP reports it in aGTM.d.consent.purposes - case-sensitive, no list, no surrounding spaces. Any one filled field of Service, Purpose and Vendor that is granted is enough (OR). Not related to the Consent Check Conditions table, which only decides whether GTM loads."
       },
       {
         "type": "TEXT",
@@ -713,7 +717,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "NOT_EQUALS"
           }
         ],
-        "help": "Vendor name that must be granted (in aGTM.d.consent.vendors) before the user ID cookie is created. See Consent Service: at least one of the three fields is needed."
+        "help": "Part of the user ID cookie's consent requirement (see Consent Service). Exactly one vendor name as your CMP reports it in aGTM.d.consent.vendors - case-sensitive, no list, no surrounding spaces. Any one filled field of Service, Purpose and Vendor that is granted is enough (OR). Not related to the Consent Check Conditions table, which only decides whether GTM loads."
       },
       {
         "type": "CHECKBOX",
@@ -758,7 +762,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Cookie Lifetime (days)",
         "simpleValueType": true,
         "defaultValue": "365",
-        "help": "Cookie lifetime in days"
+        "help": "Lifetime of the user ID cookie in days (default 365). Every write renews it, so it runs out that many days after the last refresh - see Cookie Mode for when a refresh happens. 0 or a negative value gives a session cookie that ends with the browser session."
       },
       {
         "type": "TEXT",
@@ -766,7 +770,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Cookie Domain",
         "simpleValueType": true,
         "defaultValue": "auto",
-        "help": "Cookie domain (prefix with dot for subdomains)"
+        "help": "Domain attribute of the user ID cookie. auto (default) uses the registrable domain of the public host named in the request (Forwarded host=, then X-Forwarded-Host, then Host) - e.g. example.com for sgtm.example.com, so the cookie also reaches www.example.com. Behind a reverse proxy that rewrites Host, send X-Forwarded-Host with the site's host or set the domain explicitly; otherwise the browser drops the cookie silently. An explicit value (e.g. example.com; a leading dot is optional) must be the site's registrable domain or a parent of the sGTM host. The same value decides which pages may read this Client's responses - see Additional CORS Origins."
       },
       {
         "type": "TEXT",
@@ -803,7 +807,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Debug Suffix",
         "simpleValueType": true,
         "defaultValue": "",
-        "help": "Suffix appended to user ID for debugging (leave empty in production)"
+        "help": "Appended as _&lt;suffix&gt; to the server-side fingerprint ID (F.*) - only there, never to a cookie ID. Every visitor without a cookie then gets a different Session API key, i.e. a fresh session separate from the records without the suffix. For tests on a staging container; leave it empty in production."
       },
       {
         "type": "CHECKBOX",
@@ -827,7 +831,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Enable Sources API call",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If checked, this Client fires a POST to the Sources API after the Session step on every aGTM.js request, carrying user_id + page_location + referrer + timestamp. The Sources API stores the data and returns the resolved <code>source</code> (e.g. <code>it_webgains</code>), which is captured into <code>cfg.session.source</code> so webGTM can read it via a JS variable pointing at <code>aGTM.d.session.source</code>. <b>Sequential before the aGTM.js response</b> — adds one internal round-trip to delivery latency. The Tenant ID configured above is used. Page URL and referrer come from the integration code's ?c= base64 payload."
+        "help": "If checked, this Client sends a POST to the Sources API after the Session step on every aGTM.js request, carrying user_id + page_location + referrer + timestamp. The Sources API stores the data and returns the resolved source (e.g. it_webgains), which is captured into cfg.session.source so webGTM can read it via a JS variable pointing at aGTM.d.session.source. The aGTM.js response waits for this call (timeout 1500 ms): while the Sources API is slow or down, every /aGTM.js response - and with it GTM - is delayed by up to 1.5 seconds. The Tenant ID configured above is used. Page URL and referrer come from the integration code's ?c= base64 payload; without it, or without a known user ID, the call is skipped."
       },
       {
         "type": "TEXT",
@@ -911,7 +915,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Transport URL",
         "simpleValueType": true,
         "defaultValue": "",
-        "help": "Global default URL for HTTP POST transport. Individual events can override this via the \u003ccode\u003e_post\u003c/code\u003e event property. Leave empty to disable POST transport globally."
+        "help": "Default target URL for events sent by HTTP POST. Filling it in sends nothing by itself: only events that carry the _post property in aGTM.f.fire() are posted — to this URL, unless the event names its own (_post.url). Like dataLayer events they wait for consent unless they carry _noConsent. Empty means no default URL; events with their own _post.url are still sent."
       },
       {
         "type": "CHECKBOX",
@@ -982,7 +986,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "LABEL",
         "name": "implementation_code",
-        "displayName": "\u003cb\u003eaGTM Implementation Code:\u003c/b\u003e\u003cbr /\u003e\u003cbr /\u003e\n\n\u0026lt;script\u0026gt;\u003cbr /\u003e\n(function(){\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;var src\u003d\u0027https://[HOSTNAME]/[PATH]/aGTM.js?id\u003d[GTM-ID]\u0027;\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;var l\u003d\u0027locat\u0027,d\u003d\u0027docu\u0027,s\u003ddocument.createElement(\u0027script\u0027),f\u003d\u0027refer\u0027;\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;s.async\u003dtrue;s.src\u003dsrc+\u0027\u0026amp;c\u003d\u0027+btoa(JSON.stringify({u:window[l+\u0027ion\u0027].href,r:window[d+\u0027men\u0027+\u0027t\u0027][f+\u0027rer\u0027]}));\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;document.head.appendChild(s);\u003cbr /\u003e\n})();\u003cbr /\u003e\n\u0026lt;/script\u0026gt;\u003cbr /\u003e\u003cbr /\u003e\n\nPlaceholder:\u003cbr /\u003e\u003cbr /\u003e\n\u003cul\u003e\n  \u003cli\u003e[HOSTNAME]: The Hostname of the sGTM server.\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n  \u003cli\u003e\u003ci\u003e[PATH] (optional):\u003c/i\u003e The path on your sGTM server.\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n  \u003cli\u003e\u003ci\u003e[GTM-ID] (optional):\u003c/i\u003e The ID of the webGTM Container.\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n\u003c/ul\u003e"
+        "displayName": "<b>aGTM Implementation Code:</b><br /><br />\n\n&lt;script&gt;<br />\n(function(){<br />\n&nbsp;&nbsp;var src='https://[HOSTNAME]/[PATH]/aGTM.js?id=[GTM-ID]';<br />\n&nbsp;&nbsp;var l='locat',d='docu',s=document.createElement('script'),f='refer';<br />\n&nbsp;&nbsp;s.async=true;s.src=src+'&amp;c='+btoa(JSON.stringify({u:window[l+'ion'].href,r:window[d+'men'+'t'][f+'rer']}));<br />\n&nbsp;&nbsp;document.head.appendChild(s);<br />\n})();<br />\n&lt;/script&gt;<br /><br />\n\nPlaceholder:<br /><br />\n<ul>\n  <li>[HOSTNAME]: The Hostname of the sGTM server.<br /><br /></li>\n  <li><i>[PATH] (optional):</i> The path on your sGTM server.<br /><br /></li>\n  <li><i>[GTM-ID]:</i> The ID of the webGTM Container, sent as ?id=. Required when &quot;Fire only GTM container matching the ID in URL&quot; is checked; otherwise optional - but keep &quot;?id=&quot; in the URL even if empty, because the code appends &quot;&amp;c=...&quot; to it.<br /><br /></li>\n</ul>"
       }
     ]
   }

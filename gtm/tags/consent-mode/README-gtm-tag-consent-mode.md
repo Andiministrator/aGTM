@@ -111,7 +111,7 @@ Configure the consent attributes and their conditions. Each row in the table rep
 
 - **Use as Consent Update (`cm_update`)**: Use this tag as a consent update rather than setting defaults. Usually not needed: fired by `aGTM_consent_update`, the tag sends an Update anyway.
 - **Update after Default (`cm_update_after_default`)**: On page load, set an all-denied default first, then immediately apply the real consent as an update. Changes later on the page come from the `aGTM_consent_update` trigger (see above).
-- **Wait for Consent Update (`cm_wait`)**: Delay setting the consent state (in milliseconds).
+- **Wait for Consent Update (`cm_wait`)**: Sent as `wait_for_update` with the default (in milliseconds): Google tags wait up to this long for a consent update before sending with the default state. It does not delay setting the state. `0` = do not wait; not used with *Update after Default*.
 - **CM Regions (`cm_regions`)**: Comma-separated ISO 3166-2 region codes (e.g. `DE,AT,US-CA`) that scope the **default** consent state. Leave at `all` (or empty) for a global default.
 - **Grant consent by default outside the configured regions (`cm_grant_outside`)**: When specific regions are set, also emit a **global granted default** (Google's two-default pattern) so visitors **outside** those regions are granted by default instead of being left unset. Ideal when the consent banner is suppressed outside those regions and everything should be allowed there.
 - **URL Passthrough (`url_passthrough`)**: Pass through URL parameters for better ad tracking.

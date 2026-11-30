@@ -32,14 +32,14 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "LABEL",
     "name": "description",
-    "displayName": "Repeat Events that were fired before consent was ready or GTM has loaded"
+    "displayName": "Repeats earlier dataLayer events once (e.g. events from before the consent decision, or events that need data arriving later)."
   },
   {
     "type": "CHECKBOX",
     "name": "gtmFired",
     "checkboxText": "Send Events of GTM dataLayer",
     "simpleValueType": true,
-    "help": "Repeat events that were pushed straight into the GTM dataLayer (not via aGTM.f.fire).<br /><br />At least one of 'Send Events of GTM dataLayer' or 'Send Events fired via aGTM.f.fire' must be enabled, otherwise the tag skips every event and does nothing."
+    "help": "Repeat entries that were already in the GTM dataLayer when aGTM loaded GTM (e.g. view_item pushed by the shop on page load, also from consent tools).<br /><br />At least one of 'Send Events of GTM dataLayer' or 'Send Events fired via aGTM.f.fire' must be enabled, otherwise the tag repeats nothing."
   },
   {
     "type": "CHECKBOX",
@@ -47,14 +47,14 @@ ___TEMPLATE_PARAMETERS___
     "checkboxText": "Send Events fired via aGTM.f.fire",
     "simpleValueType": true,
     "defaultValue": true,
-    "help": "Repeat events that were fired through aGTM.f.fire. Enabled by default - this is the primary use case. Disable only if you exclusively want to repeat raw GTM dataLayer events."
+    "help": "Repeat everything else: events sent through aGTM.f.fire and – with the source 'Everything in the dataLayer' – entries pushed to the dataLayer after GTM was loaded. Enabled by default."
   },
   {
     "type": "CHECKBOX",
     "name": "messages",
     "checkboxText": "Send dataLayer messages",
     "simpleValueType": true,
-    "help": "Events without an Event Name"
+    "help": "Also repeat dataLayer pushes that have no \"event\" key (e.g. dataLayer.push({user_id: \"…\"})). White- and blacklist do not apply to them."
   },
   {
     "type": "TEXT",
@@ -90,7 +90,7 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "LABEL",
             "name": "leHelp2",
-            "displayName": "1) What should be repeated? — choose 'Everything in the dataLayer' for normal shops (this covers raw dataLayer.push events)."
+            "displayName": "1) What should be repeated? — choose 'Everything in the dataLayer' for normal shops, and also enable 'Send Events of GTM dataLayer' so shop events pushed before GTM loaded are included."
           },
           {
             "type": "LABEL",
@@ -100,7 +100,7 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "LABEL",
             "name": "leHelp4",
-            "displayName": "3) Give up waiting after (ms) — fallback so guests without the awaited event still get a repeat. Set 0 to repeat ONLY when the event arrives."
+            "displayName": "3) Give up waiting after (ms) — fallback so guests without the awaited event still get a repeat. 0 = repeat only if the event arrives (the tag stops waiting after 30 s)."
           },
           {
             "type": "LABEL",
@@ -135,14 +135,14 @@ ___TEMPLATE_PARAMETERS___
         ],
         "simpleValueType": true,
         "defaultValue": "f",
-        "help": "Which earlier events should be repeated?<br /><br />• <b>Before consent / before GTM loaded</b> (default): only events that happened before the cookie banner was answered or GTM finished loading. This is the original use.<br /><br />• <b>Everything in the dataLayer</b>: normal shop events (view_item, purchase, …) – including those your shop pushes directly with dataLayer.push. <b>Choose this for late enrichment in a shop.</b><br /><br />• <b>Only events sent via aGTM.f.fire</b>: advanced; ignores raw dataLayer.push events.<br /><br />Repeated events get the marker <b>aGTMrepeated = true</b>. Point your conversion tags (Enhanced Conversions, Criteo …) at that marker, and use the Whitelist to limit which events are repeated. The tag needs only a <b>single trigger</b> (e.g. All Pages)."
+        "help": "Which earlier events should be repeated?<br /><br />• <b>Before consent / before GTM loaded</b> (default): only events that happened before the cookie banner was answered or GTM finished loading. This is the original use.<br /><br />• <b>Everything in the dataLayer</b>: normal shop events (view_item, purchase, …) – including those your shop pushes directly with dataLayer.push. <b>Choose this for late enrichment in a shop.</b> Shop events pushed before aGTM loaded GTM (typically view_item on page load) are only included if <b>Send Events of GTM dataLayer</b> is enabled – enable it together with this option.<br /><br />• <b>Only events sent via aGTM.f.fire</b>: advanced; ignores raw dataLayer.push events.<br /><br />Repeated events get the marker <b>aGTMrepeated = true</b>. Point your conversion tags (Enhanced Conversions, Criteo …) at that marker, and use the Whitelist to limit which events are repeated. The tag needs only a <b>single trigger</b> (e.g. All Pages)."
       },
       {
         "type": "TEXT",
         "name": "gateEvents",
         "displayName": "Wait for event(s) before repeating",
         "simpleValueType": true,
-        "help": "Optional. The repeat runs only once <b>all</b> of these events have appeared in the dataLayer (comma-separated, e.g. <b>user_data</b>).<br /><br />Use this when the data you need arrives late: e.g. wait for <b>user_data</b> before repeating <b>view_item</b>/<b>purchase</b>, so they go out with the user data attached.<br /><br /><b>Conditional wait (advanced):</b> a wait-event can be made conditional with <b>?if=</b>, so you only wait for it for the visitors who will actually get it. Syntax reuses the consent-events form:<br />• <b>user_data?if=user[id]</b> – wait for <b>user_data</b> only when an event <b>user</b> with a non-empty <b>id</b> exists (i.e. logged-in visitors). Guests, who never get user_data, then repeat in order right away instead of running into the timeout fallback.<br />• <b>user_data?if=user[type:premium]</b> – only when <b>user.type</b> equals <b>premium</b>.<br />• <b>user_data?if=user</b> – only when an event <b>user</b> exists at all.<br />Empty values (null/undefined/\"\") count as \"not set\". A wait-event without <b>?if=</b> is always required (unchanged). A typo in the condition (e.g. a missing <b>]</b>) is treated as \"always required\", so it never silently drops the wait. The event you test on (here <b>user</b>) does not need to come before this tag – if it isn't there yet, the tag keeps waiting.<br /><br />Leave empty to repeat immediately. The tag watches and waits on its own – you do <b>not</b> need extra triggers."
+        "help": "Optional. The repeat runs only once <b>all</b> of these events are present in the source chosen above (comma-separated, e.g. <b>user_data</b>). With the default source \"Events from before consent / before GTM loaded\" only events from that early phase count – an event that arrives later is never seen, so choose \"Everything in the dataLayer\" when you wait for a late event.<br /><br />Use this when the data you need arrives late: e.g. wait for <b>user_data</b> before repeating <b>view_item</b>/<b>purchase</b>, so they go out with the user data attached.<br /><br /><b>Conditional wait (advanced):</b> a wait-event can be made conditional with <b>?if=</b>, so you only wait for it for the visitors who will actually get it. Syntax reuses the consent-events form:<br />• <b>user_data?if=user[id]</b> – wait for <b>user_data</b> only when an event <b>user</b> with a non-empty <b>id</b> exists (i.e. logged-in visitors). Guests, who never get user_data, then repeat in order right away instead of running into the timeout fallback.<br />• <b>user_data?if=user[type:premium]</b> – only when <b>user.type</b> equals <b>premium</b>.<br />• <b>user_data?if=user</b> – only when an event <b>user</b> exists at all.<br />Empty values (null/undefined/\"\") count as \"not set\". A wait-event without <b>?if=</b> is always required (unchanged). A typo in the condition (e.g. a missing <b>]</b>) is treated as \"always required\", so it never silently drops the wait. The event you test on (here <b>user</b>) does not need to come before this tag – if it isn't there yet, the tag keeps waiting.<br /><br />Leave empty to repeat immediately. The tag watches and waits on its own – you do <b>not</b> need extra triggers."
       },
       {
         "type": "TEXT",
@@ -150,21 +150,21 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Give up waiting after (ms)",
         "simpleValueType": true,
         "defaultValue": "1500",
-        "help": "How long to wait for the events above before repeating anyway (e.g. 1500 = 1.5s). If the awaited event never comes – e.g. a guest without user_data – the repeat still runs once after this time, so no tags are missed.<br /><br />Set <b>0 to disable the fallback</b>: then the repeat runs ONLY if the awaited events actually arrive - if they never come, nothing is repeated. Ignored when no wait-events are set."
+        "help": "How long to wait for the events above before repeating anyway (e.g. 1500 = 1.5 s). If the awaited event never comes – e.g. a guest without user_data – the repeat still runs once after this time, so no tags are missed.<br /><br />Set <b>0 to disable the fallback</b>: the repeat then runs only if the awaited events arrive within 30 seconds; after that the tag stops waiting and repeats nothing. Ignored when no wait-events are set."
       },
       {
         "type": "CHECKBOX",
         "name": "clearEcom",
         "checkboxText": "Reset ecommerce between events (GA4)",
         "simpleValueType": true,
-        "help": "For GA4 e-commerce: push an empty ecommerce value before each repeated event, so values from different products/events don't mix. Leave off unless you see ecommerce data bleeding between events."
+        "help": "For GA4 e-commerce: before each repeated event that contains an ecommerce object, push ecommerce: null so values from different products/events don't mix (only once consent is given). Leave off unless you see ecommerce data bleeding between events."
       },
       {
         "type": "CHECKBOX",
         "name": "fallbackEvent",
         "checkboxText": "Fire an error event if the wait-event(s) never arrive (aGTM_repeat_fallback)",
         "simpleValueType": true,
-        "help": "Pushes an <b>aGTM_repeat_fallback</b> event ONLY in the error case - when the timeout elapsed and the wait-event(s) had not arrived, so the replay ran unenriched. (Nothing is pushed on a normal, enriched replay.) Carries <b>aGTMrepeatCount</b>, <b>aGTMrepeatSource</b>, <b>aGTMrepeatMissing</b> (the wait-event(s) that were still missing when the timeout hit – e.g. <b>user_data</b> – so you see WHAT never arrived) and <b>aGTMrepeatWaited</b> (the timeout in ms). Trigger a monitoring/alert tag on it to catch missing enrichment. Off by default. Needs a fallback timeout > 0."
+        "help": "Pushes an <b>aGTM_repeat_fallback</b> event ONLY in the error case - when the timeout elapsed and the wait-event(s) had not arrived, so the replay ran unenriched. (Nothing is pushed on a normal, enriched replay.) It is also not pushed when nothing matched and nothing was repeated. Carries <b>aGTMrepeatCount</b>, <b>aGTMrepeatSource</b>, <b>aGTMrepeatMissing</b> (the wait-event(s) that were still missing when the timeout hit – e.g. <b>user_data</b> – so you see WHAT never arrived) and <b>aGTMrepeatWaited</b> (the timeout in ms). Trigger a monitoring/alert tag on it to catch missing enrichment. Off by default. Needs a fallback timeout > 0."
       }
     ]
   },
@@ -179,7 +179,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "debug",
         "checkboxText": "Enable debug logging",
         "simpleValueType": true,
-        "help": "Logs every decision to the browser console (prefix 'aGTM DL Repeat:') - the config, the source events with their flags, the gate result, a PASS/SKIP line with the reason per event, and a final summary. Turn off in production."
+        "help": "Logs to the browser console: the tag configuration (prefix 'aGTM DL Repeat:'), and from the aGTM library (prefix 'aGTM dlrepeat:') the start, invalid wait-event conditions, and a final line with the number of repeated events and whether the repeat ran enriched or as timeout fallback. Turn off in production."
       },
       {
         "type": "TEXT",

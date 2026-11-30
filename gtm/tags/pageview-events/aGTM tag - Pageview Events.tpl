@@ -24,7 +24,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "LABEL",
     "name": "note",
-    "displayName": "\u003cp\u003eYou can use this Event not only to send a Pageview Event - you can use it also for sending DOMready or PAGEready events. Use the Drop Down field therefore.\u003cbr /\u003e\nDOMready fires after the Website DOM is fully loaded. PAGEready fires after the DOM and all other Website Ressources have loaded.\u003c/p\u003e"
+    "displayName": "Sends a pageview event with the attributes chosen below. Note: the event is sent when this tag fires — to send it at DOM ready or page load, fire the tag with a DOM Ready or Window Loaded trigger."
   },
   {
     "type": "TEXT",
@@ -37,12 +37,13 @@ ___TEMPLATE_PARAMETERS___
       }
     ],
     "defaultValue": "aPageview",
-    "help": "This event will be fired after a Page (Re)Load."
+    "help": "Name of the event this tag sends each time it fires (up to the maximum below). If \"Bot Detection with JS Execution Time Check\" is on, or the attribute \"Real JavaScript Execution Time\" is selected, the event is sent 100 ms later."
   },
   {
     "type": "SELECT",
     "name": "pv_fire",
     "displayName": "When should the Pageview Event fire?",
+    "help": "Currently all options send immediately when the tag fires (see note above).",
     "macrosInSelect": false,
     "selectItems": [
       {
@@ -73,12 +74,13 @@ ___TEMPLATE_PARAMETERS___
         "type": "NON_NEGATIVE_NUMBER"
       }
     ],
-    "help": "How many times should this event fire (for the same trigger and event name)? Set 0 for no limit."
+    "help": "How often this event may be sent per page load for the same trigger event and event name (e.g. 1 = once, even if the trigger fires again). 0 = no limit."
   },
   {
     "type": "SIMPLE_TABLE",
     "name": "pv_attributes",
     "displayName": "Pageview Attributes",
+    "help": "Each row adds one field to the pageview event: pick what to measure and enter the dataLayer field name (e.g. page_title). You may also select a GTM variable instead of a predefined field — its value is sent as is. Device Type returns Desktop, Mobile, Bot or \"Bot (JS Time)\". Event Counter = how often this tag has fired for the same trigger on this page. Selecting \"Real JavaScript Execution Time\" switches on the JS timing check (event is sent 100 ms later). Consent Mode fields read Google's internal consent state (google_tag_data.ics).",
     "simpleTableColumns": [
       {
         "defaultValue": "",
@@ -132,7 +134,7 @@ ___TEMPLATE_PARAMETERS___
           },
           {
             "value": "f_viewport_relation",
-            "displayValue": "Viewport Relation (Height / Width)"
+            "displayValue": "Viewport Relation (page height ÷ viewport height, rounded)"
           },
           {
             "value": "f_page_width",
@@ -182,7 +184,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "use_js_check",
     "checkboxText": "Bot Detection with JS Execution Time Check",
     "simpleValueType": true,
-    "help": "Note: The Bot Detection is always active. This setting is just to enable the JS Execution Time Check to have a better Bot Detection Result."
+    "help": "Bot detection by user agent always runs; its result appears in the event only via the attributes Device Type / Browser Type / Operating System. This option adds a timing check: the event is delayed by 100 ms and the real delay is sent in the field bottest_jsexct (or the name you gave the attribute \"Real JavaScript Execution Time\"). If the delay is below 25 ms or above 10 s, the field device is set to \"Bot (JS Time)\"."
   },
   {
     "type": "GROUP",
@@ -196,7 +198,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Use Virtual Pageviews",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "Send Virtual Pageviews (at History/URL Changes)"
+        "help": "Send an event when the URL changes without a page load (single-page apps: history.pushState/replaceState, back/forward, hash changes). The event carries oldURL, newURL and newTitle."
       },
       {
         "type": "TEXT",
@@ -217,7 +219,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Use Timer Fallback",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If Proxy Object is not available (older browsers), activate a Timer to check URL changes automatically (Fallback)."
+        "help": "Checked: check the URL with the timer below ONLY in old browsers without Proxy support. Unchecked: the timer runs in every browser in addition to the history listener (set the timer to 0 to switch it off)."
       },
       {
         "type": "TEXT",
@@ -225,7 +227,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Timer to Check URL changes (for fallback)",
         "simpleValueType": true,
         "defaultValue": 200,
-        "help": "\u003cp\u003eSet the time in MilliSeconds to check for URL changes.\u003cbr /\u003e\nThis is just for the Fallback Method (older browsers), where the Proxy method isn\u0027t available.\u003c/p\u003e\n\u003cp\u003eSet it to 0 for deactivating.\u003c/p\u003e",
+        "help": "Interval in milliseconds for checking the URL for changes. 0 = no timer (history/popstate/hashchange detection still works in modern browsers). Without \"Use Timer Fallback\" the timer runs in every browser. If aGTM's own vPageviews setting already started URL detection, these settings have no effect.",
         "valueValidators": [],
         "valueHint": "200",
         "valueUnit": "ms"
@@ -243,6 +245,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "CHECKBOX",
         "name": "useHumanTest",
         "checkboxText": "Test, whether User is a Human ...",
+        "help": "Sends the Human Check event once per page as soon as the visitor moves the mouse, presses a key, scrolls or touches the screen, with the field below set to 1. No event (and no 0) is sent if none of this happens.",
         "simpleValueType": true
       },
       {
@@ -284,6 +287,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "CHECKBOX",
         "name": "useAdBlockTest",
         "checkboxText": "Test, whether AdBlocker is used",
+        "help": "Inserts a hidden test element (class adsbygoogle) and checks it 1 s later. Sends the AdBlock Check event with the field below set to 1 (element was removed, ad blocker assumed) or 0.",
         "simpleValueType": true
       },
       {
@@ -322,6 +326,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "CHECKBOX",
         "name": "useCookie",
         "checkboxText": "Use Cookie to avoid multiple Tests",
+        "help": "Sets a session cookie (name below, value 1) on the first page. On later pages of the same browser session the JS timing check, the human test and the ad blocker test are skipped, so their events are only sent once per session.",
         "simpleValueType": true
       },
       {

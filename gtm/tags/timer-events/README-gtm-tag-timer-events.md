@@ -67,10 +67,10 @@ The **Timer Events** parameter allows you to configure multiple timers. Each row
 | Field          | Description                                                                 | Example                  |
 |----------------|-----------------------------------------------------------------------------|--------------------------|
 | **Seconds**    | Time in seconds to wait before firing the event. You can include milliseconds (e.g., `0.2` for 200ms). Must be a positive number — non-numeric, `0` or negative values are ignored (the row is skipped). | `5`, `0.5`, `10`         |
-| **Repeat**     | Number of times the event should repeat. Use `0` for unlimited repetitions. Non-numeric or negative values fall back to a single fire. | `3`, `0`, `1`            |
+| **Repeat**     | Total number of events this timer sends (`1` = once, `3` = three events at 1×, 2× and 3× the delay). Use `0` for unlimited. Non-numeric or negative values fall back to a single fire. | `3`, `0`, `1`            |
 | **Event Name** | Name of the event to push into the `dataLayer`. Use `[s]` to include seconds in the name. | `timer_event_[s]`        |
 
-- **Help Text**: Enter the seconds (comma-separated) for each timer event. For example, `1, 5, 10` will create events after 1, 5, and 10 seconds respectively.
+- **One number per row**: the timer starts when the tag fires. A comma-separated list such as `1, 5, 10` in *Seconds* is not a valid number — the row is skipped. For events after 1, 5 and 10 seconds add three rows.
 
 ### Additional Event Parameters (`addparameter`)
 
@@ -108,7 +108,7 @@ Here’s an example of how to set up a timer event:
 
 3. **UA Event**: Checked (to include `event_category`, `event_action`, and `event_label`).
 
-This setup will trigger an event named `timer_event_3` after 3 seconds, repeat it twice, and include additional data in the `dataLayer`.
+This setup sends two events — `timer_event_3` after 3 seconds and `timer_event_6` after 6 seconds (`[s]` is the elapsed time) — each with the additional data in the `dataLayer`.
 
 ---
 

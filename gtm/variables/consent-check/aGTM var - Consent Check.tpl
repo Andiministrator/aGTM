@@ -28,6 +28,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "SELECT",
     "name": "mode",
     "displayName": "Field to check",
+    "help": "Which consent list to search: the purposes, services or vendors (names) the visitor agreed to, or their IDs. ID lists are only filled by some consent tools.",
     "macrosInSelect": true,
     "selectItems": [
       {
@@ -62,7 +63,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "value",
     "displayName": "String value to check",
     "simpleValueType": true,
-    "help": "e.g. \",Google Analytics,\""
+    "help": "Name to look for, case-sensitive. It is searched as a substring of the comma-wrapped list aGTM stores, so wrap it in commas (,Google Analytics,) for an exact match. Empty = always \"not granted\"."
   },
   {
     "type": "SELECT",

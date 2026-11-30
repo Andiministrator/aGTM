@@ -223,6 +223,30 @@ Removed data keys: `aGTM.d.session_ready`, `aGTM.d.consent_sent`.
 The full per-change rationale follows; it is long because it doubles as the design
 record. If you only want to know what to touch, the points above are it.
 
+### Fixed — help texts of all templates checked against the code
+
+Every help text, label and option name of the GTM templates and the sGTM Client was read against
+the code. Texts that promised something the code does not do now describe what it does:
+
+- **sGTM Client:** the DOM/page events are named `aDOMready` / `aPAGEready` (the label said
+  "DOMloaded"); *Cookie Mode: Never* still deletes a user-ID cookie on an opt-out; the
+  *Consent Check Conditions* table only decides whether GTM loads, the user-ID cookie follows
+  *Consent Service / Purpose / Vendor* (one literal name per field, OR) — both texts now say so.
+  The dead table *Consent-based GTM URL Parameter Handling* is labelled "No effect – do not use".
+  New or corrected texts for the bot check, consent store, transport URL, cookie domain,
+  debug suffix and more. CMP option "Clickkeks" renamed to "Clickskeks" (label only, the
+  stored value is unchanged).
+- **Pageview Events tag:** "At DOMready" / "At PAGEready" currently send immediately (use a
+  DOM Ready / Window Loaded trigger); the URL timer runs in every browser unless the fallback
+  box is ticked; the viewport relation is page height ÷ viewport height.
+- **Click, Copy, Form, Scroll, Timer tags:** the "additional parameters" text no longer speaks
+  of a "text copy event"; the Timer tag takes one number of seconds per row, not a list.
+- **Consent Mode tag:** CH and GB are no longer called EEA countries; `wait_for_update`, the
+  default settings and the Microsoft UET/Clarity behaviour are described as they work.
+- READMEs and `EVENTS.md` corrected in the same places.
+
+Code defects found on the way are tracked separately (they are not fixed by this change).
+
 ### Fixed — Klaro: a purpose with several services counted as granted when they were declined
 
 `cc_klaro` 1.2: the purpose check read the whole list of a purpose's services instead of one

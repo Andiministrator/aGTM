@@ -33,6 +33,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "eventname",
     "displayName": "Event Name, if a user copies a text",
+    "help": "dataLayer event name when a visitor copies text on the page. The event carries text (the copied text, max. 512 chars), text_length, type (string/email/phone) and action: \"copy\".",
     "simpleValueType": true,
     "defaultValue": "text_copy",
     "valueValidators": [
@@ -51,6 +52,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "contactprefix",
     "displayName": "Prefix, if the string is an email address or a phone number",
+    "help": "If the copied text is an email address or phone number, the event is named prefix + \"email\" or prefix + \"phone\" (e.g. contact_email) instead of the Event Name. Same default names as the Click Events tag — use a different prefix if both run.",
     "simpleValueType": true,
     "defaultValue": "contact_"
   },
@@ -88,7 +90,7 @@ ___TEMPLATE_PARAMETERS___
         "isUnique": false
       }
     ],
-    "help": "Enter string pattern to exclude text. Text that fits the pattern is blurred out."
+    "help": "Masks parts of the copied text before it is sent (field text). Each row replaces matches of the pattern with the Replacement Text. Without \"RegEx?\" only the first exact, case-sensitive occurrence is replaced; with \"RegEx?\" the pattern is a regular expression and all matches are replaced, case-insensitively."
   },
   {
     "type": "SIMPLE_TABLE",
@@ -114,6 +116,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "CHECKBOX",
     "name": "ua_event",
     "checkboxText": "Add event_category, event_action and event_label",
+    "help": "Adds the legacy Universal Analytics fields event_category (\"User Experience\"), event_action (= event name) and event_label (= the copied text, after the Text Filter). Not needed for GA4.",
     "simpleValueType": true
   }
 ]

@@ -72,7 +72,8 @@ Point conversion tags at that marker and exclude the original pass.
 
 **iFrame mode:** events forwarded from an iframe carry `aGTM_source: "iFrame <hostname>"`,
 `ifEvCtr` (running number of all forwarded events) and `ifEvCtr_<event>` (per event name);
-the iFrame Support tag can additionally prefix event names (default `iframe_`).
+the iFrame Support tag can additionally prefix event names — only with "Add the Prefix to ALL
+Events" or an "Add Prefix" filter row; the prefix field alone (default `iframe_`) changes nothing.
 
 ---
 
@@ -159,7 +160,7 @@ Attributes: `timer_nm` (internal timer name), `timer_ms` (interval), `timer_ct` 
 
 | Event | Trigger |
 |---|---|
-| `aPageview` | pageview (`early` / on DOM ready / on load) |
+| `aPageview` | pageview, sent when the tag fires (the options "At DOMready" / "At PAGEready" currently do not delay it — use a DOM Ready / Window Loaded trigger) |
 | `human_check` | user identified as human → `human_detected: 1` |
 | `adblock_check` | ad blocker check → `adblock_detected: 1` (blocker active) or `0` |
 

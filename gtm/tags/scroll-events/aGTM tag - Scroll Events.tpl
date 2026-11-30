@@ -33,6 +33,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "TEXT",
     "name": "eventname",
     "displayName": "Event Name",
+    "help": "Event name for each reached scroll step (see Scroll Steps).",
     "simpleValueType": true,
     "valueValidators": [
       {
@@ -59,18 +60,20 @@ ___TEMPLATE_PARAMETERS___
         "type": "TEXT"
       }
     ],
-    "help": "\u003cstrong\u003eAttention!\u003c/strong\u003e The parameters are set at the time the tag is triggered, not when the actual text copy event occurs."
+    "help": "Extra fields added to every scroll event. Attention: the values are resolved when this tag fires, not at the moment of scrolling."
   },
   {
     "type": "CHECKBOX",
     "name": "ua_event",
     "checkboxText": "Add event_category, event_action and event_label",
+    "help": "Adds event_category \"User Experience\" and event_action (= event name). event_label is always set by this tag.",
     "simpleValueType": true
   },
   {
     "type": "TEXT",
     "name": "steps",
     "displayName": "Scroll Steps",
+    "help": "Comma-separated scroll depths in percent (1–100) that each send one event, e.g. 25,50,75,90. Depth = how far the bottom edge of the window has come down the page. Each step is sent once per page, with scroll_depth/scrolldepth = the step and event_label \">25%\". Scroll tracking only runs if the page is more than 1.5 times as high as the window.",
     "simpleValueType": true,
     "valueValidators": [
       {
@@ -89,13 +92,15 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "CHECKBOX",
     "name": "noscrollevent",
-    "checkboxText": "Send an event, if viewport is to small to scroll",
+    "checkboxText": "Send one event if the page is too short for scroll tracking",
+    "help": "If the page is at most 1.5 times as high as the window, no scroll steps are tracked. With this option one event (same Event Name) is sent instead, with event_label \"scroll tracking not necessary\" and no scroll_depth.",
     "simpleValueType": true
   },
   {
     "type": "CHECKBOX",
     "name": "isscrollevent",
     "checkboxText": "Send an Event, if the User has scrolled (1x per page)",
+    "help": "Sends one extra event named \"scrolled\" (fixed name, event_label \"User has scrolled\") the first time the visitor scrolls down on this page.",
     "simpleValueType": true
   }
 ]

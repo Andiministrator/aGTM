@@ -79,7 +79,7 @@ After importing the template, follow these steps to configure it:
 |----------------------|----------------------------------------------------------------------------------------------------------|--------------------|
 | **source** *(What should be repeated?)* | `Before consent / before GTM loaded` (default, original behaviour) · `Everything in the dataLayer` (covers raw `dataLayer.push` — **recommended for shops**) · `Only events sent via aGTM.f.fire` (advanced). | Everything in the dataLayer |
 | **gateEvents** *(Wait for event(s) before repeating)* | Repeat only once **all** of these events have appeared (comma-separated, e.g. `user_data`). Empty = repeat immediately. The tag waits on its own — no extra trigger needed. | `user_data` |
-| **fallbackTimeout** *(Give up waiting after (ms))* | How long to wait for the events above before repeating anyway (e.g. `1500`). Covers guests without the awaited event. `0` = no time limit. | `1500` |
+| **fallbackTimeout** *(Give up waiting after (ms))* | How long to wait for the events above before repeating anyway (e.g. `1500`). Covers guests without the awaited event. `0` = no fallback: the repeat runs only if the awaited events arrive within 30 seconds; after that the tag stops waiting and repeats nothing. | `1500` |
 | **clearEcom**        | Reset ecommerce (`ecommerce: null`) before each repeated event, so GA4 values don't bleed between events. | Unchecked          |
 
 ### Advanced Settings

@@ -16,7 +16,7 @@ export const CMP_MAP = {
   'Borlabs v2':                          'cc_borlabs2',
   'Borlabs v3':                          'cc_borlabs3',
   'CCM19':                               'cc_ccm19',
-  'Clickkeks':                           'cc_clickskeks',
+  'Clickskeks':                          'cc_clickskeks',
   'Consentmanager':                      'cc_consentmanager',
   'Cookiebot':                           'cc_cookiebot',
   'CookieFirst':                         'cc_cookiefirst',

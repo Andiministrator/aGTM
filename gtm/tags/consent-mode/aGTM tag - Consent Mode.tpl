@@ -39,6 +39,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "CHECKBOX",
     "name": "debug",
     "checkboxText": "Debug Mode",
+    "help": "Logs the configuration, the consent read from aGTM and every signal set to the browser console (GTM Preview / console). Turn off in production.",
     "simpleValueType": true
   },
   {
@@ -173,12 +174,13 @@ ___TEMPLATE_PARAMETERS___
         ]
       }
     ],
-    "help": "Add each consent mode attribute that should be set and define the conditions for it. There can be multiple conditions for each attribute.\n\u003cbr /\u003e\u003cbr /\u003e\nOnly if all defined conditions apply will the attribute be set to \"granted\". If one of the conditions is not true, the attribute is set to \"denied\".\n\u003cbr /\u003e\u003cbr /\u003e\nIf a consent mode attribute is not defined here, it will not be sent unless something else is defined for it in the Consent Default Settings.\n\u003cbr /\u003e\u003cbr /\u003e\nExample of \"ad_user_data\" which should be set to \"granted\" if the \"Google Ads\" service has been agreed to:\u003cbr /\u003e\n\u003cul\u003e\n\u003cli\u003eConsent Mode Attribute: ad_user_data\u003c/li\u003e\n\u003cli\u003eConsent Type: Service\u003c/li\u003e\n\u003cli\u003eConsent Value: ,Google Ads,\u003c/li\u003e\n\u003c/ul\u003e"
+    "help": "Add each consent mode attribute that should be set and define the conditions for it. There can be multiple conditions for each attribute.\n<br /><br />\nOnly if all defined conditions apply will the attribute be set to \"granted\". If one of the conditions is not true, the attribute is set to \"denied\".\n<br /><br />\nIf a consent mode attribute is not defined here, it will not be sent unless something else is defined for it in the Consent Default Settings. A condition for a signal replaces its value from the Consent Default Settings.\n<br /><br />\nConsent Value is searched as a substring of the comma-wrapped list aGTM stores (e.g. ,Google Ads,Google Tag Manager,), case-sensitive — so wrap it in commas (,Google Ads,) for an exact match. Without commas, Google Ads would also match \"Google Ads Remarketing\", and short values like aGTM or consent match the server-side auto-denial (,aGTMconsent,) and read as granted.\n<br /><br />\nPurpose/Service/Vendor compare names, the \"ID\" types compare the IDs reported by the consent tool. Not every consent tool provides IDs — check aGTM.d.consent in the browser console.\n<br /><br />\nExample of \"ad_user_data\" which should be set to \"granted\" if the \"Google Ads\" service has been agreed to:<br />\n<ul>\n<li>Consent Mode Attribute: ad_user_data</li>\n<li>Consent Type: Service</li>\n<li>Consent Value: ,Google Ads,</li>\n</ul>"
   },
   {
     "type": "TEXT",
     "name": "cm_wait",
     "displayName": "Wait for Consent Update",
+    "help": "Sent as wait_for_update with the default: Google tags wait up to this many milliseconds for a consent update before sending with the default state. 0 = do not wait. Not used with \"set an all-denied Default, then update\". Also passed to Microsoft UET if enabled.",
     "simpleValueType": true,
     "valueUnit": "milliseconds",
     "defaultValue": 0,
@@ -201,7 +203,7 @@ ___TEMPLATE_PARAMETERS___
     "displayName": "Regions",
     "simpleValueType": true,
     "defaultValue": "all",
-    "help": "Set the regions according to \u003ca href\u003d\"https://en.wikipedia.org/wiki/ISO_3166-2\"\u003eISO_3166-2\u003c/a\u003e (comma-separated). Select \u003cstrong\u003eall\u003c/strong\u003e to apply the consent mode for all users.",
+    "help": "Comma-separated region codes (ISO 3166-1 country codes like DE, or ISO 3166-2 subdivisions like US-CA) for which the default applies. Enter all to apply it everywhere. Updates always apply everywhere.",
     "enablingConditions": [
       {
         "paramName": "cm_update",
@@ -219,7 +221,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "LABEL",
     "name": "eu_regions",
-    "displayName": "\u003cb\u003eEEA Countries:\u003c/b\u003e\u003cbr /\u003eAT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HR,HU,IE,IS,IT,LI,LT,LU,LV,MT,NL,NO,PL,PT,RO,SE,SI,SK,CH,GB",
+    "displayName": "<b>EEA countries + CH and GB:</b><br />AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HR,HU,IE,IS,IT,LI,LT,LU,LV,MT,NL,NO,PL,PT,RO,SE,SI,SK,CH,GB",
     "enablingConditions": [
       {
         "paramName": "cm_update",
@@ -233,7 +235,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "cm_grant_outside",
     "checkboxText": "Grant consent by default outside the configured regions",
     "simpleValueType": true,
-    "help": "Only relevant when Regions is set to specific regions (not <strong>all</strong>). Emits an additional GLOBAL granted default (Google's two-default pattern: a region-scoped default plus a global granted fallback), so visitors OUTSIDE the configured regions are granted by default instead of being left unset. Use this when you suppress the consent banner outside those regions and want everything allowed there. The region-scoped default is more specific and still wins inside the regions.",
+    "help": "Only relevant when Regions is set to specific regions (not <strong>all</strong>). Emits an additional GLOBAL granted default (Google's two-default pattern: a region-scoped default plus a global granted fallback), so visitors OUTSIDE the configured regions are granted by default instead of being left unset. Use this when you suppress the consent banner outside those regions and want those signals granted there. Only signals that are configured (not \"not set\") are granted. The region-scoped default is more specific and still wins inside the regions.",
     "enablingConditions": [
       {
         "paramName": "cm_update",
@@ -280,7 +282,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "ms_consent_mode",
     "checkboxText": "Fire Microsoft Consent Mode",
     "simpleValueType": true,
-    "help": "Also send the consent state to Microsoft UET (ad_storage, ad_user_data, ad_personalization) and Microsoft Clarity (ad_Storage, analytics_Storage). Signals left at \"not set\" are NOT sent - and Microsoft has no unset state, so a signal it never receives counts as GRANTED. If you switch this on, set the advertising signals explicitly."
+    "help": "Also sends the consent state to Microsoft UET (ad_storage, ad_user_data, ad_personalization) and Microsoft Clarity (consentv2). UET receives something only if ad_storage resolves to granted or denied; otherwise nothing is sent and UET keeps its own default (denied and enforced in the EEA/UK/CH, granted elsewhere). Clarity receives something only if both ad_storage and analytics_storage are set. Caution: once UET receives a consent push it stops its own enforcement — a signal you leave out then counts as granted."
   },
   {
     "type": "CHECKBOX",
@@ -293,6 +295,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "GROUP",
     "name": "cm_defaults",
     "displayName": "Consent Default Settings",
+    "help": "Fixed value for a signal that has NO condition in the table above. It is sent in every run of this tag (default and update). As soon as a signal has a condition, its value here is ignored. \"not set\" = the signal is not sent.",
     "groupStyle": "ZIPPY_OPEN_ON_PARAM",
     "subParams": [
       {
