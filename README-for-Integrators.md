@@ -154,7 +154,7 @@ aGTM.f.config({
     sid:     's-abc',                          // session ID
     uid:     'C.…',                            // user ID (C.* = upgraded cookie user, F.* = fingerprint)
     ga4sid:  '17163412742',                    // GA4-compatible session ID → use as GA4 `sid`
-    muidga4: 'ga4.e739429c6b5210.6c68813e',    // GA4-compatible user ID → use as GA4 `cid`
+    muidga4: 'ga4.e739429c6b5210.6c68813e',    // GA4-compatible user ID → GA4 `cid`, only with GA consent
     counter: 3,                                // visit counter (server-side auto-denial input; not branched client-side)
     source:  'it_webgains',                    // flat affiliate source (last-cookie-wins) — see §7
     consent: { /* see §6 preset */ },          // optional server-known consent → synchronous GTM injection
@@ -175,7 +175,7 @@ that only carries an affiliate `source` still populates `aGTM.d.session.source` 
 | `sid` | string | Session ID. Required for the preset to fully take effect; included in the consent-store POST. |
 | `uid` | string | User ID. Prefix `C.*` marks an upgraded stable cookie user, `F.*` a fingerprint user (both browser-observable in the cookie). Included in the consent-store POST; the library adopts a `C.*` value returned by the server. |
 | `ga4sid` | string | GA4-compatible session ID — usable **as-is** for the GA4 `sid` parameter. |
-| `muidga4` | string | GA4-compatible user ID — usable **as-is** for the GA4 `cid` parameter. |
+| `muidga4` | string | GA4-compatible user ID — usable **as-is** for the GA4 `cid` parameter. Derived by the Session API from the user ID: with a `C.*` cookie it stays linkable for the cookie's lifetime (up to 365 days), with a fingerprint id it changes daily. Send it to Google **only with GA consent**; without it, use an id that is random per session and has no link to the user (the Session API's `uidga4`, where your API returns it). |
 | `vct` | number | The Session API's `counter` under its aGTM name: requests **within the current session**, not visits. Consumed **server-side** (auto-denial decision); no client-side branch. |
 | `ret` | boolean | `vct > 0` — not the first request of this session. Drives the server-side consent auto-denial. |
 | `sst` | boolean | Always `true` — marks the session block as server-set. |
@@ -195,7 +195,7 @@ that only carries an affiliate `source` still populates `aGTM.d.session.source` 
 aGTM.d.session.sid        // session ID
 aGTM.d.session.uid        // user ID
 aGTM.d.session.ga4sid       // → GA4 `sid`
-aGTM.d.session.muidga4      // → GA4 `cid`
+aGTM.d.session.muidga4      // → GA4 `cid` (only with GA consent)
 aGTM.d.session.source       // affiliate source
 aGTM.d.session.sessionCount // visit count (NOT vct — see the table above)
 aGTM.d.session_status       // lifecycle (see §6)

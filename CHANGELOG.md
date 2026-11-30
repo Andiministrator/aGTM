@@ -223,6 +223,16 @@ Removed data keys: `aGTM.d.session_ready`, `aGTM.d.consent_sent`.
 The full per-change rationale follows; it is long because it doubles as the design
 record. If you only want to know what to touch, the points above are it.
 
+### Fixed — documentation: `muidga4` is a GA4 `cid` only with GA consent
+
+The session docs called `aGTM.d.session.muidga4` "usable as-is for the GA4 `cid`" without a
+condition, and the privacy data-flow record gave it the lifetime of the session window. The
+Session API derives it from the user id, so with a `C.*` cookie its prefix stays linkable for
+the cookie's lifetime (up to 365 days). `README-for-Integrators.md`,
+`README-for-Developers.md` and `PRIVACY-DATAFLOW.md` now say: send it to Google only with GA
+consent; without it, use an id that is random per session (`uidga4`, where the Session API
+returns it). No code change.
+
 ### Fixed — `aDOMready` / `aPAGEready` were pushed even with `dlStateEvents` off
 
 When GTM was injected before `DOMContentLoaded` or before `load` (common for `load`, e.g. with

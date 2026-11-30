@@ -547,7 +547,7 @@ The sGTM Client receives session data from the api4sgtm service and forwards it 
 | `eventCount` | number | Events in the current session |
 | `sessionCount` | number | **Visit** counter across sessions. This — not `vct` — is what "returning visitor, nth visit" means. |
 | `ga4sid` | string | GA4-compatible session ID — usable as-is for the GA4 `sid` parameter |
-| `muidga4` | string | GA4-compatible mapped user ID — usable as-is for the GA4 `cid` parameter |
+| `muidga4` | string | GA4-compatible mapped user ID — usable as-is for the GA4 `cid` parameter. Derived by the Session API from the user ID: with a `C.*` cookie it stays linkable for the cookie's lifetime (up to 365 days), with a fingerprint id it changes daily. Send it to Google **only with GA consent**; without it, use an id that is random per session and has no link to the user (the Session API's `uidga4`, where your API returns it). |
 | `source` | string | Flat affiliate source from the Sources API (last-cookie-wins) |
 | `attribution` | object | Keyed-by-method attribution; re-activates `resolveAttribution` |
 | `consent` | object | If present and valid, seeds `aGTM.d.consent` + `aGTM.d.consent_hash` and triggers synchronous GTM injection |
@@ -579,7 +579,7 @@ visitor — a detected bot is answered with HTTP 403 and never receives the libr
 aGTM.d.session.sid           // session ID
 aGTM.d.session.uid           // user ID
 aGTM.d.session.ga4sid        // GA4 sid
-aGTM.d.session.muidga4       // GA4 cid
+aGTM.d.session.muidga4       // GA4 cid (only with GA consent)
 aGTM.d.session_status        // see lifecycle table below
 aGTM.d.consent_hash          // last successfully POSTed serialized consent
 aGTM.d.consent_store_try     // retry budget of the consent-store POST: {hash, n, busy} (F-236)
