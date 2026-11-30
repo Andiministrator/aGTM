@@ -223,6 +223,17 @@ Removed data keys: `aGTM.d.session_ready`, `aGTM.d.consent_sent`.
 The full per-change rationale follows; it is long because it doubles as the design
 record. If you only want to know what to touch, the points above are it.
 
+### Fixed — `aDOMready` / `aPAGEready` were pushed even with `dlStateEvents` off
+
+When GTM was injected before `DOMContentLoaded` or before `load` (common for `load`, e.g. with
+a consent preset from the sGTM Client), the library attached `domready` / `pageready` directly
+as listeners. The browser passes its Event object, which the functions took for a
+caller-supplied event: it was pushed to the dataLayer regardless of `dlStateEvents`, carrying an
+extra `isTrusted` field. The listeners are now wrapped, so the events follow `dlStateEvents`
+again. **If a container triggers on `aPAGEready` / `aDOMready` while `dlStateEvents` is off**, it
+only worked by this accident — set `dlStateEvents: true` (sGTM Client: *Fire GTM dataLayer Events
+"aDOMready" and "aPAGEready"*).
+
 ### Fixed — help texts of all templates checked against the code
 
 Every help text, label and option name of the GTM templates and the sGTM Client was read against
@@ -239,8 +250,9 @@ the code. Texts that promised something the code does not do now describe what i
 - **Pageview Events tag:** "At DOMready" / "At PAGEready" currently send immediately (use a
   DOM Ready / Window Loaded trigger); the URL timer runs in every browser unless the fallback
   box is ticked; the viewport relation is page height ÷ viewport height.
-- **Click, Copy, Form, Scroll, Timer tags:** the "additional parameters" text no longer speaks
+- **Click, Form, Scroll, Timer tags:** the "additional parameters" text no longer speaks
   of a "text copy event"; the Timer tag takes one number of seconds per row, not a list.
+  **Copy, DL Repeat, iFrame Support tags and the variables:** help texts added or corrected.
 - **Consent Mode tag:** CH and GB are no longer called EEA countries; `wait_for_update`, the
   default settings and the Microsoft UET/Clarity behaviour are described as they work.
 - READMEs and `EVENTS.md` corrected in the same places.

@@ -20,7 +20,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "SELECT",
     "name": "thing",
     "displayName": "What to count?",
-    "help": "Words: number of words in the visible text of the page body (scripts and styles excluded), counted when the variable is evaluated. Images: number of loaded images larger than 250 × 250 px (natural size); images that are not loaded yet count as 0. Returns 0 before aGTM has loaded.",
+    "help": "Words: number of words in the text of the page body, including hidden elements (script, style and noscript excluded), counted when the variable is evaluated. Images: number of loaded images larger than 250 × 250 px (natural size); images that are not loaded yet count as 0. Returns 0 before aGTM has loaded.",
     "macrosInSelect": false,
     "selectItems": [
       {

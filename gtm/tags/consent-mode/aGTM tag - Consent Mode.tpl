@@ -39,7 +39,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "CHECKBOX",
     "name": "debug",
     "checkboxText": "Debug Mode",
-    "help": "Logs the configuration, the consent read from aGTM and every signal set to the browser console (GTM Preview / console). Turn off in production.",
+    "help": "Logs the configuration, the consent read from aGTM and every signal set to the browser console. Only active in GTM Preview / debug mode.",
     "simpleValueType": true
   },
   {
@@ -282,7 +282,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "ms_consent_mode",
     "checkboxText": "Fire Microsoft Consent Mode",
     "simpleValueType": true,
-    "help": "Also sends the consent state to Microsoft UET (ad_storage, ad_user_data, ad_personalization) and Microsoft Clarity (consentv2). UET receives something only if ad_storage resolves to granted or denied; otherwise nothing is sent and UET keeps its own default (denied and enforced in the EEA/UK/CH, granted elsewhere). Clarity receives something only if both ad_storage and analytics_storage are set. Caution: once UET receives a consent push it stops its own enforcement — a signal you leave out then counts as granted."
+    "help": "Also sends the consent state to Microsoft UET (ad_storage, ad_user_data, ad_personalization) and Microsoft Clarity (consentv2). UET receives something only if ad_storage resolves to granted or denied; otherwise nothing is sent and UET keeps its own default (denied and enforced in the EEA/UK/CH, granted elsewhere). Clarity receives something only if both ad_storage and analytics_storage are set. Caution: once UET receives a consent push it stops its own regional enforcement and its pickup of the Google Consent Mode state - from then on the ad_storage value set here decides alone."
   },
   {
     "type": "CHECKBOX",
@@ -295,7 +295,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "GROUP",
     "name": "cm_defaults",
     "displayName": "Consent Default Settings",
-    "help": "Fixed value for a signal that has NO condition in the table above. It is sent in every run of this tag (default and update). As soon as a signal has a condition, its value here is ignored. \"not set\" = the signal is not sent.",
+    "help": "Fixed value for a signal that has NO condition in the table above. It is sent in every run of this tag (default and update). As soon as a signal has a condition, its value here is ignored. \"not set\" = the signal is not sent (except in the all-denied default of \"set an all-denied Default, then update\", which denies all seven signals).",
     "groupStyle": "ZIPPY_OPEN_ON_PARAM",
     "subParams": [
       {

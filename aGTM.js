@@ -3,7 +3,7 @@
 /**
  * Global implementation script/object for Google GTAG and Tag Manager, depending on the user consent.
  * @version 1.5
- * @lastupdate 24.11.2026 by Andi Petzoldt <andi@petzoldt.net>
+ * @lastupdate 30.11.2026 by Andi Petzoldt <andi@petzoldt.net>
  * @repository https://github.com/Andiministrator/aGTM/
  * @author Andi Petzoldt <andi@petzoldt.net>
  * @documentation see README.md or https://github.com/Andiministrator/aGTM/
@@ -310,7 +310,7 @@ aGTM.f.config = function (cfg) {
   opt("dlSet", {}); // Set dataLayer variables, that should always be attached to an event
   opt("useListener", false); // Use an event listener to check the consent (true). If it is false, a timer will be used (default) to check the consent
   opt("dlOrgPush", ""); // "" or "log" or "use" or "restore": If the (GTM-)original dataLayer.push Function is changed (hooked), send an exception event ("log") or use the original dataLayer.push ("use") or replace the hooked dataLayer.push ("restore"). If you don't want to use it, leave it blank.
-  aGTM.c.dlStateEvents = typeof cfg.dlStateEvents == "boolean" ? cfg.dlStateEvents : false; // Fire GTM dataLayer Events for DOMloaded and PAGEready
+  aGTM.c.dlStateEvents = typeof cfg.dlStateEvents == "boolean" ? cfg.dlStateEvents : false; // Fire GTM dataLayer Events aDOMready and aPAGEready
   aGTM.c.aPageview = typeof cfg.aPageview == "boolean" ? cfg.aPageview : false; // Fire aPageview Event
 /* deprecated */  aGTM.c.vPageview = typeof cfg.vPageview == "boolean" ? cfg.vPageview : false; // Fire vPageview Event
   aGTM.c.sendConsentEvent = typeof cfg.sendConsentEvent == "boolean" ? cfg.sendConsentEvent : false; // Should aGTM send a separate Event with Consent Info?
@@ -1406,13 +1406,15 @@ aGTM.f.chkDPready = function () {
   if (state === "interactive" || state === "complete") {
     aGTM.f.domready(null);
   } else {
-    aGTM.f.evLstn(document, "DOMContentLoaded", aGTM.f.domready);
+    // Wrapped: the browser passes an Event, which vOb() accepts as a
+    // caller-supplied event and would push even with dlStateEvents off.
+    aGTM.f.evLstn(document, "DOMContentLoaded", function () { aGTM.f.domready(null); });
   }
   // Check if Page is fully loaded
   if (state === "complete") {
     aGTM.f.pageready(null);
   } else {
-    aGTM.f.evLstn(window, "load", aGTM.f.pageready);
+    aGTM.f.evLstn(window, "load", function () { aGTM.f.pageready(null); });
   }
 };
 

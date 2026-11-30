@@ -295,7 +295,7 @@ You'll find different configuration options here:
 
 #### Fire GTM dataLayer Event "aPageview"
 
-If ticked, aGTM pushes one dataLayer event `aPageview` per page load, directly after `aGTM_ready` when the first GTM container loads. It is not queued for consent: if a container with *Consent Check* = no loads before the decision, `aPageview` is pushed at that moment.
+If ticked, aGTM pushes one dataLayer event `aPageview` per page load, directly after `aGTM_ready` and `gtm.js` when the first GTM container loads. It is not queued for consent: if a container with *Consent Check* = no loads before the decision, `aPageview` is pushed at that moment.
 
 #### Send Virtual Pageviews
 

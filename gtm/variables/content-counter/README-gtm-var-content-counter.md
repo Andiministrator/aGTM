@@ -32,7 +32,7 @@ The **aGTM var - Content Counter** template counts either the number of words or
 
 - **Variable Type**: Select `aGTM var - Content Counter`.
 - **What to count?**: Choose between:
-  - **Words**: Counts the words in the visible text of the page body (scripts and styles excluded) at the moment the variable is evaluated.
+  - **Words**: Counts the words in the text of the page body, including hidden elements (script, style and noscript excluded) at the moment the variable is evaluated.
   - **Images**: Counts the loaded images larger than 250 × 250 px (natural size). Smaller images and images that are not loaded yet are not counted.
 
 ---
