@@ -88,16 +88,16 @@ authoritative shape** an integrator can rely on.
 | `aGTM.d.consent_store_try` | object | `run_cc()` | Retry budget of the consent-store POST: `{hash, n, busy}` — 3 POSTs per consent state, none in parallel for the same state; a 4xx other than 408/429, and 501, ends it after one POST. |
 | `aGTM.d.attribution` | object | `config()` via `resolveAttribution` | Keyed-by-method attribution (`{}` if none). See [§7](#7-sources--attribution). |
 | `aGTM.d.bot` | object | `config()` from `cfg.bot` | Bot-check verdict from the sGTM Client (`{}` if the check is off). See [§5b](#5b-bot-check-verdict). |
-| `aGTM.d.f` | array | `fire()` / `inject()` | Queue of events fired **before** consent; replayed as `hastyEvents`. |
+| `aGTM.d.f` | array | `fire()` / `inject()` | Queue of events fired **before** consent; handed to GTM once as `hastyEvents` in `aGTM_ready`. Not replayed by itself — see [§8](#agtm_ready--gtm-was-injected). |
 | `aGTM.d.dl` | array | `fire()` | Internal log of **every** event that passed through `aGTM.f.fire()`. |
 | `aGTM.d.init` | boolean | `inject()` | `true` once GTM has been injected into the DOM. |
 | `aGTM.d.config` | boolean | `config()` | `true` once config has been applied. |
 | `aGTM.d.is_iframe` | boolean | objinit | `true` if the page runs inside an iframe. |
 | `aGTM.d.gtmLoaded` | array | `config()`/`gtm_load` | Container IDs aGTM has run `gtm_load` for. Since v1.5 the entry is written *before* the script tag is inserted, so it records the attempt rather than a confirmed injection — and a container-less instance records the literal `'no_gtm_id'` (see *lifecycle without a container*). |
 | `aGTM.d.timer` | object | listeners/polls | Active `setInterval` handles (`consent`, `consent_poll`). |
-| `aGTM.d.errors` | array | `log()` | Collected error entries (also carried in `aGTM_ready`). |
+| `aGTM.d.errors` | array | `jserrors()` | Messages of captured JavaScript errors (not capped; also carried in `aGTM_ready`). |
 
-> **Do not** read `aGTM.d.f`/`aGTM.d.dl` to drive tags directly — use the [DL-Repeat engine](README-for-Developers.md#dl-repeat--late-enrichment-agtmfdlrepeat) or the `aGTM_ready`/`hastyEvents` replay. `aGTM.d.dl` contains **only** events that went through `aGTM.f.fire()` (raw `dataLayer.push` never enters it).
+> **Do not** read `aGTM.d.f`/`aGTM.d.dl` to drive tags directly — use the [DL-Repeat engine](README-for-Developers.md#dl-repeat--late-enrichment-agtmfdlrepeat) or your own code reading `aGTM_ready`'s `hastyEvents`. `aGTM.d.dl` contains **only** events that went through `aGTM.f.fire()` (raw `dataLayer.push` never enters it).
 
 ---
 
@@ -152,10 +152,11 @@ add custom fields to `cfg.session` server-side and read them in webGTM without a
 aGTM.f.config({
   session: {
     sid:     's-abc',                          // session ID
-    uid:     'C.…',                            // user ID (C.* = upgraded cookie user, F.* = fingerprint)
+    uid:     'C.…',                            // user ID (C.* = cookie user, F.* = server-side fingerprint id)
     ga4sid:  '17163412742',                    // GA4-compatible session ID → use as GA4 `sid`
     muidga4: 'ga4.e739429c6b5210.6c68813e',    // GA4-compatible user ID → GA4 `cid`, only with GA consent
-    counter: 3,                                // visit counter (server-side auto-denial input; not branched client-side)
+    vct:     3,                                // requests within this session (Session API "counter"), NOT visits — server-side auto-denial input
+    sessionCount: 2,                           // visits across sessions
     source:  'it_webgains',                    // flat affiliate source (last-cookie-wins) — see §7
     consent: { /* see §6 preset */ },          // optional server-known consent → synchronous GTM injection
     attribution: { /* see §7 */ }              // optional keyed-by-method attribution
@@ -172,8 +173,8 @@ that only carries an affiliate `source` still populates `aGTM.d.session.source` 
 
 | Field | Type | Description |
 |---|---|---|
-| `sid` | string | Session ID. Required for the preset to fully take effect; included in the consent-store POST. |
-| `uid` | string | User ID. Prefix `C.*` marks an upgraded stable cookie user, `F.*` a fingerprint user (both browser-observable in the cookie). Included in the consent-store POST; the library adopts a `C.*` value returned by the server. |
+| `sid` | string | Session ID. Included in the consent-store POST. Not required for the preset gate. |
+| `uid` | string | User ID. Prefix `C.*` marks a stable cookie user (the cookie carries it); `F.*` is the server-side fingerprint id of a visitor without such a cookie — not stored in a cookie, not unique per visitor, and never given a stored consent preset. Included in the consent-store POST; the library adopts a `C.*` value returned by the server. |
 | `ga4sid` | string | GA4-compatible session ID — usable **as-is** for the GA4 `sid` parameter. |
 | `muidga4` | string | GA4-compatible user ID — usable **as-is** for the GA4 `cid` parameter. Derived by the Session API from the user ID: with a `C.*` cookie it stays linkable for the cookie's lifetime (up to 365 days), with a fingerprint id it changes daily. Send it to Google **only with GA consent**; without it, use an id that is random per session and has no link to the user (the Session API's `uidga4`, where your API returns it). |
 | `vct` | number | The Session API's `counter` under its aGTM name: requests **within the current session**, not visits. Consumed **server-side** (auto-denial decision); no client-side branch. |
@@ -209,7 +210,9 @@ Wrap each in the [defensive JS Variable pattern](#webgtm--the-javascript-variabl
 
 `aGTM.d.bot` carries the verdict of the sGTM Client's optional bot check (an
 `api4filter`-style service). It is a deep-copy of `cfg.bot` and is `{}` when the
-check is disabled or did not answer.
+check is off, not exposed (`botCheckExpose`), or the page is a foreign (cross-site)
+embed. A filter that did not answer usably gives `band: "unknown"` with a `reason`
+(see below), not `{}`.
 
 **You only ever see a verdict as a non-blocked visitor.** A definitive bot is
 answered with HTTP 403 and never receives the library at all, so `aGTM.d.bot`
@@ -269,7 +272,7 @@ Written by the CMP-specific `consent_check` (from `cmp/cc_<name>.js`) and/or a p
 | Field | Type | Meaning |
 |---|---|---|
 | `hasResponse` | boolean | `true` once the CMP (or preset) has produced a decision. |
-| `services` | string | Granted services, comma-wrapped & sorted, e.g. `,ga4,gads,`. |
+| `services` | string | Granted services, comma-wrapped, e.g. `,ga4,gads,` (order as the CMP reports it; compare by membership, not by string). |
 | `purposes` | string | Granted purposes, comma-wrapped, e.g. `,analytics,`. |
 | `vendors` | string | Granted vendors, comma-wrapped. |
 | `consent_id` | string | CMP-issued consent ID (CCM19/Cookiebot/Sourcepoint/…). A new value = a real re-consent event. |
@@ -307,11 +310,11 @@ to distinguish a fresh visitor from a returning one with cached consent.
 
 | Value | Meaning |
 |---|---|
-| `""` | No `cfg.session` supplied (initial / standalone). |
+| `""` | No `cfg.session` supplied and no consent-store exchange yet (initial / standalone). |
 | `"preset"` | `cfg.session` accepted but no usable consent block — the CMP path runs normally. |
-| `"preset_with_consent"` | `cfg.session.consent` was valid and seeded; **synchronous** `call_cc()` fired → GTM injected on this tick. |
-| `"synced"` | A CMP decision differed from the preset, was POSTed to `consent_store_url`, server returned 2xx. |
-| `"confirmed"` | The CMP decision **matched** the preset — no POST needed. Also set when the server-side auto-denial stood because the CMP gave no decision (`services: ",aGTMconsent,"`) — check that before treating it as consent. |
+| `"preset_with_consent"` | `cfg.session.consent` was valid and seeded; `call_cc()` runs synchronously at the end of `config()`. GTM injects on this tick if a `consent_check` is already defined and the preset satisfies the consent condition — **not** for the Client's auto-denial preset (`services: ",aGTMconsent,"`), where the CMP is asked first for ~1.5 s. |
+| `"synced"` | The current decision was POSTed to `consent_store_url` and the server answered 2xx. Usually lasts only until the next `run_cc()` (the poll, every `consent_poll_ms`), which turns it into `"confirmed"`. |
+| `"confirmed"` | The current decision equals the last state the store has (it matched the preset, or was synced earlier on this page) — no POST needed. Also set when the server-side auto-denial stood because the CMP gave no decision (`services: ",aGTMconsent,"`) — check that before treating it as consent. |
 
 ### Preset consent (returning visitors)
 
@@ -322,7 +325,9 @@ When the sGTM Client injects a **valid** `cfg.session.consent`
 2. seeds `aGTM.d.consent_hash` via `aGTM.f.consent_serialize()`,
 3. sets `session_status = 'preset_with_consent'`,
 4. calls `aGTM.f.call_cc()` **synchronously at the end of `config()`** → GTM injects immediately,
-   **without** waiting for the live CMP.
+   **without** waiting for the live CMP — provided a `consent_check` is already defined and the preset
+   satisfies the consent condition. Exception: the Client's auto-denial preset (`services: ",aGTMconsent,"`)
+   does not inject on this tick; the CMP is asked first for ~1.5 s.
 
 > ⚠️ **Integration prerequisite (Consent Mode v2).** Because GTM injects under the *cached* consent
 > before the live CMP responds, a later correction arrives via the `aGTM_consent_update` event. **All
@@ -370,7 +375,9 @@ aGTM.f.call_cc();          // run_cc('init') → inject GTM if granted
 Most CMPs emit updates via **direct `dataLayer.push()`** (bypassing `fire()`), so aGTM also runs an
 **adaptive poll** (`start_consent_poll`, default every `consent_poll_ms = 2000` ms) that calls
 `run_cc('update')` for you — but **only when `consent_store_url` is set** (otherwise there's nothing to
-push). Set `consent_poll_ms = 0` to disable and drive updates manually via (c).
+push), `consent_poll_ms > 0` **and `useListener` is off**. With `useListener: true` (or `cmp: 'none'`)
+there is no poll at all — call `aGTM.f.run_cc('update')` from your CMP callback. Set
+`consent_poll_ms = 0` to disable and drive updates manually via (c).
 
 #### d) Bypass the consent gate for a single event (`_noConsent`)
 
@@ -443,7 +450,7 @@ method through `aGTM.f.resolveAttribution(method)` (a **HYBRID merge**) and stor
 | `cli` | first click-ID param value → API → `""` | scans `gclid, fbclid, msclkid, ttclid, gbraid, wbraid` (first match wins) |
 | `clp` | name of the matched click-ID param → API → `""` | e.g. `gclid` |
 | `cls` | derived from `clp` → API → `""` | `gclid/gbraid/wbraid`→`Google Ads`, `fbclid`→`Meta`, `msclkid`→`Microsoft Ads`, `ttclid`→`TikTok Ads` |
-| `sre` | `document.referrer` → API → `""` | session-source referrer |
+| `sre` | `document.referrer` → API → `""` | referrer of the current page view — on a follow-up page of the session that is your own previous page, which then replaces the session's referrer from the API |
 | `afs` | **API only** | Affiliate Source (last-cookie-wins, user-scoped, server-persisted) |
 | `lcs` | **API only** | last click source across sessions |
 | `fss` | **API only** | first session source ever for this user |
@@ -479,8 +486,11 @@ aGTM pushes these into `window[aGTM.c.gdl]` (default `dataLayer`). webGTM trigge
 
 ### `aGTM_ready` — GTM was injected
 
-Fired once per container as GTM loads. Carries the queued pre-consent events for replay and a small
-library-state object:
+Fired **once per page**, with the first container that loads (or once without a container). If a
+`noConsent` container is configured, that one `aGTM_ready` is pushed before any consent decision —
+consent-gated containers see the same event later, with `aGTMconsent.hasResponse` still `false`. Read
+the current state from `aGTM_consent_update` / `aGTM.d.consent`, not from `aGTM_ready`. Carries the
+queued pre-consent events and a small library-state object:
 
 ```javascript
 {
@@ -490,15 +500,16 @@ library-state object:
   aGTM: {
     version: '1.5',
     is_iframe: false,
-    hastyEvents: [ /* events fired before consent, to be replayed */ ],
-    errors: [ /* collected errors */ ]
+    hastyEvents: [ /* events fired before consent (the queue aGTM.d.f) */ ],
+    errors: [ /* messages of captured JavaScript errors */ ]
   }
 }
 ```
 
-`hastyEvents` is the queue (`aGTM.d.f`). A GTM **Custom Template** (see [`gtm/`](gtm/)) reads this array
-and re-fires each queued event through the dataLayer so tags that missed the pre-consent window still
-receive them.
+`hastyEvents` is the queue (`aGTM.d.f`). **Nothing replays it by itself:** use the GTM tag
+**"aGTM - DL Repeat"** (its default source is `aGTM.d.f`) or your own code reading `aGTM.hastyEvents`.
+Without one of them, events fired before consent never reach the dataLayer — and a parked `_post`
+event is never sent.
 
 > **`noConsent` containers** receive `aGTM_ready` **before** any consent decision — `aGTMconsent.hasResponse`
 > may be `false`. Don't use them for anything requiring consent.
@@ -543,7 +554,7 @@ aGTM.f.fire({ event: 'purchase', revenue: 99.90 });
 |---|---|---|
 | `event` | string | Event name. If it starts with `aGTM`, the consent gate is bypassed (internal lifecycle event). |
 | `_noConsent` | boolean | `true` bypasses the consent gate — pushed to dataLayer and POSTed immediately, no consent wait. The flag stays visible in the dataLayer event. |
-| `_post` | boolean \| object | `true` = POST with global `transport_*` defaults. Object `{ url, enc, salt, consent }` overrides per event. POST respects the consent gate unless `_noConsent` is also set. |
+| `_post` | boolean \| object | `true` = POST with global `transport_*` defaults. Object `{ url, enc, salt, consent }` overrides per event. POST respects the consent gate unless `_noConsent` is also set: an event parked before consent is POSTed only if it is replayed through `fire()` later (DL-Repeat tag). |
 | `_noDLPush` | boolean | `true` skips the GTM dataLayer push (no `sendnaus`/`iFrameFire`). Event is still logged in `aGTM.d.dl`/`aGTM.l`, POST still fires, `sendnaus_callback` still runs. |
 | `_post_sent` | boolean | If already `true`, the POST step is skipped (dedup guard; set by aGTM after sending). |
 
@@ -589,6 +600,9 @@ POST body shape your sGTM endpoint must decode:
 { "q": "<obfuscated string>" }
 ```
 
+`transport_enc` only takes effect with a salt ≥ 1 (`_post.salt`, `transport_salt` or `session_salt`);
+without one the body is sent as plain `{"e":…}`.
+
 `_post_sent: true` is set on the event after sending; the webGTM Community Tag checks this flag and
 **skips its own `sendPixel`** to avoid double-sending during replay.
 
@@ -618,8 +632,9 @@ the endpoint is your implementation's concern.
 Your `/aGTM.js` handler serves the library **and** injects an `aGTM.f.config({ session: {…} })` call
 (or merges into the integrator's config) carrying `sid`, `uid`, GA4 IDs, optional `consent`, `source`,
 and `attribution`. Shape: [§5](#5-session-data). When you serve the library, also auto-fill
-`consent_store_url` browser-side from `document.currentScript.src + '/aGTMconsent'` so reverse-proxy
-prefixes work transparently.
+`consent_store_url` browser-side from `document.currentScript.src`: the sGTM Client replaces everything
+from `/aGTM.js` on by `/aGTMconsent`, so a reverse-proxy prefix is kept. (It sets nothing for a
+cross-site embed or when its consent-store route is off.)
 
 ### The consent-store endpoint (`/aGTMconsent`)
 
@@ -631,11 +646,10 @@ Content-Type: text/plain;charset=UTF-8      // sent with credentials (withCreden
 { "e": {                              // the payload is wrapped in "e" (xsend envelope)
   "uid": "<user id>",                 // from aGTM.d.session.uid, if present
   "sid": "<session id>",              // from aGTM.d.session.sid, if present
-  "consent": {                        // blacklist: no gtmConsent/blocked/empty
+  "consent": {                        // blacklist: no gtmConsent/blocked; empty values are omitted, not sent as ""
     "hasResponse": true,
     "services": ",ga4,gads,",
     "purposes": ",analytics,",
-    "vendors":  "",
     "feedback": "…"
   }
 } }
@@ -650,8 +664,8 @@ For your endpoint that means:
   parser that keys on `application/json`, such as Express `json()`, sees an empty body).
 - **Cross-origin, answer with the exact origin**: `Access-Control-Allow-Origin: <the request Origin>`
   plus `Access-Control-Allow-Credentials: true`, and `Vary: Origin`. A wildcard `*` is not allowed with
-  credentials — the browser hides the response, the library sees status 0, retries three times and
-  never reaches `synced`. Allow only origins you operate.
+  credentials — the browser hides the response, the library sees status 0, sends the POST at most three
+  times and never reaches `synced`. Allow only origins you operate.
 - **Refuse cross-site writes**: CORS only governs reading. A foreign page can still deliver this POST
   (`mode: 'no-cors'`), with the visitor's cookie if it is `SameSite=None`. The sGTM Client answers a
   request marked `Sec-Fetch-Site: cross-site` from an origin outside its allow-list with `403` before
@@ -683,7 +697,7 @@ Handler responsibilities (the parts the **library** observes or depends on):
 ### The `gtm.js` request: `uidc` (v1.5)
 
 When the served config carries `uidc` (the aGTM Client sets it from *Consent Service / Purpose /
-Vendor*, see README §uidc), every `gtm.js` request aGTM makes to an **own** `gtmURL` ends in
+Vendor*, see README §uidc), every `gtm.js` request aGTM makes to a configured `gtmURL` ends in
 `&uidc=1` or `&uidc=0`. It answers one question for the container that serves `gtm.js` — typically a
 GTM Client with a user-ID template — which otherwise has no consent signal on that request: *is the
 consent requirement for the user-ID cookie granted?*
@@ -692,8 +706,10 @@ consent requirement for the user-ID cookie granted?*
   Client does it).
 - `0`: not granted, no decision yet (a `noConsent` container loading before the banner), or the aGTM
   Client's auto-denial.
-- **missing**: no requirement configured, *Cookie Mode: Never*, or Google's own `gtm.js` — treat it
-  as **not granted**.
+- **missing**: no requirement configured, *Cookie Mode: Never*, or no `gtmURL` set (the library then
+  loads Google's `gtm.js` without it) — treat it as **not granted**.
+- ⚠️ If `gtmURL` points at Google's address (the aGTM Client pre-fills *GTM Container URL* with it),
+  Google receives the parameter too. Enter your own server-side URL or clear that column.
 - **A snapshot** at the moment of the request. A later decision on the same page does not update
   it, so use it for this request only and never store it for later hits.
 
@@ -716,7 +732,9 @@ aGTM.d.bot.band / .score / .primarySignal                   // bot-check verdict
 **React in webGTM (dataLayer triggers):**
 
 ```
-aGTM_ready            → GTM injected; replay hastyEvents; read aGTM.version / aGTMconsent
+aGTM_ready            → once per page, first container; hastyEvents = queued pre-consent events
+                        (replayed only by the "aGTM - DL Repeat" tag or your own code);
+                        aGTMconsent may predate the decision (noConsent container)
 aGTM_consent_update   → consent changed; re-evaluate Consent Mode signals
 {{DLV - aGTMconsent.*}} / {{DLV - aGTMparams.*}}   → per-event snapshots
 ```
@@ -724,7 +742,7 @@ aGTM_consent_update   → consent changed; re-evaluate Consent Mode signals
 **Set/update consent:**
 
 ```javascript
-aGTM.f.config({ consent_events: 'cmpUpdate' });   // auto-trigger on a fire() event
+aGTM.f.config({ consent_events: 'cmpUpdate' });   // auto-trigger on a fire() event — part of your one config() call; a second config() is ignored
 aGTM.f.run_cc('update');                          // manual re-read
 aGTM.f.call_cc();                                 // initial decision → inject
 aGTM.f.fire({ event:'x', _noConsent:true });      // bypass gate for one event
