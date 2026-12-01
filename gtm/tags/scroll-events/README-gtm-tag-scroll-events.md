@@ -36,7 +36,7 @@ This template requires an existing **aGTM integration** within your GTM setup.
 
 - Tracks custom scroll depths with flexible configuration.
 - Sends events when users start scrolling.
-- Handles scenarios where the viewport is too small to scroll.
+- Optionally sends one event for pages that are too short for scroll tracking (see *No Scroll Event*).
 - Supports additional event parameters and Universal Analytics event tracking.
 
 ---
@@ -70,10 +70,7 @@ You can add custom parameters to the event using this table.
 ### Universal Analytics Event Parameters (`ua_event`)
 
 - **Checkbox**: `Add event_category, event_action and event_label`
-- When enabled, it will add:
-  - `event_category`: Set to "User Experience"
-  - `event_action`: Set to the defined `Event Name`
-  - `event_label`: Indicates scroll depth or scroll action.
+- When enabled, it adds `event_category` ("User Experience") and `event_action` (= event name). `event_label` (`>25%`, `User has scrolled`, …) is always set.
 
 ### Scroll Steps (`steps`)
 
@@ -88,12 +85,12 @@ You can add custom parameters to the event using this table.
 ### No Scroll Event (`noscrollevent`)
 
 - **Checkbox**: `Send an event if the viewport is too small to scroll`
-- **Description**: Sends an event if the content does not require scrolling.
+- **Description**: Scroll tracking only runs if the page is more than 1.5 times as high as the window. For shorter pages — including pages that do scroll a little — no step and no `scrolled` event is sent; with this option one event (same Event Name) is sent instead, with `event_label: "scroll tracking not necessary"` and no `scroll_depth`.
 
 ### Scroll Event (`isscrollevent`)
 
 - **Checkbox**: `Send an event when the user starts scrolling (only once per page)`
-- **Description**: Detects the first scroll action by the user and sends an event.
+- **Description**: Sends one extra event named **`scrolled`** (fixed name, `event_label: "User has scrolled"`) the first time the visitor scrolls down — only on pages where scroll tracking runs (see above).
 
 ---
 

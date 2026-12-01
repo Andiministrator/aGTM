@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [What is it for?](#what-is-this-document-it-for)
+- [What is it for?](#what-is-this-document-for)
 - [Available GTM Templates and Variables](#available-gtm-templates-and-variables)
 - [Container templates](#container-templates)
 
@@ -19,7 +19,7 @@ This Documentation lists the available GTM Templates and describes how to use th
 
 ## Available GTM Templates and Variables
 
-List of available **GTM Tag Templates***:
+List of available **GTM Tag Templates**:
 
 - **[Click Events](tags/click-events/README-gtm-tag-click-events.md)**
   Event Listener for Clicks in a page. Extremely customizable and provides much more information about the clicked object as the GTM-integrated click listener.
@@ -29,15 +29,15 @@ List of available **GTM Tag Templates***:
 - **[Copy Events](tags/copy-events/README-gtm-tag-copy-events.md)**
   If the user copies a text (e.g. EMail-Address, Phone Number, Product Name, ...), this Event Listener will send an dataLayer Event with information about the copied object.
 - **[DataLayer Repeat](tags/dl-repeat/README-gtm-tag-dl-repeat.md)**
-  This Template can re-send events that were send before the GTM was injected into the page or before the aGTMready event came into the dataLayer.
+  This template re-sends events that were sent before GTM was injected or before the `aGTM_ready` event reached the dataLayer. **Requires aGTM library v1.5+** (older libraries: warning, no replay).
 - **[Form Events](tags/form-events/README-gtm-tag-form-events.md)**
   Event Listener for Form Submits. Extremely customizable and provides much more information about the form (and form fields) as the GTM-integrated form listener.
 - **[iFrame Support](tags/iframe-support/README-gtm-tag-iframe-support.md)**
-  If activated, aGTM sends automatically events from an iFrame to the Top Frame of a page. This Tag Template is listening to this kind of messages and can send them into the dataLayer of the Top Frame Page. You can filter what events should pass or filtered out, whether the events should have an event name prefix, and so on.
+  If activated, aGTM sends automatically events from an iFrame to the Top Frame of a page. This Tag Template is listening to this kind of messages and can send them into the dataLayer of the Top Frame Page. You can filter what events should pass or filtered out, whether the events should have an event name prefix, and so on. Since v1.5 you must list the iFrame hostnames you expect; an empty list rejects every message.
 - **[Pageview Events](tags/pageview-events/README-gtm-tag-pageview-events.md)**
   With this Tag Template you can define when a Pageview event should be fired and what information it should have (e.g. Browser or Device Information, Page Information like Canonical or Robots Tag, Human Check, ...). The Tag can also be used as an Event Listener for DOM Ready and Window Loaded, providing additional information.
 - **[Scroll Events](tags/scroll-events/README-gtm-tag-scroll-events.md)**
-  This Event Listener sends customizable events when a user scrolls. You can define at what scrolling steps events should be fired or even if the user has started to scroll. Or whether the viewport is to small for Scrolling.
+  This Event Listener sends customizable events when a user scrolls. You can define at what scrolling steps events should be fired or even if the user has started to scroll. Or whether the page is too short for scroll tracking. Throttled, passive listeners need library v1.5+.
 - **[Timer Events](tags/timer-events/README-gtm-tag-timer-events.md)**
   This Tag Template fires Events after a customizable time. You can define the seconds and how often the event has to repeat and a lot more ...
 

@@ -66,13 +66,22 @@ You can define additional attributes to be included in the dataLayer with the Pa
 | `f_robots`               | `robots`             | Retrieves the value of the Robots tag.           |
 | `f_browser`              | `browser`            | Captures the browser type.                       |
 | `f_browser_version`      | `browser_version`    | Captures the browser version.                    |
-| `f_device`               | `device`             | Captures the device type (Desktop/Mobile).       |
+| `f_device`               | `device`             | Device type: `Desktop`, `Mobile`, `Bot`, or `Bot (JS Time)` (JS timing check). |
 | `f_os`                   | `os`                 | Captures the operating system.                   |
 | `f_screen_width`         | `screen_width`       | Retrieves the screen width in pixels.            |
 | `f_screen_height`        | `screen_height`      | Retrieves the screen height in pixels.           |
+| `f_viewport_width`       | (your name)          | Viewport width in pixels.                        |
+| `f_viewport_height`      | (your name)          | Viewport height in pixels.                       |
+| `f_viewport_relation`    | (your name)          | Page height ÷ viewport height, rounded.          |
+| `f_page_width`           | (your name)          | Document (page) width in pixels.                 |
+| `f_page_height`          | (your name)          | Document (page) height in pixels.                |
 | `f_locale`               | `locale`             | Captures the browser language and country code.  |
-| `f_dnt`                  | `dnt`                | Captures the DoNotTrack setting of the browser.  |
+| `f_js_ex_time`           | (your name)          | Real execution time of a 100 ms delay; selecting it switches the JS timing check on and delays the event by 100 ms. |
+| `f_dnt`                  | `dnt`                | DoNotTrack: `true` whenever the browser exposes any DNT value — also `"0"` (DNT explicitly off); `false` only if none is exposed. Not a reliable DNT signal. |
+| `f_cm` / `f_cmstr`       | (your name)          | Google's internal consent state (`google_tag_data.ics`) as object / JSON string. |
 | `f_count`                | `count`              | Event counter for this Pageview event.           |
+
+Instead of a predefined field you can also select a GTM variable; its value is sent as is.
 
 ### Bot Detection
 - **Parameter**: `use_js_check`
@@ -83,20 +92,21 @@ You can define additional attributes to be included in the dataLayer with the Pa
 - Virtual Pageviews (if the URL changes but no page (re)load takes place)
 
 ### Human Test
-- **Parameter**: `humanTest`
+- **Parameter**: `useHumanTest`
 - Allows you to check if the user is a human based on interactions like mouse movement or scroll events.
+- The event is sent once per firing of the tag, not once per page: if the tag fires on a second trigger (e.g. a virtual pageview), the test is armed again and the event can be sent again.
   - **Event Name**: `humanEvent`
   - **DataLayer Field Name**: `humanField`
 
 ### AdBlocker Test
-- **Parameter**: `adblockTest`
+- **Parameter**: `useAdBlockTest`
 - Detects if an AdBlocker is active.
   - **Event Name**: `adblockEvent`
   - **DataLayer Field Name**: `adblockField`
 
 ### Cookie Settings
 - **Parameter**: `useCookie`
-- Use cookies to avoid repeated tests for bot detection or human checks.
+- Sets a session cookie (value `1`) on the first page; on later pages of the session the JS timing check (unless switched on by the `f_js_ex_time` field), the human test and the ad blocker test are skipped.
   - **Cookie Name**: `cookieName`
   - **Default**: `_tr_Test_Result`
 

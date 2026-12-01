@@ -73,7 +73,7 @@ After importing the template, follow these steps to configure it:
 ### Download Event (`downloadevent`)
 
 - **Default**: `file_download`
-- Event name for clicks on downloadable files.
+- Event name for links to a file; adds `file_name` and `file_extension`. Wins over the outbound event name. Leave empty to use the normal Event Name.
 
 ### Outbound Settings (`outbound_settings`)
 
@@ -81,7 +81,7 @@ After importing the template, follow these steps to configure it:
 |----------------------|---------------------------------------------|-----------------------|
 | **Cross Domains**    | Comma-separated list of internal domains that are **not** treated as outbound. Your own hostname is always added automatically. | `example.com, sub.example.com` |
 | **Cross Matching**   | Matching level for internal/outbound decisions. `domain` (default) treats all subdomains of an internal domain as internal; `hostname` requires an exact host match. Leave unset to use `domain`. | `domain` |
-| **Outbound Event Name** | Event name used for outbound clicks (`outbound_event`). | `click_outbound` |
+| **Outbound Event Name** | Event name used for outbound clicks (`outbound_event`). Only for links (`<a>`). Leave empty to use the normal Event Name; the event still carries `outbound: 1`. | `click_outbound` |
 
 ### Contact Options (`contact_options`)
 
@@ -89,6 +89,21 @@ After importing the template, follow these steps to configure it:
 |-------------------------|--------------------------------------------|-----------------------|
 | **Use Contact**         | Use a different event name for email/phone clicks. | Checked/Unchecked    |
 | **Contact Prefix**      | Prefix for contact-related events.         | `contact_`            |
+
+#### Text Filter (`textfilter`)
+
+Masks `href` and `text` of **every** click event (not only email/phone clicks). The `html` field is **not** filtered.
+
+| Field                | Description                                | Example               |
+|----------------------|--------------------------------------------|-----------------------|
+| **Text Filter**      | Pattern to mask. Without *RegEx?* only the first exact, case-sensitive occurrence is replaced; with it, all matches of the regular expression, case-insensitively. | `@` |
+| **RegEx?**           | Treat the pattern as a regular expression. | Checked/Unchecked    |
+| **Replacement Text** | Text that replaces each match.             | `[at]`                |
+
+### Double Events (`fire_double_events`)
+
+- **Checkbox**: `Double Events active` (under *More Options*)
+- If a link is both a download/contact click and outbound, send the download/contact event first and then the outbound event. Requires an Outbound event name.
 
 ### Additional Event Parameters (`addparameter`)
 

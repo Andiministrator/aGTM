@@ -35,7 +35,7 @@ This template requires an existing **aGTM integration** within your GTM setup.
 ## Template Features
 
 - Captures form submit events with detailed form information.
-- Detects user interactions with form fields (e.g., clicks into input fields).
+- Detects user interactions with form fields (a field — input, textarea, select — receives focus, by mouse or keyboard).
 - Allows adding custom parameters to events.
 - Optionally includes Universal Analytics (UA) event data (`event_category`, `event_action`, `event_label`).
 
@@ -69,7 +69,7 @@ The **Form Submit Event** parameter defines the event name that is pushed into t
 
 ### Form Field Click Event (`clickevent`)
 
-The **Form Field Click Event** parameter sets the event name for when users click into form fields.
+The **Form Field Click Event** parameter sets the event name for when a form field (input, textarea, select) receives focus — by mouse or keyboard.
 
 - **Default**: `form_click`
 

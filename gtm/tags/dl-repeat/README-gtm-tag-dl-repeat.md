@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The **aGTM DL Repeat Template** is designed to repeat events that were sent before Google Tag Manager (GTM) was fully loaded or before the `aGTMready` event was fired in the `dataLayer`. This template is especially useful for capturing events that occurred before the user's consent was given or before GTM was fully initialized.
+The **aGTM DL Repeat Template** is designed to repeat events that were sent before Google Tag Manager (GTM) was fully loaded or before the `aGTM_ready` event was fired in the `dataLayer`. This template is especially useful for capturing events that occurred before the user's consent was given or before GTM was fully initialized.
 
 - **Version**: 1.5.1
 - **Last Updated**: 24.06.2026
@@ -68,19 +68,19 @@ After importing the template, follow these steps to configure it:
 | **gtmFired**    | Repeat events from the GTM `dataLayer`.                                     | Unchecked (default)              |
 | **agtmFired**   | Repeat events fired using `aGTM.f.fire`. **Enabled by default.**            | Checked (default)                |
 | **messages**    | Repeat dataLayer messages (events without an event name).                   | Unchecked                        |
-| **whitelist**   | Event names to include (comma-separated). Use `*` as a wildcard.            | `eventA, eventB_*`               |
-| **blacklist**   | Event names to exclude (comma-separated). Use `*` as a wildcard.            | `eventC, eventD_*`               |
+| **whitelist**   | Event names to include (comma-separated). Use `*` as a wildcard. Case does not matter. Does not apply to messages without an `event`. | `eventA, eventB_*`               |
+| **blacklist**   | Event names to exclude (comma-separated). Use `*` as a wildcard. Case does not matter. Does not apply to messages without an `event`. | `eventC, eventD_*`               |
 
-> **Note:** At least one of **gtmFired** / **agtmFired** must be enabled — otherwise the tag skips every event and does nothing. `agtmFired` is on by default so the tag works out of the box.
+> **Note:** At least one of **gtmFired** / **agtmFired** must be enabled — otherwise the tag skips every event and does nothing. `agtmFired` is on by default so the tag works out of the box for events sent via `aGTM.f.fire`; for raw `dataLayer.push` events from before GTM loaded, also enable `gtmFired`. Events whose name starts with `aGTM` are never repeated.
 
 ### Late-Enrichment (post-load replay)
 
 | Parameter            | Description                                                                                              | Example            |
 |----------------------|----------------------------------------------------------------------------------------------------------|--------------------|
 | **source** *(What should be repeated?)* | `Before consent / before GTM loaded` (default, original behaviour) · `Everything in the dataLayer` (covers raw `dataLayer.push` — **recommended for shops**) · `Only events sent via aGTM.f.fire` (advanced). | Everything in the dataLayer |
-| **gateEvents** *(Wait for event(s) before repeating)* | Repeat only once **all** of these events have appeared (comma-separated, e.g. `user_data`). Empty = repeat immediately. The tag waits on its own — no extra trigger needed. | `user_data` |
+| **gateEvents** *(Wait for event(s) before repeating)* | Repeat only once **all** of these events have appeared (comma-separated, e.g. `user_data`). Empty = repeat immediately. The tag waits on its own — no extra trigger needed. The events are looked up in the source chosen above — with the default source *Before consent / before GTM loaded* a late event is never seen, so use *Everything in the dataLayer* when you wait for one. | `user_data` |
 | **fallbackTimeout** *(Give up waiting after (ms))* | How long to wait for the events above before repeating anyway (e.g. `1500`). Covers guests without the awaited event. `0` = no fallback: the repeat runs only if the awaited events arrive within 30 seconds; after that the tag stops waiting and repeats nothing. | `1500` |
-| **clearEcom**        | Reset ecommerce (`ecommerce: null`) before each repeated event, so GA4 values don't bleed between events. | Unchecked          |
+| **clearEcom**        | Reset ecommerce (`ecommerce: null`) before each repeated event that carries `ecommerce`, so GA4 values don't bleed between events. Only sent when GTM consent is present. | Unchecked          |
 
 ### Advanced Settings
 
@@ -88,7 +88,7 @@ After importing the template, follow these steps to configure it:
 |---------------------|---------------------------------------------------------------------------|--------------------|
 | **maxEvents**       | Maximum number of events to repeat (set to 0 for no limit).               | `100`              |
 | **gtmEvents**       | Repeat internal GTM events (`gtm.start`, `gtm.load`, etc.).               | Unchecked          |
-| **addparameter**    | Additional parameters to include in the repeated events.                  | `key=value`        |
+| **addparameter**    | Additional parameters to include in the repeated events (Name/Value table). Existing fields of the same name are overwritten. | Name `replay`, Value `yes` |
 
 ---
 
@@ -120,10 +120,11 @@ aGTM.d.dl.map(function(e){return e.event})   // only aGTM.f.fire events
 dataLayer.map(function(e){return e.event})    // everything, incl. raw pushes
 ```
 
-- If your `view_cart` / `purchase` / `user_data` show up in `aGTM.d.dl` → use
-  **`aGTM.d.dl`**.
+- If your `view_cart` / `purchase` / `user_data` show up in `aGTM.d.dl` → choose
+  **Only events sent via aGTM.f.fire (advanced)**.
 - If they only show up in the **live dataLayer** (the normal case for Shopware
-  & co. that just `dataLayer.push`) → use **Live GTM dataLayer**.
+  & co. that just `dataLayer.push`) → choose **Everything in the dataLayer
+  (recommended for shops)**.
 
 ### Setup — one trigger, the tag waits on its own
 
@@ -134,6 +135,9 @@ multi-event trigger, no extra control event.
 1. **This tag**
    - *What should be repeated?* = **Everything in the dataLayer** (the usual
      choice for shops; see "Pick the right source" above).
+   - *Send Events of GTM dataLayer* = **on**. Shop events pushed before aGTM
+     loaded GTM (typically `view_item` on page load) are only repeated with this
+     option.
    - *Wait for event(s) before repeating* = the late event, e.g. `user_data`.
      **Recommended when the wait-event only exists for some visitors** (e.g.
      `user_data` only for logged-in users): make it **conditional** so guests
@@ -147,8 +151,9 @@ multi-event trigger, no extra control event.
    - **Trigger** = a **single** trigger, e.g. **All Pages** (or an early event
      like `aPageview`). One trigger is enough — the tag waits for the
      wait-event(s) on its own.
-   - **Tag firing options** = `Once per event` or `Unlimited` — **not** "Once
-     per page" (that would limit the tag to a single firing).
+   - **Tag firing options** = any. The engine repeats at most once per page
+     anyway; only with a fallback timeout of `0` can a later firing start a new
+     wait after the first one gave up.
 2. **Consumer tags** (Enhanced Conversions, Criteo, …) — trigger them on
    `aGTMrepeated` **equals** `true`, and **exclude** the original pass (so each
    fires exactly once, on the repeated round).
@@ -246,7 +251,7 @@ flooding your exception/monitoring stream. Needs a fallback timeout > 0.
 ## Debugging and Testing
 
 ### Enabling Debug Mode
-To view debug messages in the browser console, ensure that your aGTM integration is set to `debug: true`.
+Tick **Enable debug logging** (More Settings). The tag logs its configuration (`aGTM DL Repeat:`), the library logs start, invalid conditions and the result (`aGTM dlrepeat:`).
 
 ### Checking Event Data
 - Use the **Google Tag Assistant** or **GTM Preview Mode** to verify that events are firing as expected.

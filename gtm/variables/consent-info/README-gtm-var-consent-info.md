@@ -52,6 +52,7 @@ the CMP check function directly.
 
 - aGTM must be loaded and initialized before this variable is evaluated.
 - The consent data (`aGTM.d.consent`) must be populated by the configured CMP check function.
+- Before aGTM has loaded the variable returns an empty object `{}` — also when *Return it as Base64 String* is ticked.
 
 ---
 

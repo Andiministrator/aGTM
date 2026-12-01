@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [What is it for?](#what-is-this-document-it-for)
+- [What is it for?](#what-is-this-document-for)
 - [General Usage](#general-usage)
 - [No Consent Check](#no-consent-check)
 - [Supported CMPs](#supported-cmps)
@@ -41,12 +41,16 @@ If you don't need a Consent Check, you can use the following value for the `cmp`
 
 - `"none"`
 
+GTM is then loaded immediately, without any consent gate: `gtmPurposes`/`gtmServices`/`gtmVendors` are ignored and every event goes straight to the dataLayer. Use it only where no consent is required. If you leave `cmp` empty instead, aGTM waits for a `consent_check` function that you provide yourself.
+
 ---
 
 ## Supported CMPs
 
 Select the value of `cmp` from the following options of your CMP.
-If you can't find your Consent Tool listet here, feel free to contact us.
+If you can't find your Consent Tool listed here, feel free to contact us.
+
+With the sGTM Client, choose the same CMP under *Used CMP*; all adapters listed here are available there except the two JTL ones.
 
 ### Acris Cookie (Shopware)
 
@@ -62,6 +66,8 @@ Use the following value for the `cmp` Parameter:
 
 - jtl_consent
 
+Not offered in the sGTM Client's *Used CMP* list — load it as a standalone `cmp/` file or paste it as custom consent code.
+
 ### JTL EU Cookie
 
 Consent check for the JTL shop platform using the JTL EU Cookie plugin.
@@ -69,6 +75,8 @@ Consent check for the JTL shop platform using the JTL EU Cookie plugin.
 Use the following value for the `cmp` Parameter:
 
 - jtl_eu_cookie
+
+Not offered in the sGTM Client's *Used CMP* list — load it as a standalone `cmp/` file or paste it as custom consent code.
 
 ### Perspective Funnel
 
@@ -378,24 +386,24 @@ And for Usercentrics Version 3:
 You can check the output of the Consent Check within your Browser Console.
 
 Open your Browser Console (Button "F12" in most cases), type `aGTM` and press "Enter".
-You'll get the object aof aGTM. Open it using the small arrow (click on "►").
+You'll get the object of aGTM. Open it using the small arrow (click on "►").
 
 Now you see a lot of data from aGTM, ordered by letters - but we need only a few pieces of data:
 
 - "c" stands for configuration - here you can find, what configuration options were used by aGTM.
 
-- "d" stands for data - here yo find all data of aGTM (mostly within sub-objects).
+- "d" stands for data - here you find all data of aGTM (mostly within sub-objects).
   Following the information of "d" what we need:
   
-  - "cm" stands for Consent Mode (data).
+  - "cm" - the Google Consent Mode signals last set by the *aGTM - Consent Mode* tag (absent if that tag is not used).
   
   - "consent" stands for Consent Information - here you'll find whether the consent was accepted or not (yet) and for what purposes/services the Consent was given.
     Following some explanations:
     
-    - "hasResponse" - if this parameter is false, we have no consent information yet. If it is true, the consent information is available (either the user gave it or the CMP restored it from a cookie).
+    - "hasResponse" - if this parameter is false, we have no consent information yet. If it is true, the consent information is available (either the user gave it, the CMP restored it from a cookie, or the sGTM Client handed in a stored decision).
     
-    - "feedback" - this is a readable short information about the users choise.
+    - "feedback" - this is a readable short information about the users choice.
     
-    - "blocked" - the Consent Tool was blocked by a Tracking Blocker.
+    - "blocked" - only set by the sGTM Client's auto-denial preset (it mirrors the Client option "auto deny → load GTM"; the Clickskeks and Acris adapters merely default it to `false`). While it is present, it is the value of `gtmConsent` whenever the consent conditions do not match. It is removed as soon as aGTM re-reads the CMP (every consent update). A CMP blocked by an ad blocker does **not** set it: that is simply "no decision yet" (see Consentmanager above).
 
 ---

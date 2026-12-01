@@ -32,6 +32,7 @@ This template is used to capture events fired from an embedded iFrame and send t
 
 ## Setup Instructions
 
+0. **Prepare both pages**: In the **iFrame** page, configure aGTM with `iframeSupport: true`. Put this tag into the GTM container of the **top** page; inside an iFrame it does nothing.
 1. **Download the Template**: Ensure that the template file `aGTM tag - iFrame Support.tpl` is placed in your GTM workspace.
 2. **Configure the Tag**: Add a new tag in your GTM container using this template.
 3. **Customize the Parameters**: Follow the configuration options below to set up your iFrame event tracking.
@@ -123,7 +124,7 @@ Define custom dataLayer variables and additional parameters to be included in th
 ## Usage Examples
 
 ### Example 1: Capturing Events from Specific iFrames
-Set up the hostname filter to only capture events from `example.com` iFrames:
+Set up the hostname filter to only capture events from an iFrame on exactly `example.com` (add `www.example.com` as its own row if needed):
 ```
 Hostname: example.com
 Regexp?: No
@@ -155,7 +156,7 @@ Add Prefix to all Events: Yes
 | Parameter       | Description                          |
 |-----------------|--------------------------------------|
 | Filter Type     | Include, exclude, or prefix events   |
-| Filter Pattern  | Pattern to match event names         |
+| Filter Pattern  | Pattern to match event names. Without RegEx the name must match exactly; a RegEx pattern matches anywhere in the name, case-insensitively. |
 | Is RegEx?       | Check if the pattern is a regex      |
 
 ### Additional Event Parameters Table
