@@ -190,6 +190,11 @@
             "value": "true"
           },
           {
+            "type": "TEMPLATE",
+            "key": "asn_block",
+            "value": ""
+          },
+          {
             "type": "LIST",
             "key": "ck_consent",
             "list": []
