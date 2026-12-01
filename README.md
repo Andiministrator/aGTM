@@ -319,7 +319,7 @@ Fires the GTM dataLayer Events `aDOMready` (DOM content loaded) and `aPAGEready`
 
 ### aPageview
 
-Fires `aPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this happens before any consent decision.
+Fires `aPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this usually happens before the consent decision (see `gtm` → noConsent).
 
 - Type: boolean
 - Example: `true`
@@ -327,7 +327,7 @@ Fires `aPageview` right after `aGTM_ready` when the first GTM container is injec
 
 ### vPageview (deprecated)
 
-Fires `vPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this happens before any consent decision.
+Fires `vPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this usually happens before the consent decision (see `gtm` → noConsent).
 **Attention!** The option `vPageview` was replaced by `aPageview` in aGTM 1.4 and will be removed in aGTM 2.0. The `vPageview` event of *vPageviews* (virtual pageviews) is not affected.
 
 - Type: boolean
@@ -702,7 +702,7 @@ be requested explicitly.
 |---|---|---|
 | **Consent check switched off** | No CMP is consulted at all. aGTM records `hasResponse: true` with the feedback *“No Consent Check configured”* and injects GTM right away. | `cmp: 'none'` |
 | **No consent conditions configured** | **Changed in v1.5: this is now fail-closed** — with no requirement configured, GTM is not loaded at all. Up to v1.4 the check had nothing to require, was satisfied by anything including a rejection, and GTM loaded after “reject all”. To deliberately run without a gate, say so explicitly. | `gtmPurposes` / `gtmServices` / `gtmVendors`, resp. the *Consent Check Conditions* table of the sGTM Client (**ships empty**). Opt-out: `allowEmptyConsentConditions: true` |
-| **`noConsent` containers** | Containers marked `noConsent: true` are injected at startup, before any decision. Intended for loading a CMP or consent-free diagnostics. | `gtm` container table, column *Consent Check* |
+| **`noConsent` containers** | Containers marked `noConsent: true` are injected at startup, usually before the decision. Intended for loading a CMP or consent-free diagnostics. | `gtm` container table, column *Consent Check* |
 | **Server-side auto-denial** | The sGTM Client records “no consent” for a returning visitor without a stored decision (only with *Enable Consent Store route* on, *consent_store_enc* and *useListener* off), and — with `auto_deny_load_gtm` (default **on**) — still loads GTM: tags gated on `aGTMconsent` and tags without a consent condition fire, nothing that requires a CMP consent. | sGTM Client, *auto_deny_load_gtm* |
 | **iFrame mode** | Inside an iframe, aGTM grants consent itself and skips the CMP check — the decision is expected to have been made in the parent document, which runs its own check, and events are forwarded there via `postMessage`. Note that this **also injects whatever GTM container is configured for the iframe instance**; if the iframe should only forward events to the parent, configure no container for it. From v1.5 the receiving "aGTM iFrame Support" tag in the parent **must** have the iframe's hostname in its allow-list, and it strips aGTM's control flags out of the message — see that tag's README before relying on `_noConsent` from an iframe. | `iframeSupport` |
 
@@ -1078,7 +1078,7 @@ Q: *Why is outdated Javascript code used, e.g. var instead of let/const or objec
 A: There are tracking setups where it is not possible to integrate source code directly. Sometimes you can enter a Google Tag Manager Container ID there, which will fire a Google Tag Manager.
 You can use this to fire a second GTM container with this code, which then has the logic provided by this script.
 It's not nice, but sometimes it's the only solution.
-In any case, the Google Tag Manager unfortunately only accepts Javascript up to ECMAscript 5, which means we are tied to old spellings.
+In any case, the library runs in every visitor's browser, old ones included, and in places such as GTM Custom HTML tags that have long rejected newer syntax — and the minifier does not transpile. So the source stays in ES5.
 
 Q: *What happens if there are Events were pushed in the GTM dataLayer (or fired via aGTM.f.fire), before the GTM was injected?*
 A: aGTM parks them and hands them to GTM once, as `aGTM.hastyEvents` inside the `aGTM_ready` event; it does not push them again by itself. The GTM Custom Template "aGTM - DL Repeat" repeats them in the dataLayer (see [EVENTS.md](EVENTS.md)).
