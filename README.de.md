@@ -139,9 +139,9 @@ aGTM.f.init();
 | `transport_salt` | number | `0` | Salt für die Verschleierung (ganzzahlig, >= 1) |
 | `user_id` | string | `""` | Optionale eingeloggte CRM-ID; aGTM legt sie nur unter `aGTM.c.user_id` ab und nutzt sie nicht selbst |
 | `session_salt` | number | `0` | Salt für die Verschleierung des Consent-Store-POSTs; auch Fallback für `transport_salt` |
-| `consent_store_url` | string | `""` | POST-Endpunkt für Consent-Diffs (sGTM Client persistiert in Session API). Wird vom sGTM Client browserseitig aus `document.currentScript.src` + `/aGTMconsent` gebaut — funktioniert mit Reverse Proxy transparent |
-| `consent_store_enc` | boolean | `false` | Consent-Store POST-Payload mit `session_salt` verschleiern (keine Verschlüsselung) |
-| `consent_poll_ms` | number | `2000` | Intervall (ms) für CMP-State-Change-Polling nach erfolgreichem Init. `0` = aus. Nur aktiv wenn `consent_store_url` gesetzt. Fängt CMPs ab, die ihre Updates direkt per `dataLayer.push()` feuern (CCM19, Cookiebot, Usercentrics, …) und damit `aGTM.f.fire()` umgehen |
+| `consent_store_url` | string | `""` | POST-Endpunkt für Consent-Diffs (sGTM Client persistiert in Session API). Im sGTM-Client-Betrieb baut aGTM sie im Browser aus der Skript-Adresse: alles bis `/aGTM.js` (ohne Query) plus `/aGTMconsent` — funktioniert mit Reverse Proxy transparent. Bei einer fremden Cross-Site-Einbindung, die nicht freigegeben ist, wird keine gesetzt |
+| `consent_store_enc` | boolean | `false` | Consent-Store POST-Payload mit `session_salt` verschleiern (keine Verschlüsselung). **Auf `false` lassen:** der sGTM Client antwortet darauf mit 501 und speichert nichts |
+| `consent_poll_ms` | number | `2000` | Intervall (ms) für CMP-State-Change-Polling nach erfolgreichem Init. `0` = aus. Nur aktiv wenn `consent_store_url` gesetzt und `useListener` nicht gesetzt ist. Fängt CMPs ab, die ihre Updates direkt per `dataLayer.push()` feuern (CCM19, Cookiebot, Usercentrics, …) und damit `aGTM.f.fire()` umgehen |
 | `session` | object | `null` | Vom sGTM Client vorbelegtes Session-Objekt (`{sid, uid, consent?, ...}`) — wenn `consent` gültig, GTM injiziert ohne CMP-Wait |
 
 ---

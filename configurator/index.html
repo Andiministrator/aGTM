@@ -1423,7 +1423,7 @@ console.log('Consent callback:', action);"></textarea>
               <div>
                 <h3 class="font-medium ">inject_callback</h3>
                 <p class="text-xs" style="color:#64748b;">
-                  Wird aufgerufen, sobald eine Consent-Entscheidung vorliegt – auch wenn GTM nicht geladen wurde (siehe <code>aGTM.d.init</code>) – und erneut bei jeder Consent-Änderung, solange GTM nicht geladen ist.
+                  Wird aufgerufen, sobald eine Consent-Entscheidung vorliegt – auch wenn GTM nicht geladen wurde (siehe <code>aGTM.d.init</code>) – und erneut bei jeder Consent-Änderung, solange GTM nicht geladen ist. Kann auch bei derselben Entscheidung mehrfach kommen (z. B. mit Vorgabe vom sGTM Client): <code>aGTM.d.init</code> prüfen.
                 </p>
               </div>
               <label class="flex items-center gap-2 cursor-pointer">
