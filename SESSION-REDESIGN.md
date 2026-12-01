@@ -23,7 +23,7 @@ Replace the client-side session-API roundtrip (`session_fetch()` + auto-denial +
 
 ## 2. Architecture
 
-### Before (current code on `dev`)
+### Before (pre-v1.5)
 
 ```
 Browser                                 Server
@@ -53,15 +53,18 @@ Browser                                 sGTM Client
   │                                       │   ├── internal: Session API
   │                                       │   │  (uid → session{counter,consent?})
   │                                       │   │
-  │                                       │   ├── if no consent && counter>0:
+  │                                       │   ├── if nothing on file && counter>0
+  │                                       │   │  && consent store live && !useListener:
   │                                       │   │  inject server-side auto-denial
   │                                       │   │  into cfg.session.consent
+  │                                       │   │  (a stored consent is passed only
+  │                                       │   │  for a C.* cookie, store live)
   │                                       │   │
   │◄── library + injected cfg.session ────┤   │
   │      (incl. cfg.session.consent       │   │
   │       if known or auto-denied)        │   │
   │                                       │
-  ├── init() ──► aGTM.d.session  = preset │
+  ├── config() ► aGTM.d.session  = preset │
   │              aGTM.d.consent  = preset │
   │              aGTM.d.consent_hash = h  │
   │              → inject GTM if consent  │
@@ -82,21 +85,23 @@ One library load doubles as session refresh. CMP no longer blocks GTM injection 
 
 ### `cfg.session` (injected by sGTM Client into the library response)
 
-Same shape as today's session response, with **one new optional key**:
+The main fields (the Client also sends `source`, `attribution`, the session counters and `ga4sid`/`muidga4`):
 
 | Field | Type | Note |
 |---|---|---|
-| `sid` | string | Session ID (required for preset to take effect) |
+| `sid` | string | Session ID |
 | `uid` | string | User ID |
-| `vct` | number | Visit counter (used **server-side** for auto-denial decision) |
-| `consent` | object \| undefined | **NEW.** Pre-known consent for this session; same shape as `aGTM.d.consent`. Absent = server has no consent on file yet. |
+| `vct` | number | The Session API's `counter` — requests within the current session, **not** visits (that is `sessionCount`); `ret = vct > 0` drives the server-side auto-denial |
+| `consent` | object \| undefined | **NEW.** Pre-known consent for this session; same shape as `aGTM.d.consent`. Absent = no consent is passed (nothing on file, or a stored decision withheld — see §7b, "Read path closed"). |
 | *(any)* | * | Stored as-is in `aGTM.d.session` |
+
+The preset is accepted when the object carries `sid`, `consent`, `attribution` or `source`. Full field list: [ARCHITECTURE.md](ARCHITECTURE.md), `aGTM.d.session`.
 
 `ret`, `cst`, `sst` are no longer consumed client-side (auto-denial is server-driven). They may still appear in `aGTM.d.session` if the server emits them, but aGTM does not branch on them.
 
 ### Consent-store request (browser → sGTM Client)
 
-POST to `aGTM.c.consent_store_url`. When the library is served by the sGTM Client, this URL is auto-built as `https://<sgtm-host>/aGTMconsent` (fixed path). Body = current `aGTM.d.consent` minus client-derived fields:
+POST to `aGTM.c.consent_store_url`. When the library is served by the sGTM Client (with the consent store enabled, and not for a cross-site embed), this URL is built in the browser from the URL aGTM.js was loaded from (everything before `/aGTM.js`) plus `/aGTMconsent`, so a reverse-proxy prefix is kept. Body = current `aGTM.d.consent` minus client-derived fields:
 
 ```json
 {
@@ -112,7 +117,7 @@ POST to `aGTM.c.consent_store_url`. When the library is served by the sGTM Clien
 }
 ```
 
-Excluded from payload: `gtmConsent`, `blocked` (both client-derived). Obfuscation (Base64 + Caesar shift, not encryption): optional, via `aGTM.c.session_salt` (kept) — but see the 501 guard in §Encrypted-mode guard, it is unusable server-side. Server returns `{ok:true}` (or empty 204); response body is not consumed by aGTM.
+Excluded from payload: `gtmConsent`, `blocked` (both client-derived). Obfuscation (Base64 + Caesar shift, not encryption): optional, via `aGTM.c.session_salt` (kept) — but see the 501 guard in §Encrypted-mode guard, it is unusable server-side. The server answers with the Session API's status and `{ok, uid}`; aGTM parses the body and adopts `uid` when it starts with `C.` (see §7b, Library handoff). A non-2xx keeps the hash for a bounded retry.
 
 ---
 
@@ -148,7 +153,7 @@ aGTM.f.consent_serialize = function(c) {
 - ES5-safe (no `let`/arrow), no JSON.stringify on top-level (sorted keys explicit).
 - For `services` / `purposes` / `vendors`: aGTM stores these as sorted comma-wrapped strings (e.g. `,a,b,c,`); equality compare suffices.
 - **Empty/null skip is load-bearing for B2.** The hash and the consent-store POST payload share the same blacklist (gtmConsent, blocked, empty/null) so the server's full-replace persistence matches what the diff hash represents. Revoked-everything cases (services cleared) still produce a real diff because the *previous* hash carried the populated value while the new hash drops it.
-- **CMP non-determinism warning:** if a CMP ever writes a per-page-load timestamp or random nonce into `aGTM.d.consent`, every `run_cc` would diff. None of the 25 current CMP files do this. Code review for new CMP integrations must check this.
+- **CMP non-determinism warning:** if a CMP ever writes a per-page-load timestamp or random nonce into `aGTM.d.consent`, every `run_cc` would diff. None of the current CMP files is known to do this. Code review for new CMP integrations must check this.
 
 **Diff trigger:** end of `aGTM.f.run_cc()`, after `aGTM.d.consent` is fully populated and `gtmConsent` computed. Pseudo-flow:
 
@@ -173,11 +178,11 @@ if (consent_store_url && new_hash !== aGTM.d.consent_hash && budget(new_hash)) {
 
 **Failure handling:** if the POST fails (network error, non-2xx), `aGTM.d.consent_hash` stays at the old value. The next `run_cc('update')` will diff again and retry — **at most 3 POSTs per consent state**, none after a 4xx other than 408/429 or a 501 (F-236/F-248: without the budget the 2 s poll re-POSTed on every tick for as long as the server refused). The sGTM Client passes the real status through; before F-236 it answered a constant 200, so this retry never ran. This restores today's "page reload retries" semantics; it's a strict improvement because retries happen within the same page load (e.g. on the next CMP update event).
 
-**Initial hash seed:** at end of `aGTM.f.config()`, if `cfg.session.consent` was preset, `aGTM.d.consent_hash = consent_serialize(cfg.session.consent)`. Otherwise hash starts as `""` (any non-empty consent → diff → first POST).
+**Initial hash seed:** in the preset block of `aGTM.f.config()`, if `cfg.session.consent` was preset, `aGTM.d.consent_hash = consent_serialize(cfg.session.consent)`, and `aGTM.d.last_consent_hash` gets the same value. Otherwise hash starts as `""` (any non-empty consent → diff → first POST).
 
-**Update-path field reset (BLOCKER fix B2):** at the start of `run_cc('update')`, before calling `consent_check`, reset CMP-managed fields on `aGTM.d.consent` to ensure stale preset values don't survive a real CMP decision:
+**Update-path field reset (BLOCKER fix B2):** at the start of `run_cc('update')` — and of `run_cc('init')` when the consent is the auto-denial sentinel `,aGTMconsent,` — before calling `consent_check`, reset CMP-managed fields on `aGTM.d.consent` to ensure stale preset values don't survive a real CMP decision:
 ```js
-// In run_cc, action === 'update':
+// In run_cc, action === 'update' (or 'init' on the auto-denial sentinel):
 var snapshot = JSON.parse(JSON.stringify(aGTM.d.consent)); // poll-safety
 var c = aGTM.d.consent;
 c.hasResponse = false;
@@ -193,7 +198,7 @@ Then `consent_check('update')` repopulates whatever the CMP knows. Without this 
 
 **Adaptive CMP poll (post-Phase 3 follow-up):** because most CMPs (CCM19, Cookiebot, Usercentrics, …) emit their consent-update events via direct `window.dataLayer.push()` instead of going through `aGTM.f.fire()`, the `consent_events` matcher in `fire()` never sees them and `run_cc('update')` is never triggered → no diff/POST. To fix this without wrapping `dataLayer.push` (fragile when other tools like `gtag` later overwrite it), aGTM now runs a periodic poll:
 
-- After the first successful `run_cc('init')`, `aGTM.f.start_consent_poll()` is called.
+- `aGTM.f.start_consent_poll()` is started by `consent_listener()` after its first successful `call_cc()`. Not started with `useListener: true` (call `aGTM.f.start_consent_poll()` yourself after your own `call_cc()`), nor with `cmp: 'none'` or in iframe mode.
 - Gated on `consent_store_url != ''` AND `consent_poll_ms > 0` (default `2000`).
 - The poll calls `run_cc('update')` on a `setInterval`. The B2 reset's snapshot/restore guard makes this safe even when the CMP transiently returns `false`.
 - `aGTM_consent_update` event + `consent_callback` are gated on a separate `last_consent_hash` (always advances) so a stable poll tick does not flood the dataLayer or callbacks. The diff/POST gate uses `consent_hash` (advances only on 2xx) so 5xx retries are independent of the sendnaus gate.
@@ -209,13 +214,10 @@ Then `consent_check('update')` repopulates whatever the CMP knows. Without this 
 - **No migration code:** the old session API names only existed in v1.5 pre-release builds; they are gone, not deprecated.
 - **No config alias for `session_url`:** removed cleanly.
 - **Obfuscation salt:** `session_salt` is retained and reused for consent-store POSTs (`aGTM.f.enc` = Base64 + Caesar shift, not encryption).
-- **`session_status` repurposed** as a consent-sync lifecycle indicator (`""`, `"preset"`, `"preset_with_consent"`, `"synced"`, `"confirmed"`) — see §5. Adds real value (cache-hit measurability) instead of being deprecated.
+- **`session_status` repurposed** as a consent-sync lifecycle indicator (`""`, `"preset"`, `"preset_with_consent"`, `"synced"`, `"confirmed"`) — see `aGTM.d.session_status` in [ARCHITECTURE.md](ARCHITECTURE.md). Adds real value (cache-hit measurability) instead of being deprecated.
 - **`xfetch` deleted entirely:** orphan after `session_fetch` removal. Verified no other callers — sGTM Client uses GTM-Server APIs (`sendHttpRequest`/`sendHttpGet`), not aGTM helpers; tmp/aEvents-tag mentions xfetch only in a hypothetical README comment. The aEvents README will get a small follow-up edit to remove the dead reference.
-- **Consent-store endpoint** is its own config (`consent_store_url`), not derived from the library URL. Integrators may want different paths/cache rules.
-
-### Open / decide during Phase 1
-- **First-visit timing:** today, `inject()` is called early for `noConsent` containers regardless of consent state. With the new design, this still works — `noConsent` containers don't depend on `cfg.session.consent`. No change needed, but worth a regression test in Phase 4.
-- **Session API consent-write endpoint shape:** see Phase 0. Hard gate.
+- **Consent-store endpoint** is its own config (`consent_store_url`). Standalone integrators set it themselves; the sGTM Client fills it in the browser from the URL aGTM.js was loaded from (see §3).
+- **First-visit timing:** `noConsent` containers load via `initGTM(true)`, independent of `cfg.session.consent`.
 
 ### Known tradeoffs (won't fix, document)
 
@@ -223,7 +225,7 @@ Then `consent_check('update')` repopulates whatever the CMP knows. Without this 
 
 ### Out of scope
 - Session API design and storage backend (server-side concern, not in this repo).
-- Encryption upgrade (still XOR-with-salt; a real crypto upgrade is a separate v1.6+ topic).
+- Encryption upgrade (still Base64 + Caesar shift, `aGTM.f.enc`; a real crypto upgrade is a separate topic).
 
 ---
 
@@ -243,7 +245,9 @@ The sGTM Client's `/aGTM.js` handler already has, on every request:
 - `getTimestampMillis()`
 
 After the Session API step completes (so the session record exists in the
-shared Redis), the Client fires a fire-and-forget POST to api4sources:
+shared Redis), the Client sends a POST to api4sources and waits for it before
+building the response; the answer's `source` (and, with attribution enabled,
+`attribution`) is copied into `cfg.session`:
 
 ```
 POST {sources_api_url}/{tenant}
@@ -267,7 +271,7 @@ write happened first within the same Client request.
 - Tradeoff: SPA virtual pageviews mid-session are not captured. Acceptable
   because (a) attribution cares about the session source, not in-session
   navigation, and (b) api4sources dedups on source fingerprint anyway. If
-  SPA-source capture is needed in v1.6+, add a `/aGTMsources` proxy path on
+  SPA-source capture is needed later, add a `/aGTMsources` proxy path on
   the sGTM Client and a browser-side `aGTM.f.fire()` hook (mirror of the
   consent-store pattern).
 
@@ -287,14 +291,14 @@ api4sgtm session-promote flow; 21 covers the content-store hash roundtrip.
 Sources steps reuse the session created in step 1 (same Redis), so the
 session steps are the natural precondition.
 
-**Sources READ-back (in progress, 2026-05-05):** the api4sources GET
-attribution endpoint exists and the contract is verified end-to-end via
-the smoketest. Aggregation strategy is HYBRID (URL wins for browser-
-derivable fields, API for cross-session-memory fields like `afs/lcs/fss`)
-to mitigate ClickHouse Materialized View propagation lag. Implementation
-is split: aGTM library adds `aGTM.f.resolveAttribution(method)` consuming
-`aGTM.d.session.attribution`; sGTM Client adds the multi-method
-`?methods=…` GET wired into the existing handler. See
+**Sources read-back (implemented in v1.5):** the api4sources
+attribution contract is verified end-to-end via the smoketest.
+Aggregation strategy is HYBRID (URL wins for browser-derivable fields,
+API for cross-session-memory fields like `afs/lcs/fss`) to mitigate
+ClickHouse Materialized View propagation lag. Implementation is split:
+the aGTM library's `aGTM.f.resolveAttribution(method)` consumes
+`aGTM.d.session.attribution`; the sGTM Client requests it inline on the
+same POST via `?attribution=true&method=<method>`. See
 `internal/api/integration-guide.md` §7 for the full design.
 
 ---
@@ -329,6 +333,8 @@ When the browser POSTs a consent diff to `/aGTMconsent` and:
 
 ### Lazy path — `/aGTM.js` GET handler (returning visitors)
 
+> **Inert since F-280:** the branch is still in the code, but its precondition (a stored consent read for an `F.*` cookie) is no longer met, so it never runs. Remaining `F.*` cookies are deleted (F-153) and the visitor reaches a `C.*` through the consent POST.
+
 For visitors already stored under `F.*` from earlier v1.5 deploys: at the start of `afterSession`, when:
 - `existingCookie` starts with `F{lim}1{lim}`, AND
 - the Session API GET returned a real consent — `hasResponse: true` AND `services !== ',aGTMconsent,'` (auto-denial sentinel) AND `'blocked' in sessionConsent` is **false** (auto-denial constructor sets `blocked` regardless of its value, so checking presence rather than value is required) AND at least one of `services`/`purposes`/`vendors` is non-empty (explicit signal) AND `hasRequiredConsent(...)` returns true, AND
@@ -337,7 +343,7 @@ For visitors already stored under `F.*` from earlier v1.5 deploys: at the start 
 
 …the Client runs the same promote helper, then continues the existing afterSession flow (cookie write, fireSources, fireAttribution, buildAndSend) with `sessionData.uid = newUid`. The downstream cookie write replaces the F.* in the browser, the JS payload carries the new `cfg.session.uid`, and on the next `/aGTM.js` request the cookie reads back as `C.*` so this branch is no-op (one-shot per visitor).
 
-The lazy path bridges the deploy boundary: existing visitors are migrated on their next page view without waiting for the cookie to expire (default 365 days).
+The lazy path was built to bridge the deploy boundary (inert since F-280, see above): existing visitors were to be migrated on their next page view without waiting for the cookie to expire (default 365 days).
 
 ### The cookie never carries an `F.*` (F-153)
 
@@ -360,7 +366,7 @@ The inheritance of one visitor's consent by another **does not run through the c
 
 The fix even makes the collision **more frequent** for the population before consent: previously A carried a frozen `F(…D0)` while B derived `F(…D1)`, so they diverged after a day; now both derive today's value and collide daily. The cause is the fingerprint **as a session key**, not its storage in a cookie. Removing it from the cookie remains right on its own terms — a shared, IP-derived identifier with a one-year lifetime in the terminal device is not defensible regardless of the cause.
 
-**Read path closed (2026-08-13).** The candidate named above was decided and implemented: a consent preset is passed through only for a **cookie-bound** uid. Revised 2026-10-21: the stored-consent branch is gated on it, and a cookieless visitor with a stored decision gets **no** preset. The server-side auto-denial applies with or without a cookie, but only when **nothing** is on file — standing in for a withheld decision would load GTM for a visitor who clicked "deny all" and mask a grant at init. An `F.*` **cookie** still counts as cookie-bound: it lives in exactly one browser, and the lazy F→C promote depends on that consent being read (`shouldLazyPromote` → `sessionConsentGranted`).
+**Read path closed (2026-08-13).** The candidate named above was decided and implemented: a consent preset is passed through only for a **cookie-bound** uid. Revised 2026-10-21: the stored-consent branch is gated on it, and a cookieless visitor with a stored decision gets **no** preset. The server-side auto-denial applies with or without a cookie, but only when **nothing** is on file — standing in for a withheld decision would load GTM for a visitor who clicked "deny all" and mask a grant at init. Only a `C.*` cookie counts as cookie-bound. Since F-280 an `F.*` cookie does not: its value is an unsalted hash anyone who can compute the visitor's fingerprint can send, so it gets no stored consent — and without one the lazy F→C promote never fires.
 
 Two consequences to know before rolling out:
 
@@ -389,12 +395,12 @@ Server-side decryption is not implemented (would require a symmetric counterpart
 
 ### Failure handling
 
-`/promote` returns 404 (no active session for F.*), 400 (invalid `new_user_id` format), or transport errors (timeout / network / 5xx). All failure modes fall back to the legacy path: the F.* uid is preserved, the cookie write + legacy `/consent` POST run as before, and the visitor remains under F.* until the next opportunity. No broken-state outcome.
+`/promote` returns 404 (no active session for F.*), 400 (invalid `new_user_id` format), or transport errors (timeout / network / 5xx). All failure modes fall back to the plain `/consent` write under the `F.*` uid; no cookie is written (an `F.*` never enters the cookie, F-153), and the visitor gets a `C.*` on a later consent POST. No broken-state outcome.
 
 ### Excluded paths
 
 - `cookieMode === 'never'`: skipped — without a cookie the new C.* could not survive across requests.
-- Server-side auto-denial (`consent.blocked === true`): skipped on the lazy path — the visitor never actually agreed; promoting them would mark a denial-state user as a real consenter in the Session API.
+- Server-side auto-denial (`blocked` present, or the sentinel `,aGTMconsent,`): skipped on the lazy path (inert anyway, see above) — the visitor never actually agreed; promoting them would mark a denial-state user as a real consenter in the Session API.
 
 ### Code locations
 
@@ -404,7 +410,7 @@ Server-side decryption is not implemented (would require a symmetric counterpart
   - `tryPromote(oldUid, newUid, consent, then)` — POSTs `/promote`, calls `then(newUid)` on 2xx, `then('')` on failure
   - Encrypted-mode guard: `/aGTMconsent` returns 501 when body shape is `{"q":"..."}`
   - Forward path: in the `/aGTMconsent` handler, branch on `shouldPromote` (gates: granted + explicit signal + not auto-denial sentinel + isFingerprintUid + cookieMode≠never)
-  - Lazy path: in `afterSession`, branch on `shouldLazyPromote` (gates: hasResponse + not auto-denial via sentinel-or-blocked-presence + explicit signal + hasRequiredConsent + isFingerprintUid + cookieMode≠never)
+  - Lazy path (inert since F-280): in `afterSession`, branch on `shouldLazyPromote` (gates: hasResponse + not auto-denial via sentinel-or-blocked-presence + explicit signal + hasRequiredConsent + isFingerprintUid + cookieMode≠never)
 - `aGTM.js` — uid adoption inside the existing `xhr.onreadystatechange` callback in `aGTM.f.run_cc()`'s consent-store path; only adopts when `resp.uid` starts with `C.` (race-safety against fallback echoes)
 - `sgtmClient/template.tpl` — `___SANDBOXED_JS_FOR_SERVER___` block kept byte-identical to the source (build.sh syncs only base64 + version)
 - `test/consent_store_uid_promote.test.js` — 9 unit tests covering the library-side adoption rules (new uid / identical / missing / empty body / non-2xx / non-string guard / F.* race-safety / non-C-prefix defensive / generateCookieUid format contract)
