@@ -13,17 +13,27 @@ The central path from an external event push to the GTM dataLayer:
 ```
 aGTM.f.fire(o)
   │
+  ├─ [aGTM.d.optout] return            — after an opt-out nothing is sent, not even _noConsent/_post
   ├─ aGTM.f.sStrf(o) + JSON.parse()   — deep copy of event object
+  ├─ [obj.aGTMts is a number || obj.eventModel is an object] return
+  │                                      — loop guard: already handled by aGTM (aGTMts) or a
+  │                                        GTM/gtag-internal object (eventModel; likewise
+  │                                        GTM's untagged-page-reporting object); such an
+  │                                        event is neither queued nor recorded
   ├─ obj.aGTMts = Date.now()           — timestamp
   ├─ aGTM.f.run_cc("update")          — if o.event matches aGTM.c.consent_events
   │                                      (optional attr check via consent_event_attr)
   ├─ dlSet enrichment                  — reads GTM DL variables, appends to obj
   │                                      (only if aGTM.c.dlSet configured + GTM loaded)
   │
-  ├─ [no consent && !_noConsent && event not "aGTM*"]
-  │    └─ push to aGTM.d.f (queue)    — replayed once consent is available
+  ├─ [(no consent && !_noConsent && event not "aGTM*")
+  │   OR (iframe mode && no handshake origin yet)]
+  │    └─ push to aGTM.d.f (queue), return — replayed once consent is available;
+  │                                  before the handshake an iframe queues EVERY event
+  │                                  (aGTM* and _noConsent included) and sends the
+  │                                  queue to the parent when the handshake arrives
   │
-  └─ [consent present OR _noConsent]
+  └─ [consent present OR _noConsent OR event "aGTM*"]
        ├─ [_post && !_post_sent]       — POST fires here (consent-gated unless _noConsent)
        │    └─ aGTM.f.xsend()         obj._post_sent = true after send
        │
@@ -32,11 +42,12 @@ aGTM.f.fire(o)
        ├─ [_noDLPush == true]
        │    └─ skip sendnaus/iFrameFire — event is in aGTM.d.dl+aGTM.l, NOT in GTM dataLayer
        │
-       ├─ [iframe mode && !_noDLPush]
+       ├─ [iframe mode && !_noDLPush && event is a string]
        │    └─ aGTM.f.iFrameFire(obj)
        │         ├─ [aGTM/GTM internal events] → aGTM.f.sendnaus(obj)
        │         └─ [user events] → window.top.postMessage(obj, origin)
-       │                            (or queue until handshake)
+       │                            (its own queue branch is not reached from fire():
+       │                            before the handshake fire() has already queued)
        │
        ├─ [normal mode && !_noDLPush]
        │    └─ aGTM.f.sendnaus(obj)
@@ -46,7 +57,7 @@ aGTM.f.fire(o)
        │         │    through; the first foreign set after it records its script
        │         │    (aGTM.f.stackSrc →
        │         │    aGTM.d.dlHookSrc) and the trap steps aside (plain property again)
-       │         ├─ detect/protect against dataLayer.push hooks — the exception
+       │         ├─ [dlOrgPush set] detect/protect against dataLayer.push hooks — the exception
        │         │    event carries fct_hook_src
        │         ├─ window[gdl].push(obj)   — actual GTM dataLayer push
        │         └─ aGTM.f.sendnaus_callback(obj)  — if defined
@@ -70,6 +81,7 @@ aGTM.f.config(cfg)             — applied at integrator startup, BEFORE init()
   │       │   typeof services==='string']
   │       │    → aGTM.d.consent = deep-copy of cfg.session.consent
   │       │      aGTM.d.consent_hash = consent_serialize(...)
+  │       │        (aGTM.d.last_consent_hash seeded with the same value)
   │       │      session_status = 'preset_with_consent'
   │       └─ [otherwise]
   │            → session_status = 'preset'
@@ -122,10 +134,14 @@ aGTM.f.consent_listener()
   │    │    └─ [success] aGTM.f.start_consent_poll()
   │    └─ [call_cc returned false] setInterval(aGTM.f.call_cc, 500ms)
   │         └─ [tick succeeds] aGTM.f.start_consent_poll()
-  └─ [useListener == true]   — no timer; integrator calls aGTM.f.call_cc() manually
-                                from their own CMP event listener
+  └─ [useListener == true]   — no timer, no consent poll; integrator calls
+                                aGTM.f.call_cc() manually from their own CMP event
+                                listener (and aGTM.f.start_consent_poll() if wanted)
 
-aGTM.f.start_consent_poll()        — adaptive CMP-state poll; gated:
+aGTM.f.start_consent_poll()        — adaptive CMP-state poll; the library calls
+  │                                   it only from consent_listener() (so not with
+  │                                   useListener, cmp:'none' or the iframe mode);
+  │                                   gated:
   ├─ [no consent_store_url] return  — nothing to push, no value in polling
   ├─ [consent_poll_ms <= 0] return  — explicitly disabled
   ├─ [already polling] return       — idempotent
@@ -139,7 +155,8 @@ aGTM.f.start_consent_poll()        — adaptive CMP-state poll; gated:
                                        the CMP is briefly unavailable.
 
 aGTM.f.call_cc()             — called by timer, manually, or sync from config()
-  ├─ aGTM.f.run_cc('init' | 'update')
+  ├─ aGTM.f.run_cc('init')    — always 'init'; 'update' comes from fire()
+  │    │                         (consent_events) and start_consent_poll
   │    ├─ [no consent_check yet] log e14, return false. On the auto-denial
   │    │    sentinel (see below) gtmConsent = false first, without spending an
   │    │    adWait attempt: no adapter is no decision either (F-255).
@@ -154,7 +171,8 @@ aGTM.f.call_cc()             — called by timer, manually, or sync from config(
   │    │    sync, listener, three 500 ms ticks ≈ 1.5 s), then the auto-denial
   │    │    stands. A CMP decision always beats the preset. While it waits,
   │    │    gtmConsent = false, so fire() queues events and _post in aGTM.d.f
-  │    │    (attempt 5 recomputes gtmConsent; the queue replays via hastyEvents).
+  │    │    (attempt 5 recomputes gtmConsent; the queue is replayed from aGTM.d.f —
+  │    │    DL-Repeat tag or hastyEvents, see "Queue & replay").
   │    │
   │    ├─ aGTM.f.consent_check(action)    — CMP-specific function (from cmp/ file)
   │    │    ├─ wrapped in try/catch: a throw counts as false on every path — the
@@ -171,8 +189,10 @@ aGTM.f.call_cc()             — called by timer, manually, or sync from config(
   │    │      satisfied", so without this the chain below is true for everyone
   │    │      and GTM loads after "deny all" — and the sGTM Client ships its
   │    │      condition table EMPTY, so that was the delivered default.
-  │    │      cmp:'none' and the iframe mode set gtmConsent directly and never
-  │    │      reach here: those are explicit choices, an empty table is a blank.
+  │    │      cmp:'none' and the iframe mode set gtmConsent directly; run_cc
+  │    │      stays reachable for them through consent_events, so they are
+  │    │      excluded by an explicit noGate flag — those are explicit choices,
+  │    │      an empty table is a blank.
   │    ├─ evaluates gtmPurposes/Services/Vendors → sets aGTM.d.consent.gtmConsent
   │    │   (fallback: aGTM.d.consent.blocked === true → gtmConsent=true.
   │    │    Set by sGTM Client server-side auto-denial in cfg.session.consent.)
@@ -181,8 +201,12 @@ aGTM.f.call_cc()             — called by timer, manually, or sync from config(
   │         new_hash = consent_serialize(aGTM.d.consent)   — blacklist gtmConsent/blocked/empty
   │         hashChanged = new_hash !== aGTM.d.last_consent_hash   — gates sendnaus/callback
   │         aGTM.d.last_consent_hash = new_hash               — always advance
-  │         [action === 'update' && hashChanged] sendnaus(aGTM_consent_update) + callback
-  │           ├─ Polling-safe: ticks without state change emit nothing
+  │         [action === 'update' && hashChanged]
+  │           ├─ [!aGTM.d.init] aGTM.f.inject() first — the path by which a later
+  │           │    grant (consent_events or the poll) loads GTM; call_cc is not involved
+  │           ├─ sendnaus(aGTM_consent_update)
+  │           └─ Polling-safe: ticks without state change emit nothing
+  │         consent_callback(action) — for every 'init', for an 'update' only on hashChanged
   │         consent diff/store (gated on consent_store_url):
   │         if (new_hash !== aGTM.d.consent_hash):
   │            xhr = xsend(consent_store_url, {uid, sid, consent: <without gtm/blocked>}, …, cred=true)
@@ -190,10 +214,11 @@ aGTM.f.call_cc()             — called by timer, manually, or sync from config(
   │            xhr.onreadystatechange: on 2xx → consent_hash = new_hash;
   │                                              session_status = 'synced'
   │                                              parse responseText: if response.uid
-  │                                              is non-empty string and differs from
+  │                                              starts with "C." and differs from
   │                                              aGTM.d.session.uid, adopt it (server
   │                                              just ran F→C promote — see SESSION-
-  │                                              REDESIGN.md §7b)
+  │                                              REDESIGN.md §7b); never an F.*
+  │                                              fallback echo
   │                                  on non-2xx → leave hash; next run_cc retries
   │            budget (F-236): at most 3 POSTs per hash, none for the same
   │            hash while one is in flight (aGTM.d.consent_store_try) — a refusal that
@@ -202,37 +227,56 @@ aGTM.f.call_cc()             — called by timer, manually, or sync from config(
   │         elif (consent_store_url && hash unchanged):
   │            session_status = 'confirmed'   — server already had this state
   │
+  ├─ [run_cc returned false] return false   — the 500 ms init poll tries again
   ├─ clearInterval(consent timer)
-  └─ aGTM.f.inject()
+  └─ [!aGTM.d.init] aGTM.f.inject()
 
-aGTM.f.inject()
-  ├─ copy pre-existing window[gdl] items → aGTM.d.f (queue)
-  ├─ [gtmConsent == true]
-  │    ├─ aGTM.f.initGTM(false)
-  │    │    ├─ [container(s) configured] aGTM.f.gtm_load() per container
-  │    │    │    ├─ sendnaus(aGTM_ready)  — carries aGTM.hastyEvents = aGTM.d.f
-  │    │    │    ├─ sendnaus(gtm.js)
-  │    │    │    ├─ gtmLoaded.push(id)    — gates the block above; runs BEFORE
-  │    │    │    │                          the no-id exit, else it never runs
-  │    │    │    │                          without a container (F-177)
-  │    │    │    ├─ [own gtmURL && aGTM.c.uidc] src += '&uidc=' + aGTM.f.uidc()
-  │    │    │    │                          ('1' granted / '0' not, fail-closed)
-  │    │    │    └─ insert <script id="aGTM_tm_<id>"> into DOM — GTM loads asynchronously
-  │    │    └─ [NO container configured] aGTM.f.gtm_load(…, i='', …, {})
-  │    │         └─ same lifecycle, minus gtm.js (emitted only with an id) and
-  │    │            minus the script tag. For setups where GTM is loaded by
-  │    │            someone else (CMS, hand-placed snippet) but the page still
-  │    │            needs aGTM's events — GTM replays the dataLayer from the
-  │    │            start, so a later GTM still sees them. Not gated by a
-  │    │            switch: "no container" already says it. Only on
-  │    │            initGTM(false), never on the pre-consent initGTM(true).
-  │    └─ aGTM.d.init = true
-  └─ aGTM.f.chkDPready()    — fire aDOMready / aPAGEready if configured
+aGTM.f.inject()                — may run several times while d.init is false: config()
+  │                              sync call, consent_listener, every run_cc('update')
+  │                              with a changed hash (e.g. denial, later grant)
+  ├─ [consent.hasResponse !== true] log e13, return false
+  ├─ [!d.init]
+  │    ├─ copy pre-existing window[gdl] items → aGTM.d.f (queue), each original
+  │    │    marked aGTMdl = true. ⚠ Current behaviour: the skip check reads
+  │    │    aGTMchk, which nothing sets, so every call while !d.init appends the
+  │    │    whole dataLayer again — after a denial followed by a grant,
+  │    │    hastyEvents and the DL-Repeat source `f` hold duplicates.
+  │    ├─ [gtmConsent == true]
+  │    │    ├─ aGTM.f.initGTM(false)
+  │    │    │    ├─ [container(s) configured, not yet hasLoaded] aGTM.f.gtm_load() per container
+  │    │    │    │    ├─ [first gtm_load of the page: gtmLoaded empty] lifecycle block:
+  │    │    │    │    │    sendnaus(aGTM_ready) — carries aGTM.hastyEvents = aGTM.d.f
+  │    │    │    │    │    (live reference); sendnaus(gtm.js) (only with an id);
+  │    │    │    │    │    aPageview / vPageview; urlListener (vPageviews).
+  │    │    │    │    │    A noConsent container loaded before the decision has
+  │    │    │    │    │    already used this block — no second aGTM_ready follows.
+  │    │    │    │    ├─ [sendConsentEvent && hasResponse && not yet sent]
+  │    │    │    │    │    sendnaus(aGTM_consent) — once per page (consentEvent_fired)
+  │    │    │    │    ├─ gtmLoaded.push(id)    — gates the lifecycle block; runs BEFORE
+  │    │    │    │    │                          the no-id exit, else it never runs
+  │    │    │    │    │                          without a container (F-177)
+  │    │    │    │    ├─ [own gtmURL && aGTM.c.uidc] src += '&uidc=' + aGTM.f.uidc()
+  │    │    │    │    │                          ('1' granted / '0' not, fail-closed)
+  │    │    │    │    └─ insert <script id="aGTM_tm_<id>"> into DOM — GTM loads asynchronously
+  │    │    │    └─ [NO container configured, not in an iframe, not run before]
+  │    │    │         aGTM.f.gtm_load(…, i='', …, {})
+  │    │    │         └─ same lifecycle, minus gtm.js (emitted only with an id) and
+  │    │    │            minus the script tag. For setups where GTM is loaded by
+  │    │    │            someone else (CMS, hand-placed snippet) but the page still
+  │    │    │            needs aGTM's events — GTM replays the dataLayer from the
+  │    │    │            start, so a later GTM still sees them. Not gated by a
+  │    │    │            switch: "no container" already says it. Only on
+  │    │    │            initGTM(false), never on the pre-consent initGTM(true).
+  │    │    └─ aGTM.d.init = true
+  │    └─ [d.init] aGTM.f.chkDPready()  — fire aDOMready / aPAGEready if configured
+  │                                        (only on the call that set d.init)
+  └─ aGTM.f.inject_callback()   — if defined; every call past the e13 check, also
+                                  when nothing was injected or GTM was already loaded
 ```
 
-**Queue & replay:** Events fired via `aGTM.f.fire()` before consent is available are stored in `aGTM.d.f`. When `inject()` runs, `aGTM.d.f` is passed as `hastyEvents` inside the `aGTM_ready` dataLayer event. A GTM Custom Template (see `gtm/`) reads this array and replays the queued events after GTM has loaded.
+**Queue & replay:** Events fired via `aGTM.f.fire()` before consent is available are stored in `aGTM.d.f`. The first `gtm_load()` of the page passes this array (a live reference) as `aGTM.hastyEvents` in `aGTM_ready` — with a `noConsent` container that is before the decision, and no second `aGTM_ready` follows. The shipped replay is the DL-Repeat tag (`aGTM.f.dlrepeat`), which reads `aGTM.d.f` directly (source `f`, the default); `hastyEvents` is there for integrators' own variables. `aGTM.d.f` also holds the dataLayer items `inject()` copied in — after a denial followed by a grant, more than once (see the `inject()` node above).
 
-**`noConsent` containers:** `initGTM(true)` is called immediately at startup (before consent) and injects only containers configured with `noConsent: true`. These containers receive `aGTM_ready` without consent data — their GTM Custom Template can still access `hastyEvents` but should not assume consent is granted.
+**`noConsent` containers:** `initGTM(true)` is called immediately at startup (before consent) and injects only containers configured with `noConsent: true`. They trigger the page's only `aGTM_ready`, sent before the decision — its `aGTMconsent` is the state at that moment (empty, or a preset), so their tags can read `hastyEvents` but must not assume consent is granted.
 
 ### Key callbacks (overridable by integrators)
 
@@ -240,8 +284,8 @@ aGTM.f.inject()
 |---|---|---|
 | `aGTM.f.fire_callback` | end of `fire()` | final event object |
 | `aGTM.f.sendnaus_callback` | end of `sendnaus()`, or directly when `_noDLPush` is true | event object |
-| `aGTM.f.consent_callback` | end of `run_cc()` | action (`"init"` / `"update"`) |
-| `aGTM.f.inject_callback` | after GTM script injection | — |
+| `aGTM.f.consent_callback` | end of a successful `run_cc()`: every `"init"`, an `"update"` only when the consent hash changed | action (`"init"` / `"update"`) |
+| `aGTM.f.inject_callback` | end of every `inject()` call that passed the `hasResponse` check — also when nothing was injected (`gtmConsent` false) or GTM was already loaded | — |
 | `aGTM.f.optout_callback` | on opt-out detection | — |
 
 ### Data stores
@@ -258,16 +302,26 @@ aGTM.f.inject()
 | `aGTM.c.consent_store_url` | Phase 3: POST endpoint for consent diffs (sGTM Client persists into Session API record). When the library is served by the sGTM Client, the URL is built **browser-side** at config time from `document.currentScript.src` + the fixed path `/aGTMconsent` — so reverse-proxy setups (e.g. `/rp/tp/aGTM.js` upstream stripped to `/aGTM.js`) work transparently. Standalone integrators set this manually. |
 | `aGTM.c.consent_store_enc` | Phase 3: obfuscate consent-store POST payload with `session_salt` (Base64 + Caesar shift via `aGTM.f.enc` — **not** encryption, trivially reversible). No server-side decoder exists: `/aGTMconsent` answers an obfuscated body with `501` and stores nothing, so switching this on disables consent persistence (F-168). |
 | `aGTM.d` | Runtime data (consent state, queues, counters, …) |
-| `aGTM.d.f` | Queue for events delayed until consent is available; also carries pre-existing DL items for `hastyEvents` replay |
-| `aGTM.d.dl` | Internal copy of all events passed through `fire()` |
+| `aGTM.d.f` | Queue for events delayed until consent is available (in an iframe before the handshake: every event); also carries the pre-existing DL items `inject()` copied in for the `hastyEvents` / DL-Repeat replay |
+| `aGTM.d.dl` | Events `fire()` actually dispatched (consent present, `_noConsent` or `aGTM*`), including `_noDLPush`; queued events and those dropped by the loop guard are not in it |
+| `aGTM.d.config` | `true` after `config()` ran; gates `run_cc` (`e4`), `inject` (`e8`) and `gtm_load` (`e7`), and makes a second `config()` log `e1` |
+| `aGTM.d.version` | Library version (written by `build.sh`); sent in `aGTM_ready` |
+| `aGTM.d.errors` / `aGTM.d.error_counter` | JS errors captured by `aGTM.f.jserrors()`: `errors` collects every message and travels in `aGTM_ready` as a live reference; `error_counter` caps the `exception` events (the first 5 are fired, counting stops at 100) |
+| `aGTM.d.timer` | Interval handles: `consent` (500 ms init poll, cleared by `call_cc` on success), `consent_poll` (`start_consent_poll`), plus the named entries of `aGTM.f.timer` |
+| `aGTM.d.is_iframe` / `aGTM.d.iframe` | Page runs in a frame (`window.self !== window.top`, sent in `aGTM_ready`); handshake state `{origin, ifListen, topListen, handshake, timer, counter}` — events stay queued in `aGTM.d.f` until `origin` is set |
+| `aGTM.d.originalDLpush` / `aGTM.d.dlHookLogged` | GTM's sandboxed `dataLayer.push`, kept as the baseline for the hook check; the hook `exception` is sent once per page (both only act with `dlOrgPush`) |
+| `aGTM.d.consentEvent_fired` | `aGTM_consent` already sent (`sendConsentEvent`) — `gtm_load` sends it once per page |
+| `aGTM.d.dom_ready` / `aGTM.d.page_ready` | `aDOMready` / `aPAGEready` already fired by aGTM's own `chkDPready` |
+| `aGTM.d.last_url` / `aGTM.d.urlListener_active` | State of `aGTM.f.urlListener` (virtual pageviews): last seen URL, and the guard that keeps it to one listener per page |
+| `aGTM.d.passive_supported` | Cached result of `aGTM.f.passiveSupported()`, used by `aGTM.f.evLstn` |
 | `aGTM.d.nonce` | Nonce of the `<script>` element that loaded aGTM, read while `aGTM.js` runs (`document.currentScript`); default for `aGTM.c.nonce` when that is empty (F-286). Cleared with the rest of `aGTM.d` by an opt-out. |
 | `aGTM.d.consent` | Current consent state written by `consent_check`; `.gtmConsent` controls GTM injection |
-| `aGTM.d.consent_hash` | Phase 3: stable serialization of `aGTM.d.consent` (blacklist of `gtmConsent`/`blocked`) at the **last successful consent-store POST**. Used to gate the diff/POST in `run_cc()` and to support retry on 5xx (advances only on 2xx). |
+| `aGTM.d.consent_hash` | Phase 3: stable serialization of `aGTM.d.consent` (blacklist of `gtmConsent`/`blocked`) at the **last successful consent-store POST**, or seeded from the preset in `config()`. Used to gate the diff/POST in `run_cc()` and to support retry on 5xx (advances only on 2xx). |
 | `aGTM.d.consent_store_try` | Retry budget of the consent-store POST (F-236): `{hash, n, busy}`. At most 3 POSTs per consent hash, none for the same hash while one is in flight (single slot: A→B→A re-arms A); a new hash starts a fresh budget. A 4xx other than 408/429, and 501, spends the budget at once — the server's answer for that state will not change (F-248). Exhaustion is logged once as `e_consent_store_gave_up`. Without it the 2 s poll re-POSTed on every tick for as long as the server refused. |
 | `aGTM.d.adWait` | Init attempts on the sGTM auto-denial sentinel without a CMP decision (F-249). At 5 the auto-denial stands; before that `run_cc('init')` returns false so the CMP gets the first word. While it waits, `gtmConsent` is held false so nothing passes `fire()`'s gate on the restored preset. A throwing `consent_check` counts as an attempt (F-254) — so an adapter that keeps throwing lets the auto-denial stand after 5, like one that reports no decision; a missing one does not count, but holds `gtmConsent` false too (F-255). |
 | `aGTM.d.ccErrLogged` | Guards the `e_consent_check` log entry to one per page load (a broken adapter would otherwise add one per 2 s poll tick). |
-| `aGTM.d.last_consent_hash` | State-change hash, advanced on **every** `run_cc()` regardless of POST success. Used to gate `sendnaus(aGTM_consent_update)` + `consent_callback` so the periodic CMP poll does not flood when the consent state is stable. |
-| `aGTM.d.init` | `true` once GTM has been injected; guards `inject()` from running twice |
+| `aGTM.d.last_consent_hash` | State-change hash, advanced on **every** `run_cc()` that gets past `consent_check`, regardless of POST success; seeded with the preset hash in `config()`. Used to gate `sendnaus(aGTM_consent_update)` + `consent_callback` so the periodic CMP poll does not flood when the consent state is stable. |
+| `aGTM.d.init` | `true` once `inject()` ran with `gtmConsent` true (GTM injected, or the container-less lifecycle). Guards the dataLayer copy and `initGTM(false)`; `inject()` itself may run again (see `inject_callback`) |
 | `aGTM.d.optout` | `true` after `optout()` cleared aGTM for an active opt-out; makes the second `config()` of the Client order return at once (no second cookie write, no second `optout_callback`), and makes `fire()` and `xsend()` return without sending |
 | `aGTM.d.noCondLogged` | Guards the `m_consent_no_conditions` log entry to one per page load — `run_cc('update')` also runs on the consent poll, and `aGTM.f.log` neither dedupes nor caps |
 | `aGTM.d.containerLessRun` | `true` once the container-less lifecycle has run (F-177). Keeps a repeated `initGTM(false)` — the Simulation tab does this — from appending another `'no_gtm_id'` to `gtmLoaded` |
@@ -293,13 +347,13 @@ aGTM.f.inject()
 | `session_salt` | number | `0` | Obfuscation salt for the consent-store POST (also fallback for POST transport) |
 | `consent_store_url` | string | `""` | POST endpoint for consent diffs. The sGTM Client handler manages the user-ID cookie AND persists the consent into the Session API record. When the library is served by the sGTM Client, the URL is built **browser-side** at config time from `document.currentScript.src` (the URL the browser actually fetched aGTM.js from) + fixed path `/aGTMconsent` — works under any reverse-proxy prefix without server-side knowledge. Standalone integrators set this manually. Empty string disables the feature. |
 | `consent_store_enc` | boolean | `false` | If `true`, the consent-store POST payload is obfuscated with `session_salt` (Base64 + Caesar shift — **not** encryption). Unusable in v1.5: the server answers `501` and persists nothing. |
-| `consent_poll_ms` | number | `2000` | Interval (ms) for the periodic CMP state-change poll started after a successful init. Set to `0` to disable. Only takes effect when `consent_store_url` is set (without it, polling has nothing to push). Catches CMPs that emit updates via direct `dataLayer.push()` (CCM19, Cookiebot, Usercentrics, …) — i.e. without going through `aGTM.f.fire()` — so the diff/POST mechanism still triggers. |
+| `consent_poll_ms` | number | `2000` | Interval (ms) for the periodic CMP state-change poll started by `consent_listener()` after its first successful `call_cc()` (not with `useListener: true`, `cmp: 'none'` or in iframe mode). Set to `0` to disable. Only takes effect when `consent_store_url` is set (without it, polling has nothing to push). Catches CMPs that emit updates via direct `dataLayer.push()` (CCM19, Cookiebot, Usercentrics, …) — i.e. without going through `aGTM.f.fire()` — so the diff/POST mechanism still triggers. |
 | `session` | object | `null` | Pre-populated session object from sGTM Client; accepted when it is an object containing a `sid`, `consent`, `attribution`, **or** `source` field |
 
 **Removed before the v1.5 release (pre-release only, no migration code):** Config: `session_url`, `session_wait`, `session_timeout`, `session_gtm_on_deny`, `session_consent_url`, `session_deny_service`. Functions: `aGTM.f.session_fetch`, `aGTM.f.session_apply_denial`, `aGTM.f.xfetch`. Data keys: `aGTM.d.session_ready`, `aGTM.d.consent_sent`.
 
 **Preset gate** (in `aGTM.f.config()`): if `cfg.session` is an object with `sid`, `consent`, `attribution`, or `source`, it is deep-copied into `aGTM.d.session` (so any extra field such as `source` is carried through verbatim). Then:
-- If `cfg.session.consent` is a valid object (`hasResponse === true`, `typeof services === 'string'`), it is deep-copied into `aGTM.d.consent`, `aGTM.d.consent_hash` is seeded via `consent_serialize`, `session_status = 'preset_with_consent'`. At end of `config()`, `aGTM.f.call_cc()` is called synchronously so GTM injects on this tick — without waiting for the 500 ms `consent_listener` poll.
+- If `cfg.session.consent` is a valid object (`hasResponse === true`, `typeof services === 'string'`), it is deep-copied into `aGTM.d.consent`, `aGTM.d.consent_hash` and `aGTM.d.last_consent_hash` are seeded via `consent_serialize`, `session_status = 'preset_with_consent'`. At end of `config()`, `aGTM.f.call_cc()` is called synchronously (whenever `aGTM.d.consent.hasResponse === true` — a `cfg.consent` default with `hasResponse: true` takes the same path) so GTM injects on this tick — without waiting for the 500 ms `consent_listener` poll.
 - Otherwise `session_status = 'preset'` and the CMP path proceeds normally.
 
 **Consent diff/store** (in `aGTM.f.run_cc()`, end of success path — runs on **both** `'init'` and `'update'`):
@@ -308,9 +362,9 @@ aGTM.f.inject()
 - If hash matches: `session_status = 'confirmed'` (server already had this state, no POST).
 - The init path runs the same diff/POST so first-visit CMP decisions (no preset, hash starts as `""`) and returning-visit reconciliations (preset hash matches CMP) both flow through one code path. Payload skips empty/null values to stay symmetric with the hash; the server is expected to use full-replace semantics on the consent record.
 
-**Update-path field reset** (in `aGTM.f.run_cc('update')`, before `consent_check`): snapshot of `aGTM.d.consent` taken first, then `hasResponse=false`, `services/purposes/vendors/consent_id/serviceIDs/feedback=""`, `delete blocked`. Ensures stale preset values from server-side auto-denial don't survive a real CMP decision. **Snapshot is restored if `consent_check` returns `false`** — this makes the periodic CMP poll (`start_consent_poll`) safe to run repeatedly even when the CMP is briefly unavailable or the user dismisses the banner.
+**Update-path field reset** (in `aGTM.f.run_cc('update')`, and at `init` on the auto-denial sentinel `,aGTMconsent,` — F-249; before `consent_check`): snapshot of `aGTM.d.consent` taken first, then `hasResponse=false`, `services/purposes/vendors/consent_id/serviceIDs/feedback=""`, `delete blocked`. Ensures stale preset values from server-side auto-denial don't survive a real CMP decision. **Snapshot is restored if `consent_check` returns `false`** — this makes the periodic CMP poll (`start_consent_poll`) safe to run repeatedly even when the CMP is briefly unavailable or the user dismisses the banner.
 
-**Adaptive CMP poll** (`aGTM.f.start_consent_poll`): triggered after the first successful `run_cc('init')`. Only active when `consent_store_url != ''` and `consent_poll_ms > 0`. Calls `run_cc('update')` on a `setInterval` (default every 2000ms) so CMPs that emit consent updates via direct `dataLayer.push` — bypassing `aGTM.f.fire()` and therefore the `consent_events` matcher — are still caught and pushed to the consent-store endpoint. Idempotent (second call no-op). To disable: set `consent_poll_ms = 0` and trigger updates manually via `aGTM.f.run_cc('update')` from a CMP callback.
+**Adaptive CMP poll** (`aGTM.f.start_consent_poll`): started by `consent_listener()` after its first successful `call_cc()`. Not started with `useListener: true` (call `aGTM.f.start_consent_poll()` yourself after your own `call_cc()`), nor with `cmp: 'none'` or in iframe mode. Only active when `consent_store_url != ''` and `consent_poll_ms > 0`. Calls `run_cc('update')` on a `setInterval` (default every 2000ms) so CMPs that emit consent updates via direct `dataLayer.push` — bypassing `aGTM.f.fire()` and therefore the `consent_events` matcher — are still caught and pushed to the consent-store endpoint. Idempotent (second call no-op). To disable: set `consent_poll_ms = 0` and trigger updates manually via `aGTM.f.run_cc('update')` from a CMP callback.
 
 **`sendnaus`/`callback` hash gating** (in `run_cc('update')`): the `aGTM_consent_update` event and `consent_callback` only fire when the new consent hash differs from `last_consent_hash`. Without this gating the polling loop would emit one event every 2000ms regardless of state.
 

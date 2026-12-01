@@ -23,14 +23,37 @@ This roadmap outlines planned features and milestones for aGTM. It reflects curr
 
 ## v1.6 — planned
 
-- Browser-based test & demo playground (`agtm.net`) — interactive scenario runner with simulated GTM, mock CMP, and mock consent-store endpoint
-- Additional CMP integrations (to be determined)
+Focus: consent correctness and security, then a maintenance pass over templates, the sGTM Client and the configurator.
+
+**Consent correctness & security**
+- CMP adapters tell "CMP ready, no decision yet" apart from a decision, so a stored or server-side default never outvotes a visitor's own choice
+- Consent store: the posted user ID must match the visitor's cookie or fingerprint
+- No repeated consent POSTs — neither in a loop nor on every page view for visitors without a user-ID cookie
+- Opt-out: longer-lived where browsers cap script cookies, recognised by an sGTM Client on another registrable domain, working with single-page-app routers, and robust against punctuation appended to the withdrawal link
+- sGTM Client: an empty client-IP variable no longer falls back to the request's address
+- Consent gate: no more silent edge cases (separator-only conditions; empty values in the Consent Mode tag)
+
+**Templates, sGTM Client & configurator**
+- Pageview, Click, DL-Repeat and Consent Check templates: fixes from the v1.5 review (DOM-/page-ready timing, URL polling default, text filter, two-part TLDs, case-insensitive download extensions, early shop events)
+- `aGTM.f.observer` with compound selectors
+- Orestbida CookieConsent v3 support
+- Configurator: the remaining v1.5 options (`dlSet`, `gtmAttr`, `uidc`), version header from the build, and a drift guard against `aGTM.f.config`
+- sGTM Client clean-ups (unused fields, ASN list parsing, OPTIONS/HEAD on `/aGTM.js`)
+- Next version of the container templates, incl. a decision on "consent required" as the default user-ID cookie mode
+
+**Under consideration (decision pending)**
+- Leaner `aGTM_ready` before consent; consent poll independent of `consent_store_url`; iframe mode behaviour; renaming `vct`; not persisting consent under a fingerprint key
+
+## Later (after v1.6)
+
+- Browser-based test & demo playground — interactive scenario runner with simulated GTM, mock CMP, and mock consent-store endpoint
 - Further standalone mode improvements (`aGTM.f.fire()` without webGTM container)
 - **Knowledge Base** — structured documentation hub covering the full aGTM ecosystem: webGTM, sGTM, aGTM, GTAG, GA4 Analytics Events, aEvents Client/Tag, measurement protocols, consent flows. Target audience: developers integrating aGTM. Format: Markdown as single source of truth, allowing export to HTML, static site generators (e.g. Docusaurus, MkDocs) or a Markdown-based CMS.
+- Real encryption for POST payloads; SPA source capture; aGTM Inspector in the Chrome Web Store; a cap for the pre-consent queue
 
 ## v2.0 — planned (breaking changes)
 
-- Remove deprecated `vPageview` event (deprecated since v1.4, use `aPageview` instead)
+- Remove the deprecated config flag `vPageview: true` (singular; it fires an extra pageview at load — use `aPageview` instead). The `vPageview` **event** stays: it is the pageview for virtual (history-change) pageviews
 - Standalone mode: aGTM fully functional without a webGTM container — `aGTM.f.fire()` as a complete event dispatcher sending directly to sGTM via POST
 - Consolidation of breaking changes accumulated since v1.0
 - **Own sGTM preview / event monitoring**: a lightweight real-time event viewer for the aEvents pipeline, independent of Google's sGTM Preview. The aEvents Client already captures all incoming events — a visualisation layer (e.g. WebSocket push to a debug UI) is the missing piece. Replaces dependency on sGTM Preview for aEvents debugging.
