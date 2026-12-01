@@ -404,6 +404,6 @@ Now you see a lot of data from aGTM, ordered by letters - but we need only a few
     
     - "feedback" - this is a readable short information about the users choice.
     
-    - "blocked" - only set by the sGTM Client's auto-denial preset (it mirrors the Client option "auto deny → load GTM"; the Clickskeks and Acris adapters merely default it to `false`). While it is present, it is the value of `gtmConsent` whenever the consent conditions do not match. It is removed as soon as aGTM re-reads the CMP (every consent update). A CMP blocked by an ad blocker does **not** set it: that is simply "no decision yet" (see Consentmanager above).
+    - "blocked" - only set by the sGTM Client's auto-denial preset (it mirrors the Client option "auto deny → load GTM"; the Clickskeks and Acris adapters merely default it to `false`). While it is present, it is the value of `gtmConsent` whenever consent conditions are configured but do not match (with no conditions at all, `gtmConsent` stays `false`). aGTM removes it before every re-read of the CMP (every consent update); Clickskeks and Acris then set it to `false` again. A CMP blocked by an ad blocker does **not** set it: that is simply "no decision yet" (see Consentmanager above).
 
 ---

@@ -89,8 +89,8 @@ authoritative shape** an integrator can rely on.
 | `aGTM.d.attribution` | object | `config()` via `resolveAttribution` | Keyed-by-method attribution (`{}` if none). See [§7](#7-sources--attribution). |
 | `aGTM.d.bot` | object | `config()` from `cfg.bot` | Bot-check verdict from the sGTM Client (`{}` if the check is off). See [§5b](#5b-bot-check-verdict). |
 | `aGTM.d.f` | array | `fire()` / `inject()` | Queue of events fired **before** consent; handed to GTM once as `hastyEvents` in `aGTM_ready`. Not replayed by itself — see [§8](#agtm_ready--gtm-was-injected). |
-| `aGTM.d.dl` | array | `fire()` | Internal log of **every** event that passed through `aGTM.f.fire()`. |
-| `aGTM.d.init` | boolean | `inject()` | `true` once GTM has been injected into the DOM. |
+| `aGTM.d.dl` | array | `fire()` | Internal log of the events `aGTM.f.fire()` actually dispatched — events still waiting in `aGTM.d.f` are not in it. |
+| `aGTM.d.init` | boolean | `inject()` | `true` once `inject()` has run the GTM load (container script injected, or the lifecycle run without a container). |
 | `aGTM.d.config` | boolean | `config()` | `true` once config has been applied. |
 | `aGTM.d.is_iframe` | boolean | objinit | `true` if the page runs inside an iframe. |
 | `aGTM.d.gtmLoaded` | array | `config()`/`gtm_load` | Container IDs aGTM has run `gtm_load` for. Since v1.5 the entry is written *before* the script tag is inserted, so it records the attempt rather than a confirmed injection — and a container-less instance records the literal `'no_gtm_id'` (see *lifecycle without a container*). |

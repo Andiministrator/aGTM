@@ -228,7 +228,7 @@ If this is true, the optout cookie will be ignored
 ### path
 
 The (relative) path to the directory where aGTM is located, e.g. '/js/''
-aGTM also loads the CMP adapter from it (`<path>cmp/cc_<cmp>.js`). In the Web-Folder loader snippet an empty `path` means that `aGTM.js` itself is not loaded at all.
+aGTM also loads the CMP adapter from it (`<path>cmp/cc_<cmp>.min.js`, or `.js` with `min: false`). In the Web-Folder loader snippet an empty `path` means that `aGTM.js` itself is not loaded at all.
 
 - Type: string
 - Example: `'/js/'`
@@ -328,7 +328,7 @@ Fires `aPageview` right after `aGTM_ready` when the first GTM container is injec
 ### vPageview (deprecated)
 
 Fires `vPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this happens before any consent decision.
-**Attention!** The vPageview event was replaced by the aPageview event in aGTM 1.4 and will be removed in aGTM 2.0!
+**Attention!** The option `vPageview` was replaced by `aPageview` in aGTM 1.4 and will be removed in aGTM 2.0. The `vPageview` event of *vPageviews* (virtual pageviews) is not affected.
 
 - Type: boolean
 - Example: `true`
@@ -398,7 +398,7 @@ The object with the GTM containers to inject (GTM container ID as key, options a
 - Possible Options:
   - **noConsent**
     This GTM has to be fired without consent check.
-    This container is loaded at `aGTM.f.init()`, before any consent decision. aGTM fires **no** extra event for it. `aGTM_ready` (and, with `aPageview`, `aPageview`) reaches it before any decision. `aGTM_consent` is fired only with `sendConsentEvent: true`, and only when another (consent-gated) container is loaded after the decision. If all your containers are `noConsent`, it is never fired — unless a decision was already delivered as sGTM Client preset (`session`) when the container loads. To get the decision into a noConsent container, use `consent_events`/`aGTM_consent_update` or read `aGTM.d.consent`.
+    This container is loaded at `aGTM.f.init()`, usually before any consent decision. aGTM fires **no** extra event for it. `aGTM_ready` (and, with `aPageview`, `aPageview`) reaches it when it loads — normally before the decision. `aGTM_consent` (only with `sendConsentEvent: true`) is fired by the first container that loads while a consent decision exists: usually a consent-gated container after the decision. Exception: without `cmp` (one-file build, sGTM Client) aGTM asks the CMP once synchronously before loading the `noConsent` container, and an sGTM Client preset (`session`) can carry a stored decision — then, for a visitor who has already decided, `aGTM_ready` and `aGTM_consent` come after that decision. To get the decision into a noConsent container, use `consent_events`/`aGTM_consent_update` or read `aGTM.d.consent`.
     The consent state is not changed by it: events sent via `aGTM.f.fire()` still wait for consent unless they carry `_noConsent`.
     _Attention!_ The "aGTM_ready" event could be fired without consent information - keep care if you use other GTM container.
     - Type: boolean

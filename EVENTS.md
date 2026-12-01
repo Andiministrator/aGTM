@@ -230,7 +230,7 @@ See [README-for-Integrators.md](README-for-Integrators.md) for the full data con
 
 - `aGTM_*` — aGTM's own control events: never parked, never consent-gated.
 - `a*` (`aPageview`, `aDOMready`, `aPAGEready`) — aGTM-generated page lifecycle events.
-- `v*` (`vPageview`, …) — **deprecated** legacy names, removal planned for v2.0. Exception for
-  now: the SPA event of *Send Virtual Pageviews* / the Pageview tag is still called `vPageview`
-  and has no other name yet.
+- `v*` — the load-time `vPageview` event of the deprecated `vPageview: true` option goes in v2.0.
+  The SPA event of *Send Virtual Pageviews* / the Pageview tag keeps the name `vPageview`: it is
+  the pageview for virtual pageviews.
 - All other names are yours: `fire()` accepts any event name and any attributes.
