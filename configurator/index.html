@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   aGTM Konfigurator
-  Version: 2.2.4
+  Version: 2.2.5
   Datum: 2026-12-01
   Autor: Marco Brenn (InBiz Online Marketing GmbH & Co. KG)
   v2.2.0: aGTM-v1.5-Optionen ergänzt (aGTM-Projekt, Andi Petzoldt)
@@ -9,6 +9,7 @@
   v2.2.2: gtmJS/idParam im Code, Eventnamen, Callback-Texte (aGTM-Projekt)
   v2.2.3: Share-Link-/Import-Werte entschärft (XSS), Versionsangabe einheitlich (aGTM-Projekt)
   v2.2.4: Liste gespeicherter Konfigurationen entschärft (Stored-XSS per Import) (aGTM-Projekt)
+  v2.2.5: Erklärtexte an das Verhalten von aGTM v1.5 angeglichen (aGTM-Projekt)
 
   Modulare Single-File Anwendung für aGTM Konfiguration.
 -->
@@ -16,11 +17,11 @@
 <head>
   <script>
   const agtmv = '1.5';
-  const cnfgv = '2.2.4';
+  const cnfgv = '2.2.5';
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>aGTM Konfigurator v2.2.4</title>
+  <title>aGTM Konfigurator v2.2.5</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -219,7 +220,7 @@
             <h1 class="text-lg font-bold" style="color:#f1f5f9; font-family:Inter,sans-serif;">
               aGTM <span style="color:#E30613;">Konfigurator</span>
             </h1>
-            <p class="text-xs" style="color:#64748b;">v2.2.4 · by InBiz</p>
+            <p class="text-xs" style="color:#64748b;">v2.2.5 · by InBiz</p>
           </div>
         </div>
 
@@ -603,7 +604,7 @@
             <div>
               <h4 class="font-medium text-amber-800 dark:text-amber-200 mb-1">Kein CMP ausgewählt</h4>
               <p class="text-sm text-amber-700 dark:text-amber-300 mb-2">
-                Ohne CMP (<code>cmp: 'none'</code>) lädt aGTM den GTM sofort, ohne jede Consent-Prüfung. Schritt 4 entfällt.
+                Ohne CMP (<code>cmp: 'none'</code>) lädt aGTM den GTM sofort, ohne jede Consent-Prüfung. Schritt 5 (Consent) entfällt.
               </p>
               <p class="text-sm text-amber-700 dark:text-amber-300">
                 <strong>Hinweis:</strong> Nur verwenden, wenn auf der Seite wirklich keine Einwilligung nötig ist oder für Tests.
@@ -621,7 +622,7 @@
               </svg>
               <div class="text-sm" style="color:#94a3b8;">
                 <p class="mb-2">Implementiere eine eigene <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">consent_check</code> Funktion für deine CMP.</p>
-                <p>Die Funktion wird mit <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">action = 'init'</code> beim Start und <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">action = 'update'</code> bei Consent-Änderungen aufgerufen.</p>
+                <p>Die Funktion wird mit <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">action = 'init'</code> beim Start und <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">action = 'update'</code> aufgerufen, wenn ein <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">consent_events</code>-Event, der Consent-Poll (nur mit <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">consent_store_url</code>) oder ein eigener Aufruf von <code class="bg-slate-200 dark:bg-slate-600 px-1 rounded">aGTM.f.run_cc('update')</code> es anstößt – nicht von selbst bei jeder Änderung im CMP.</p>
               </div>
             </div>
 
@@ -936,9 +937,14 @@
                   <div class="flex items-center gap-2">
                     <span class="font-medium ">debug</span>
                   </div>
-                  <p class="text-sm  mt-0.5">Optout-Cookie wird ignoriert (für Entwicklung/Testing)</p>
+                  <p class="text-sm  mt-0.5">Opt-out wird übergangen (Cookie und <code>?aGTMoptout=1</code>). Sonst keine Wirkung, keine Debug-Ausgabe.</p>
                 </div>
               </label>
+              <div class="mt-2 ml-9 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
+                <p class="text-xs text-amber-700 dark:text-amber-400">
+                  <strong>Nicht im Livebetrieb:</strong> Mit <code>debug: true</code> wird jeder Widerspruch (Opt-out) übergangen, Besucher werden trotzdem erfasst.
+                </p>
+              </div>
             </div>
 
             <!-- sendConsentEvent -->
@@ -1016,7 +1022,7 @@
                       <span class="px-2 py-0.5 text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded">Empfohlen</span>
                     </div>
                     <p class="text-sm  mt-0.5">
-                      <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">aPageview</code> Event nach Page-Load feuern
+                      <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">aPageview</code>-Event einmal pro Seite, sobald aGTM GTM lädt (nach der Einwilligung; mit einem <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">noConsent</code>-Container schon davor)
                     </p>
                   </div>
                 </label>
@@ -1081,7 +1087,7 @@
                        placeholder="cmpEvent,cmpUpdate"
                        class="w-full px-4 py-2.5 rounded-lg" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
                 <p class="mt-1.5 text-xs ">
-                  Event-Namen für Consent-Updates (kommagetrennt). Optional mit Parameter: <code class="px-1 py-0.5 bg-slate-100  rounded">cmpEvent[userChoiceType:useraction]</code>
+                  Event-Namen (kommagetrennt), die über <code class="px-1 py-0.5 bg-slate-100  rounded">aGTM.f.fire()</code> gesendet die Consent-Prüfung neu auslösen. Ein Event, das das CMP direkt in den dataLayer pusht, löst nichts aus (dafür <code class="px-1 py-0.5 bg-slate-100  rounded">consent_poll_ms</code> mit <code class="px-1 py-0.5 bg-slate-100  rounded">consent_store_url</code>). Optional mit Parameter: <code class="px-1 py-0.5 bg-slate-100  rounded">cmpEvent[userChoiceType:useraction]</code>
                 </p>
               </div>
 
@@ -1142,7 +1148,7 @@
                   <option value="restore">restore - melden + Original-push wiederherstellen</option>
                 </select>
                 <p class="mt-1.5 text-xs ">
-                  Jeder Modus sendet einmal pro Seite ein <code>exception</code>-Event mit <code>fct_hook</code> und <code>fct_hook_src</code> (Skript-URL des Verursachers). <code>log</code> zeigt dir, welches Skript <code>dataLayer.push</code> überschreibt.
+                  Erkennt aGTM einen fremden Hook auf <code>dataLayer.push</code>, sendet jeder Modus einmal pro Seite ein <code>exception</code>-Event mit <code>fct_hook</code> und <code>fct_hook_src</code> (Skript-URL des Verursachers). <code>log</code> zeigt dir, welches Skript <code>dataLayer.push</code> überschreibt.
                 </p>
               </div>
 
@@ -1169,7 +1175,7 @@
                        placeholder="ABC123xyz"
                        class="w-full px-4 py-2.5 rounded-lg font-mono" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
                 <p class="mt-1.5 text-xs ">
-                  Nonce-Wert für Script-Injections bei aktivierter CSP
+                  Nonce für die Skripte, die aGTM einfügt. Leer = Nonce des <code>&lt;script&gt;</code>-Elements, in dem dieser Code läuft.
                 </p>
               </div>
             </div>
@@ -1216,7 +1222,7 @@
                        placeholder="2000"
                        class="w-full px-4 py-2.5 rounded-lg font-mono" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
                 <p class="mt-1.5 text-xs ">
-                  Wie oft der CMP-Zustand nachgelesen wird. Leer = 2000, <code>0</code> = aus. Wirkt nur mit <code>consent_store_url</code>.
+                  Wie oft der CMP-Zustand nachgelesen wird. Leer = 2000, <code>0</code> = aus. Wirkt nur mit <code>consent_store_url</code> und nicht zusammen mit <code>useListener</code>.
                 </p>
               </div>
 
@@ -1244,6 +1250,7 @@
                        placeholder="leer lassen"
                        class="w-full px-4 py-2.5 rounded-lg font-mono" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
                 <p class="mt-1.5 text-xs ">
+                  Wird nur in <code>aGTM.c.user_id</code> abgelegt (zum Auslesen, z. B. per GTM-JS-Variable). aGTM sendet sie nicht mit, auch nicht im Consent-POST.
                   Der Konfigurator schreibt einen <strong>festen</strong> Wert. Eine ID, die pro Besucher wechselt, muss das CMS/der Shop beim Ausgeben der Seite einsetzen.
                 </p>
               </div>
@@ -1416,7 +1423,7 @@ console.log('Consent callback:', action);"></textarea>
               <div>
                 <h3 class="font-medium ">inject_callback</h3>
                 <p class="text-xs" style="color:#64748b;">
-                  Wird ausgeführt wenn ein GTM-Container injiziert wird.
+                  Wird aufgerufen, sobald eine Consent-Entscheidung vorliegt – auch wenn GTM nicht geladen wurde (siehe <code>aGTM.d.init</code>) – und erneut bei jeder Consent-Änderung, solange GTM nicht geladen ist.
                 </p>
               </div>
               <label class="flex items-center gap-2 cursor-pointer">
@@ -1628,7 +1635,7 @@ console.log('User opted out');"></textarea>
                 </div>
                 <div>
                   <p class="font-medium ">LocalStorage</p>
-                  <p class="text-xs" style="color:#64748b;">Automatisch gespeichert</p>
+                  <p class="text-xs" style="color:#64748b;">Im Browser speichern (nur auf Klick)</p>
                 </div>
               </div>
               <button id="btnSaveLocal" type="button" class="w-full mt-2 px-3 py-2 text-sm bg-slate-100  hover:bg-slate-200 dark:hover:bg-slate-600  rounded-lg transition-colors">
@@ -1710,7 +1717,7 @@ console.log('User opted out');"></textarea>
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm ">
         <p>
-          aGTM Konfigurator v2.1 •
+          aGTM Konfigurator v<script>document.write(cnfgv);</script> •
           <a href="https://github.com/Andiministrator/aGTM" target="_blank" class="text-primary-600 dark:text-primary-400 hover:underline">GitHub</a>
         </p>
         <p>
@@ -3991,7 +3998,7 @@ aGTM.f.consent_check = function(action) {
                     <input type="checkbox" name="noConsent" ${data?.noConsent ? 'checked' : ''} class="w-4 h-4 text-primary-600 rounded border-slate-700">
                     <div>
                       <span class="text-sm ">noConsent</span>
-                      <p class="text-xs" style="color:#64748b;">GTM ohne Consent-Check laden</p>
+                      <p class="text-xs" style="color:#64748b;">GTM ohne Consent-Check laden. Dieser Container sieht schon vor der Entscheidung <code>aGTM_ready</code> (mit wartenden Events und Fehlermeldungen) und ggf. <code>aPageview</code>.</p>
                     </div>
                   </label>
 
