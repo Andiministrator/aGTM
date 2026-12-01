@@ -1,8 +1,10 @@
 homepage: "https://github.com/Andiministrator/aGTM/tree/main/sgtmClient"
 documentation: "https://github.com/Andiministrator/aGTM/blob/main/sgtmClient/README.md"
+# Community Template Gallery metadata. The Client is not submitted to the gallery (yet);
+# sha and changeNotes are filled in at a submission. Current release: aGTM v1.5 (tag v1.5).
 versions:
   # Latest version
   - sha:
-    changeNotes: v1.0 Initial Release
+    changeNotes: not submitted to the gallery
   # Older versions
   

@@ -55,6 +55,16 @@ const pkg = JSON.parse(readFileSync(PACKAGE_JSON_PATH, 'utf8'));
 pkg.version = version.replace(/^(\d+\.\d+)(?=$|-)/, '$1.0');
 writeFileSync(PACKAGE_JSON_PATH, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
 
+// package-lock.json carries the same version twice (top level and packages[""]); without this
+// the first npm install after a bump dirties the tree.
+const LOCK_PATH = 'package-lock.json';
+if (existsSync(LOCK_PATH)) {
+  const lock = JSON.parse(readFileSync(LOCK_PATH, 'utf8'));
+  lock.version = pkg.version;
+  if (lock.packages && lock.packages['']) lock.packages[''].version = pkg.version;
+  writeFileSync(LOCK_PATH, JSON.stringify(lock, null, 2) + '\n', 'utf8');
+}
+
 // ── Update devtools-extension/manifest.json (aGTM Inspector) ─────────────────
 // The Chrome DevTools extension version is coupled to the aGTM library version.
 // Chrome manifest versions must be 1–4 dot-separated integers, so strip any

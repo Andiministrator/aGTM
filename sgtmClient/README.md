@@ -712,7 +712,7 @@ Please contact me if you found problems or have improvements:
 > version into both the template `displayName` and the `aGTM Version` constant, and a
 > live container answers with it in the `x-agtm-version` header. The entries 1.4.3–1.4.7
 > below are Client releases of the 1.4.x line (branch `release/1.4.x`, tags
-> `sgtm-client-1.4.3` … `-1.4.6`; they embed library 1.4.2–1.4.4) — coming from one of them, read
+> `sgtm-client-1.4.3` … `-1.4.7`; they embed library 1.4.2–1.4.4) — coming from one of them, read
 > them together with the 1.5 entry and the library's `CHANGELOG.md`.
 
 - Version 1.5, *01.12.2026*
@@ -731,7 +731,9 @@ Please contact me if you found problems or have improvements:
     `x-geoip-*`, it must strip `X-Geo-*` sent by the visitor**, otherwise the visitor sets
     the geo part (F-281). The counterpart is
     `serverside_fingerprint` **v1.3** — publish both together, as above
-  - New config group: **Session & User Data** — `user_id`, `session_salt` (the pre-release
+  - New config group: **Session & User Data** — tenant, Session API, consent store, user-ID
+    cookie (mode, consent requirement, name, lifetime, domain), CORS origins, fingerprint
+    settings; see *Server-Side Session* above (the pre-release
     fields `session_url`, `session_wait`, `session_timeout`, `session_gtm_on_deny` were
     removed again before the release: the Client delivers the session itself)
   - New config group: **POST Transport** — `transport_url`, `transport_enc`, `transport_salt`

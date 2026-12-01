@@ -13,8 +13,9 @@ gets nothing from 1.5 on; the consent decision reaches sGTM through the consent 
 (`consent_store_url`) instead.
 
 **New config options:** `user_id`, `session_salt`, `consent_store_url`,
-`consent_store_enc`, `consent_poll_ms`, `consent_events` and `consent_event_attr` (1.4.x had
-the names but never took them from the config, so they had no effect), `session`,
+`consent_store_enc`, `consent_poll_ms`, `consent_events` (1.4.x had the name but never took it
+from the config, so it had no effect; an attribute filter goes into it as `'event[attr:value]'`,
+`aGTM.c.consent_event_attr` is derived from that and is not an option of its own), `session`,
 `allowEmptyConsentConditions` (already in 1.4.3), `jsErrors`, `uidc`, and the POST transport
 `transport_url`, `transport_enc`, `transport_salt`.
 
@@ -225,7 +226,8 @@ no migration shim: `session_url`, `session_wait`, `session_timeout`, `session_gt
   [README-for-Integrators](README-for-Integrators.md) §"The consent-store endpoint".
 - **sGTM Client: the fingerprint hash now changes daily.** If the same server container
   also runs the `serverside_fingerprint` variable (e.g. as the fallback of `user_id`),
-  update it to **v1.2** in the same publish, never the variable alone — otherwise the
+  update it to **v1.2 or later** in the same publish (**v1.3** when you also take the geo
+  change below — coming from 1.4 that is the case), never the variable alone — otherwise the
   Client and the variable produce different IDs for the same visitor and their sessions
   split. Publish shortly after **00:00 UTC** (the day is UTC, not local time): on the
   publish day every cookieless visitor gets a new key once, and at midnight that happens

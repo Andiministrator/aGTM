@@ -1,5 +1,13 @@
 # aGTM Configurator – Changelog
 
+## [2.2.3] - 2026-12-01
+
+#### Security
+- **Values from a share link or an imported JSON were written raw into the page** (`value="${…}"` in the container card, the summary list). A link carrying `"><img src=x onerror=…>` in a container field ran script on the configurator's origin and could read the configurations stored in `localStorage`. They are escaped now (`escHtml`), and `ConfigSchema.validate` rejects container fields that are not strings. Guarded by `test/cmp/configurator-escape.test.js`.
+
+#### Fixed
+- The version showed 2.2.1 in the page title, in the generated code and in `_meta.version` while the footer said 2.2.2; all places say 2.2.3.
+
 ## [2.2.2] - 2026-12-01
 
 #### Fixed (checked against aGTM v1.5)
