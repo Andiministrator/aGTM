@@ -276,7 +276,7 @@ aGTM.f.inject()                — may run several times while d.init is false: 
 
 **Queue & replay:** Events fired via `aGTM.f.fire()` before consent is available are stored in `aGTM.d.f`. The first `gtm_load()` of the page passes this array (a live reference) as `aGTM.hastyEvents` in `aGTM_ready` — with a `noConsent` container that is before the decision, and no second `aGTM_ready` follows. The shipped replay is the DL-Repeat tag (`aGTM.f.dlrepeat`), which reads `aGTM.d.f` directly (source `f`, the default); `hastyEvents` is there for integrators' own variables. `aGTM.d.f` also holds the dataLayer items `inject()` copied in — after a denial followed by a grant, more than once (see the `inject()` node above).
 
-**`noConsent` containers:** `initGTM(true)` is called immediately at startup (before consent) and injects only containers configured with `noConsent: true`. They trigger the page's only `aGTM_ready`, sent before the decision — its `aGTMconsent` is the state at that moment (empty, or a preset), so their tags can read `hastyEvents` but must not assume consent is granted.
+**`noConsent` containers:** `initGTM(true)` is called immediately at startup (before consent) and injects only containers configured with `noConsent: true`. They trigger the page's only `aGTM_ready`, usually sent before the decision (without `cmp` and without `useListener`, `init()` asks the CMP synchronously first, so a visitor who already decided gets it after the decision) — its `aGTMconsent` is the state at that moment (empty, or a preset), so their tags can read `hastyEvents` but must not assume consent is granted.
 
 ### Key callbacks (overridable by integrators)
 

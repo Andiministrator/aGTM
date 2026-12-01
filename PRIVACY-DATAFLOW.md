@@ -152,7 +152,7 @@ anything else happens. In shape B it is row S1, and it carries considerably more
 - **Recipient:** `aGTM.c.consent_store_url`. In shape B the library **derives** it in the
   browser from `document.currentScript.src` + `/aGTMconsent`, so it always points at the
   same host that served the library (this is what makes reverse-proxy setups work): the
-  script URL up to `/aGTM.js`, query dropped, plus `/aGTMconsent` (not for a cross-site embed
+  script URL with `/aGTM.js` and the query cut off, then `/aGTMconsent` appended (not for a cross-site embed
   from a page outside the allow-list — see S6).
 - **Condition / field:** `consent_store_url` non-empty. In shape B the Client sets it up
   unless *Enable Consent Store route* is unticked — i.e. **on by default**.
@@ -236,7 +236,7 @@ through the same helper — see T2.
   `aGTM_ready.aGTM.hastyEvents` — it reaches the dataLayer as individual events only if the
   DL-Repeat tag replays them). **Exception:** `aGTM_ready` carries
   that queue (`hastyEvents`) and `aGTM.d.errors` as live references, and a `noConsent`
-  container receives `aGTM_ready` before any decision — with such a container the error
+  container usually receives `aGTM_ready` before the decision — with such a container the error
   messages — **and every other event held back for consent** — are readable in the dataLayer
   before consent (F-253). Worth naming in an assessment
   anyway: an error message can contain a URL with parameters, and this is the only data

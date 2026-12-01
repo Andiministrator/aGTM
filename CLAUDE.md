@@ -7,7 +7,7 @@
 - **Repository:** https://github.com/Andiministrator/aGTM
 - **Author:** Andi Petzoldt <andi@petzoldt.net>
 - **License:** Apache 2.0
-- **Language constraint:** ECMAScript 5 only — GTM's sandboxed JS environment does not support ES6+. Use `var`, not `let`/`const`. No arrow functions, no classes.
+- **Language constraint:** ECMAScript 5 only for the library side (`aGTM.js`, `cmp/*.js`, `ext/`) — it runs in every visitor's browser (also when the sGTM Client serves it inline), and the minifier does not transpile. Use `var`, not `let`/`const`. No arrow functions, no classes. (GTM templates follow their own sandbox rules; the aGTM Inspector is ES6+.)
 
 ### Detail files (read when the task touches them)
 
@@ -229,7 +229,7 @@ freshly built `cmp/*.min.js` on each `./build.sh`. Mechanics (all in
 ### Minification rules
 
 All minification uses **terser** with these flags:
-- `--ecma 5` — ES5-compatible output (required: code may run inside GTM's sandboxed JS environment which only supports ES5)
+- `--ecma 5` — terser emits only ES5 syntax for its own rewrites; it does **not** transpile ES6+ source, so the source must already be ES5
 - `--keep-fnames` — function names are preserved — **for `cmp/*.js` only**. `aGTM.js` is built
   without it (`TERSER_LIB_OPTS` in `build.sh`, since 2026-10-22): its API is property assignments
   (`aGTM.f.x = function …`), which no minifier renames and which carry no inferred `.name`, so the
@@ -241,7 +241,7 @@ The renaming only exists in `aGTM.min.js`, which the normal `bun test` never loa
 change to the build flags (or to anything the minifier might treat differently), run the suite
 against the shipped build: `AGTM_SRC=./aGTM.min.js bun test`.
 
-**ES5 requirement applies to all files in this repo** — not just the minified output. The source files (`aGTM.js`, `cmp/*.js`) must also be written in ES5. No `let`, `const`, arrow functions, classes, template literals, etc.
+**ES5 requirement applies to all library-side code** (`aGTM.js`, `cmp/*.js`, `ext/`) — not just the minified output; the source files must be written in ES5. GTM templates (`.tpl`), `scripts/`, `test/`, the sGTM Client source and the Inspector are not bound by it. No `let`, `const`, arrow functions, classes, template literals, etc.
 
 ---
 

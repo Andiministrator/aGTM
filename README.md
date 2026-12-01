@@ -380,7 +380,7 @@ Capture JavaScript errors of the page as `exception` events (`errtype: "JS Error
 event carries the error message with script URL, line and column, and `browser` built from
 `navigator.appCodeName | appName | appVersion | platform` (`appVersion` is effectively the
 User-Agent). Capture starts with `aGTM.f.init()`; the events go through `aGTM.f.fire()` and
-wait for consent — with one exception: `aGTM_ready` carries the queued events (`hastyEvents`) and every error message (`aGTM.errors`, not capped), and a `noConsent` container receives it before any decision (F-253). The first 5 errors are pushed as events, up to 100 counted.
+wait for consent — with one exception: `aGTM_ready` carries the queued events (`hastyEvents`) and every error message (`aGTM.errors`, not capped), and a `noConsent` container usually receives it before the decision (F-253). The first 5 errors are pushed as events, up to 100 counted.
 `false` installs no error listener at all. Only a real boolean counts — any other value
 keeps it on.
 
@@ -398,7 +398,7 @@ The object with the GTM containers to inject (GTM container ID as key, options a
 - Possible Options:
   - **noConsent**
     This GTM has to be fired without consent check.
-    This container is loaded at `aGTM.f.init()`, usually before any consent decision. aGTM fires **no** extra event for it. `aGTM_ready` (and, with `aPageview`, `aPageview`) reaches it when it loads — normally before the decision. `aGTM_consent` (only with `sendConsentEvent: true`) is fired by the first container that loads while a consent decision exists: usually a consent-gated container after the decision. Exception: without `cmp` (one-file build, sGTM Client) aGTM asks the CMP once synchronously before loading the `noConsent` container, and an sGTM Client preset (`session`) can carry a stored decision — then, for a visitor who has already decided, `aGTM_ready` and `aGTM_consent` come after that decision. To get the decision into a noConsent container, use `consent_events`/`aGTM_consent_update` or read `aGTM.d.consent`.
+    This container is loaded at `aGTM.f.init()`, usually before any consent decision. aGTM fires **no** extra event for it. `aGTM_ready` (and, with `aPageview`, `aPageview`) reaches it when it loads — normally before the decision. `aGTM_consent` (only with `sendConsentEvent: true`) is fired by the first container that loads while a consent decision exists: usually a consent-gated container after the decision. Exception: without `cmp` (one-file build, sGTM Client) and without `useListener`, aGTM asks the CMP once synchronously before loading the `noConsent` container, and an sGTM Client preset (`session`) can carry a stored decision — then, for a visitor who has already decided, `aGTM_ready` and `aGTM_consent` come after that decision. To get the decision into a noConsent container, use `consent_events`/`aGTM_consent_update` or read `aGTM.d.consent`.
     The consent state is not changed by it: events sent via `aGTM.f.fire()` still wait for consent unless they carry `_noConsent`.
     _Attention!_ The "aGTM_ready" event could be fired without consent information - keep care if you use other GTM container.
     - Type: boolean
