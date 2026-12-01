@@ -1,5 +1,23 @@
 # aGTM Configurator – Changelog
 
+## [2.2.5] - 2026-12-01
+
+#### Fixed (texts aligned with library v1.5 behaviour)
+- **`debug`** – it skips the opt-out check (cookie and `?aGTMoptout=1`) and does nothing else; a warning now says not to use it live, because visitors who objected are tracked again.
+- **`aPageview`** – fires once per page when aGTM loads GTM (after consent; with a `noConsent` container already before it), not "after page load".
+- **`consent_events`** – only events sent through `aGTM.f.fire()` trigger the consent check; an event the CMP pushes into the dataLayer itself does not.
+- **`consent_poll_ms`** – has no effect together with `useListener`.
+- **`user_id`** – only stored in `aGTM.c.user_id`; aGTM does not send it, not even in the consent POST.
+- **`noConsent`** – such a container sees `aGTM_ready` (with queued events and errors) and, if enabled, `aPageview` before the decision.
+- **`inject_callback`** – the short text now matches the long one: called once a consent decision exists, also when GTM was not loaded, and again on each consent change while GTM is not loaded.
+- **`dlOrgPush`** – the `exception` event is sent only when a foreign hook on `dataLayer.push` is detected.
+- **`nonce`** – an empty field falls back to the nonce of the `<script>` element the code runs in.
+- **Custom CMP** – `action = 'update'` comes from a `consent_events` event, the consent poll or your own `aGTM.f.run_cc('update')`, not by itself.
+- **No CMP** – the hint named step 4; the skipped Consent step is step 5.
+- **Local storage** – configurations are saved on click ("Jetzt speichern") or on import, not automatically.
+- The footer said "v2.1"; it now shows the current version.
+- README: the "Generated code" example matches the real output (header, section names, `Callbacks`, consent conditions at top level), the Consent step is no longer called step 4, and it states that generating the code fetches the library and adapters from GitHub and what happens when Terser cannot be loaded.
+
 ## [2.2.4] - 2026-12-01
 
 #### Security

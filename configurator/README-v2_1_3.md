@@ -1,4 +1,4 @@
-# aGTM Configurator v2.2.4
+# aGTM Configurator v2.2.5
 
 > Visual configurator for the [aGTM library](https://github.com/Andiministrator/aGTM) – Google Tag Manager loading after the consent decision.
 >
@@ -12,7 +12,7 @@
 2. **Walk through the wizard** – 8 steps to a complete configuration
 3. **Export the code** – copy & paste, or download as `.js`
 
-**No installation required** – everything runs locally in the browser. No server, no dependencies beyond the CDN.
+**No installation required** – runs in the browser; generating the code fetches the library and the CMP adapter from GitHub (Pages, or the `dev` branch for the developer version).
 
 ---
 
@@ -50,7 +50,7 @@ Version 2.1.3 is based on the **SEA Suite dark theme** (InBiz branding):
 
 CCM19 · Cookiebot · Usercentrics v3 / newer Cookiebot · Consentmanager · Usercentrics v2 · OneTrust / CookiePro · Complianz · Borlabs Cookie 3 · Borlabs Cookie 2 · Klaro! · CookieFirst · Sourcepoint · Clickskeks · Secure Privacy · Matomo Consent · Orestbida CookieConsent · PP Consent Manager (PixelPoint) · Tramino · Perspective Funnel · Magento CC Cookie · Shopify Consent · Shopware 6 Cookie · Shopware 5 Cookie · Shopware Acris Cookie · JTL Consent · JTL EU Cookie · Custom · No CMP
 
-The list mirrors the adapters in [`cmp/`](../cmp/): each entry loads `cmp/cc_<key>.min.js`, and step 4 only offers the consent types (services / purposes / vendors) that adapter actually reports. The `cc_simple_cookie_regex_check` template is not listed — it has to be edited by hand, so use **Custom** for it.
+The list mirrors the adapters in [`cmp/`](../cmp/): each entry loads `cmp/cc_<key>.min.js`, and the **Consent** step only offers the consent types (services / purposes / vendors) that adapter actually reports. The `cc_simple_cookie_regex_check` template is not listed — it has to be edited by hand, so use **Custom** for it.
 
 ---
 
@@ -60,6 +60,8 @@ The list mirrors the adapters in [`cmp/`](../cmp/): each entry loads `cmp/cc_<ke
 - Custom loader support
 - Cookie Keeper
 - All configuration options (cid, ep, sid, cdn, usc, dlv, kid)
+
+> ⚠️ **Known limitation (2.2.x):** the generated code does not yet route GTM through the Stape loader — it loads the container from googletagmanager.com, and a configuration in this mode cannot be saved, imported or shared. Until this is fixed, configure the Stape loader by hand as described in [`ext/stapeio/`](../ext/stapeio/).
 
 ---
 
@@ -71,7 +73,7 @@ The list mirrors the adapters in [`cmp/`](../cmp/): each entry loads `cmp/cc_<ke
 | Responsive | Desktop, tablet, mobile |
 | Live preview | Consent logic in real time |
 | Syntax highlighting | CodeMirror editor for custom CMP code |
-| Local storage | Saves automatically – up to 50 configurations |
+| Local storage | Save in the browser on click – up to 50 configurations |
 | JSON export/import | Back up and hand over configurations |
 | Share link | Share a configuration via URL (Base64-encoded) |
 
@@ -82,7 +84,7 @@ The list mirrors the adapters in [`cmp/`](../cmp/): each entry loads `cmp/cc_<ke
 | Format | Description |
 |--------|-------------|
 | **ES2015** | Readable code with comments |
-| **Minified** | Compressed via Terser, for production |
+| **Minified** | Compressed via Terser (loaded from CDN), for production. If Terser cannot be loaded, the tab silently falls back to a simple line-joining compaction that can break code (e.g. a callback with a `//` comment) – use the ES2015 tab then |
 | **JSON** | Configuration as a backup file |
 | **Share link** | URL with a Base64-encoded config |
 
@@ -124,29 +126,35 @@ The entire application including the aGTM logo (Base64) lives in a single `.html
 ## 📝 Generated code
 
 ```javascript
-// ==================================================
-// aGTM Configuration
-// Generated: 2026-04-08
-// Customer: [customer name]
-// Generator: aGTM Configurator v2.2.4
-// ==================================================
+/*
+  ==========================================================
+  aGTM v1.5 Configuration (Konfigurator v2.2.5)
+  ----------------------------------------------------------
+  Generated: 2026-12-01
+  Customer:  [customer name]
+  ==========================================================
+*/
 
-// ========== aGTM Library ==========
-window.aGTM=window.aGTM||{} // ... minified library
+/* ========== aGTM Library ========== */
+window.aGTM=window.aGTM||{}, … /* minified library */
 
-// ========== CMP consent_check ==========
-window.aGTM=window.aGTM||{} // ... CMP-specific function
+/* ========== CMP consent_check ========== */  // not with "No CMP"
+window.aGTM=window.aGTM||{}, … aGTM.f.consent_check=function(…){…} /* adapter, or your Custom code */
 
-// ========== STAPE.io Config ========== (optional)
+/* ========== STAPE.io Config ========== */  // optional
 var agtm_stapeio_cfg = function(e){...}({ cid: '...', ep: '...', ... });
 
-// ========== aGTM Config ==========
+/* ========== Callbacks ========== */  // optional, advanced mode
+aGTM.f.consent_callback = function(action) { … };
+
+/* ========== Configuration ========== */
 aGTM.f.config({
-  gtm: { 'GTM-XXXXXX': { /* consent logic */ } },
-  // ... features
+  gtm: {'GTM-XXXXXX': {}},
+  gtmPurposes: 'statistics',   /* consent conditions at top level, not inside the container */
+  …                            /* features */
 });
 
-// ========== Initialize ==========
+/* ========== Initialization ========== */
 aGTM.f.init();
 ```
 
