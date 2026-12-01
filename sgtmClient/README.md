@@ -351,7 +351,7 @@ If ticked (default off), aGTM pushes one `aGTM_consent` event carrying the conse
 
 Ticked by default. aGTM turns JavaScript errors of the page into `exception` dataLayer events —
 message, script URL, line/column and `navigator` details (`appVersion` is effectively the
-User-Agent). Capture starts with the library; the events wait for consent — with one exception: `aGTM_ready` carries the queued events (`hastyEvents`) and every error message (`aGTM.errors`, not capped), and a `noConsent` container receives it before any decision (F-253). Untick to
+User-Agent). Capture starts with the library; the events wait for consent — with one exception: `aGTM_ready` carries the queued events (`hastyEvents`) and every error message (`aGTM.errors`, not capped), and a `noConsent` container usually receives it before the decision (F-253). Untick to
 install no error listener at all (library option `jsErrors: false`). A container saved before this
 field existed keeps it on.
 

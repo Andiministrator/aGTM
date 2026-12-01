@@ -37,8 +37,9 @@ With this template, you can define when a Pageview event should be fired and spe
 - **Parameter**: `eventname`
 - **Default**: `aPageview`
 - Defines the name of the Pageview event that will be pushed to the dataLayer.
-- Note: the event was renamed from `vPageview` to `aPageview` in v1.4; `vPageview`
-  is deprecated and will be removed in v2.0. The separate `vPageviewEvent`
+- Note: the event was renamed from `vPageview` to `aPageview` in v1.4. Only the old use of
+  `vPageview` as the load-time pageview is deprecated (removal in v2.0); `vPageview` stays the
+  name of the *virtual* pageview event. The separate `vPageviewEvent`
   parameter (default `vPageview`) still names the *virtual* pageview event fired
   on SPA URL changes — see [Virtual Pageviews](#virtual-pageviews).
 

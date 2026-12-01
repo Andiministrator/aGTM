@@ -89,7 +89,7 @@ authoritative shape** an integrator can rely on.
 | `aGTM.d.attribution` | object | `config()` via `resolveAttribution` | Keyed-by-method attribution (`{}` if none). See [§7](#7-sources--attribution). |
 | `aGTM.d.bot` | object | `config()` from `cfg.bot` | Bot-check verdict from the sGTM Client (`{}` if the check is off). See [§5b](#5b-bot-check-verdict). |
 | `aGTM.d.f` | array | `fire()` / `inject()` | Queue of events fired **before** consent; handed to GTM once as `hastyEvents` in `aGTM_ready`. Not replayed by itself — see [§8](#agtm_ready--gtm-was-injected). |
-| `aGTM.d.dl` | array | `fire()` | Internal log of the events `aGTM.f.fire()` actually dispatched — events still waiting in `aGTM.d.f` are not in it. |
+| `aGTM.d.dl` | array | `fire()` | Internal log of the events `aGTM.f.fire()` actually dispatched, including `_noDLPush` events — events still waiting in `aGTM.d.f` are not in it. |
 | `aGTM.d.init` | boolean | `inject()` | `true` once `inject()` has run the GTM load (container script injected, or the lifecycle run without a container). |
 | `aGTM.d.config` | boolean | `config()` | `true` once config has been applied. |
 | `aGTM.d.is_iframe` | boolean | objinit | `true` if the page runs inside an iframe. |
@@ -487,8 +487,9 @@ aGTM pushes these into `window[aGTM.c.gdl]` (default `dataLayer`). webGTM trigge
 ### `aGTM_ready` — GTM was injected
 
 Fired **once per page**, with the first container that loads (or once without a container). If a
-`noConsent` container is configured, that one `aGTM_ready` is pushed before any consent decision —
-consent-gated containers see the same event later, with `aGTMconsent.hasResponse` still `false`. Read
+`noConsent` container is configured, that one `aGTM_ready` is usually pushed before the consent decision
+(a visitor who has already decided can get it after the decision — see README §gtm → noConsent) —
+consent-gated containers then see the same event later, with `aGTMconsent.hasResponse` still `false`. Read
 the current state from `aGTM_consent_update` / `aGTM.d.consent`, not from `aGTM_ready`. Carries the
 queued pre-consent events and a small library-state object:
 
