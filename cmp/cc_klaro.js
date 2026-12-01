@@ -11,8 +11,8 @@ aGTM.n = aGTM.n || {};
  * Function to check, whether the user consent info/choice exists and for what purposes and vendors
  * @usage use it together with aGTMlib and see the documentation there
  * @type: Klaro
- * @version 1.1
- * @lastupdate 07.01.2024 by Andi Petzoldt <andi@petzoldt.net>
+ * @version 1.2
+ * @lastupdate 30.11.2026 by Andi Petzoldt <andi@petzoldt.net>
  * @author Andi Petzoldt <andi@petzoldt.net>
  * @property {function} aGTM.f.consent_check
  * @param {string} action - the action, what the function should do. can be "init" (for the first consent check) or "update" (for updating existing consent info)
@@ -55,7 +55,7 @@ aGTM.f.consent_check = function (action) {
     purposeCtr++;
     var cons = true;
     for (var i=0; i<s_p[p].length; i++) {
-      var s = s_p[p];
+      var s = s_p[p][i];
       if (typeof kl.consents[s]=='boolean' && !kl.consents[s]) cons = false;
     }
     if (cons) purposes.push(p);

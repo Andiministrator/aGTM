@@ -1,12 +1,84 @@
-tmp/
-desktop.ini
-Thumbs.db
+
+# ── OS ──────────────────────────────────────────────────────
 .DS_Store
-.vscode
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.trash
+
+# ── IDE / Editor ────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+# Ignore local Claude Code state (settings, worktrees, private skills) …
+.claude/*
+!.claude/skills/
+.claude/skills/*
+# … except the skills we deliberately share publicly with contributors:
+!.claude/skills/README.md
+!.claude/skills/cmp-integration/
+!.claude/skills/config-builder/
+!.claude/skills/integration-check/
+!.claude/skills/live-inspector/
+.settings/
 *.sublime-project
 *.sublime-workspace
 .kateproject.*
 *.kate-swp
 .obsidian
-.idea
-.trash
+
+# ── Secrets ──────────────────────────────────────────────────
+.env
+.runner
+
+# ── Internal working protocol (German, maintainer-local; ADR-0002) ──
+CLAUDE.local.md
+
+# ── Node.js ─────────────────────────────────────────────────
+node_modules/
+
+# ── Logs & temp ─────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+logs/
+tmp/
+
+# ── Internal docs (API specs, integration notes, smoketests) ────────────────
+# Reference material for maintainers; not part of the public release.
+internal/
+
+# ── Internal working docs (German, maintainer-local; ADR-0002) ──────────────
+# Decision records, findings, QA checklists, glossary, open decisions and the
+# curated knowledge base are the project's internal working protocol — same
+# "intern = Deutsch" class as CLAUDE.local.md. Kept local, not published.
+docs/
+knowledge/
+
+# ── aBoard (ADR-0049 / ADR-0067) ────────────────────────────
+# The board is a working log, not a roadmap: cards carry internal context that
+# does not belong in a public repo. The public roadmap is ROADMAP.md.
+# aboard-sync.json was tracked until 2026-09-25; its last tracked state is in
+# the history. Everything below is local runtime/build state.
+aboard-sync.json
+aboard.html
+aboard.template.html
+aboard-sync.base.json
+aboard-sync.base.*.json
+aboard-sync.inbox/
+aboard-sync.chat-tail.*
+aboard.html.bak-*
+# Reading copy of the open cards for the board sidebar, written by the
+# projector next to aboard-sync.json (aBoard ADR-0145): full card texts.
+aboard-sync.offen.json
+aboard-sync.offen.json.tmp-*
+
+# ── Board attachments ───────────────────────────────────────
+# Files attached to aBoard cards (drafts, customer material). Their names and
+# contents can carry customer data, and this repo is public — never track them.
+attachments/

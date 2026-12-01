@@ -41,6 +41,19 @@ aGTM.d.logmap = aGTM.d.logmap || {
   ,m7:  { type:'msg', msg:'Event prepared for dataLayer.push' }
   ,m8:  { type:'msg', msg:'Consent Setup called, but consent not (yet) available' }
   ,m9:  { type:'msg', msg:'Event fired to dataLayer' }
+  ,m_consent_no_conditions:  { type:'msg', msg:'GTM was NOT loaded: no consent condition is configured (gtmPurposes/gtmServices/gtmVendors are all empty). An empty requirement is fail-closed since v1.5 — configure a condition, or set allowEmptyConsentConditions:true to load GTM without any consent gate' }
+  ,m_session_preset:         { type:'msg', msg:'Session preset accepted from cfg.session (no usable consent block)' }
+  ,m_session_preset_consent: { type:'msg', msg:'Session preset accepted from cfg.session, incl. a valid consent block' }
+  ,m_bot_preset:             { type:'msg', msg:'Bot-check verdict accepted from cfg.bot into aGTM.d.bot' }
+  ,m_ppcm_scan:              { type:'msg', msg:'PP Consent Manager: cookie scan result (prefix searched, matching/skipped cookies)' }
+  ,m_consent_store_post:     { type:'msg', msg:'Consent diff POSTed to consent_store_url' }
+  ,m_consent_store_synced:   { type:'msg', msg:'Consent store POST confirmed by the server (2xx)' }
+  ,m_uid_promoted:           { type:'msg', msg:'Server promoted the user ID (F.* fingerprint to C.* cookie), adopted' }
+  ,e_consent_store:          { type:'err', msg:'Consent store POST failed (non-2xx response)' }
+  ,e_consent_store_gave_up:  { type:'err', msg:'Consent store POST gave up after 3 attempts for this consent state' }
+  ,e_consent_store_parse:    { type:'err', msg:'Consent store response could not be parsed as JSON' }
+  ,e_xsend:                  { type:'err', msg:'aGTM.f.xsend Error, request could not be sent' }
+  ,e_consent_check:          { type:'err', msg:'consent_check threw an exception, treated as no decision' }
 };
 
 /**

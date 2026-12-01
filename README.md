@@ -2,6 +2,22 @@
 
 ![aGTM - a Galactic Tagging Modulator](assets/aGTM-100px.png)
 
+## Which document do you need?
+
+| I want to … | Read |
+|---|---|
+| add aGTM to a website | this file |
+| read aGTM's data in (server-side) GTM — session, consent, attribution | [README-for-Integrators.md](README-for-Integrators.md) |
+| serve aGTM from my own server-side GTM | [sgtmClient/README.md](sgtmClient/README.md) |
+| know which dataLayer events arrive, and when | [EVENTS.md](EVENTS.md) |
+| answer a privacy review — what is sent, to whom, when, and what is the default | [PRIVACY-DATAFLOW.md](PRIVACY-DATAFLOW.md) |
+| debug a live integration in the browser | [devtools-extension/README.md](devtools-extension/README.md) — the aGTM Inspector |
+| work on the library itself | [README-for-Developers.md](README-for-Developers.md) |
+
+🇩🇪 Kurzeinstieg auf Deutsch: [README.de.md](README.de.md) · Interactive test page: [playground/index.html](playground/index.html)
+
+---
+
 ## Table of Contents
 
 - [What is it for? - General Information](#what-is-it-for----general-information)
@@ -10,13 +26,16 @@
 - [Consent Handling](#consent-handling)
 - [Optout](#optout)
 - [Integration options for Google Tag Manager](#integration-options-for-google-tag-manager)
+- [Loading a GTM environment (staging / preview)](#loading-a-gtm-environment-staging--preview)
+- [POST Transport](#post-transport)
 - [GTM Custom Templates for the use with aGTM](#gtm-custom-templates-for-the-use-with-agtm)
 - [DataLayer Events that aGTM uses](#datalayer-events-that-agtm-uses)
 - [Extensions](#extensions)
+- [Troubleshooting](#troubleshooting)
 - [Debugging](#debugging)
 - [Frequently Asked Questions (FAQ)](#frequently-asked-questions--faq-)
 - [Author and Contact](#author-and-contact)
-- [Changelog](#changelog)
+- [Changelog](CHANGELOG.md)
 
 ---
 
@@ -26,7 +45,7 @@ aGTM can help you to make your life easier, if you use the Google Tag Manager de
 
 ### In short
 
-The “aGTM” provides functions for an easier and more data privacy friendly integration/handling of Google Tag Manager. GTM will not be fired before or without consent. In addition there is some basic functionality provided for the use in GTM Custom Templates. And there are some cool GTM Custom Templates ...
+The “aGTM” provides functions for an easier and more data privacy friendly integration/handling of Google Tag Manager. By default, GTM is not loaded until a consent decision is available; which conditions have to be met is defined by the **Consent Check Conditions** of your setup, and a few documented options deliberately relax this — see [When aGTM loads GTM without a consent decision](#when-agtm-loads-gtm-without-a-consent-decision). In addition there is some basic functionality provided for the use in GTM Custom Templates. And there are some cool GTM Custom Templates ...
 
 ### Something more detailed
 
@@ -34,7 +53,7 @@ Handling Google Tag Manager and (cookie) consent is often very tiring and frustr
 Especially when, for example, eCommerce events come into the GTM dataLayer, but the consent information only comes later, the setup in Google Tag Manager becomes difficult.
 If there is also a requirement to use Google Consent Mode with GTM, further problems arise.
 This Javascript library replaces the normal code to integrate the Google Tag Manager into the website.
-The advantage is that the (cookie) consent information is already available before the Google Tag Manager is loaded. Or (in other words) the Google Tag Manager is only loaded when the consent is available. And (depending on the configuration) only if the visitor has agreed to the delivery of the GTM in the consent banner - so it is also a very data protection-friendly solution.
+The advantage is that the (cookie) consent information is already available before the Google Tag Manager is loaded. Or (in other words) in the default setup the Google Tag Manager is only loaded once the consent decision is available. And (depending on the configuration) only if the visitor has agreed to the delivery of the GTM in the consent banner - so it is also a very data protection-friendly solution.
 In any case, with the GTM setup you no longer have to worry about whether and when the consent is available, but can take care of the actual setup.
 
 ### Even more information
@@ -99,7 +118,7 @@ With this integration variant you get out a Javascript code, which conatins all 
    ```javascript
    aGTM.f.config({
       gtm: { 'GTM-XXXXXXXX': {} } /* your GTM Container - with ID, ...*/
-     ,gtmServices: 'Google Tag Manager' /* The services(s) that must be agreed to in order to activate the GTM (comma-separated), e.g. 'Google Tag Manager' */
+     ,gtmServices: 'Google Tag Manager' /* The service(s) that must be agreed to in order to activate the GTM (comma-separated). Use the field your CMP fills: services, purposes or vendors - see cmp/README-cmp.md (Cookiebot, OneTrust: gtmPurposes) */
    });
    ```
 
@@ -123,7 +142,7 @@ With this integration variant you get out a Javascript code, which conatins all 
    ```
    _Notice:_ If you want to insert the code into a HTML template, don't forget to add `<script>` before and `</script>` after the code.
    You can also use the code in a GTM container (as Custom HTML Code).
-   We recommend to minify the code (e.g. with https://minify-js.com/). Keep care that you don't minify the function names (option "keep_fnames" for minify-js.com).
+   We recommend to minify the code (e.g. with https://minify-js.com/). This concerns your own integration snippet only — the shipped `aGTM.min.js` is already minified, and nothing in aGTM depends on function names.
 
 6. _optional_ **Send events**
    Pleas use our GTM templates (find it in the folder "gtm") for a lot of auto-events.
@@ -135,7 +154,7 @@ With this integration variant you get out a Javascript code, which conatins all 
 ### Alternative Integration Variant: Web-Folder-based Usage in explained steps
 
 This is the normal usage, where you upload the aGTM folder to your webserver.
-_There is also a possibility to use it just in one file (or Javascript code), see the next chapter for that._
+_There is also a possibility to use it just in one file (or Javascript code), see the previous chapter for that._
 To use it as normal, follow these steps:
 
 1. **Upload the necessary files**
@@ -171,11 +190,11 @@ To use it as normal, follow these steps:
      ,cmp: 'cookiebot' /* Type of Consent Tool (Cookie Banner) you use in lower case, e.g. 'cookiebot'. See chapters below for possible options. */
      ,nonce: 'ABC123' /* Nonce value for the file injections */
      ,gtm: { 'GTM-XXXXXXXX': { 'debug_mode':true } } /* your GTM Container - with ID, ... */
-     ,gtmPurposes: 'Functional' /* The purpose(s) that must be agreed to in order to activate the GTM (comma-separated) */
-     ,gtmServices: 'Google Tag Manager' /* The services(s) that must be agreed to in order to activate the GTM (comma-separated), e.g. 'Google Tag Manager' */
-     ,gtmVendors: 'Google Inc' /* The vendor(s) that must be agreed to in order to activate the GTM (comma-separated) */
+     ,gtmPurposes: 'statistics' /* The purpose(s) that must be agreed to in order to activate the GTM (comma-separated). Cookiebot reports categories: necessary, preferences, statistics, marketing */
+     ,gtmServices: '' /* The service(s) that must be agreed to (comma-separated), e.g. 'Google Tag Manager' - only for a CMP that reports services (e.g. Usercentrics, Borlabs, CCM19); every condition that is set must match, so leave it empty for Cookiebot */
+     ,gtmVendors: '' /* The vendor(s) that must be agreed to (comma-separated) - only for a CMP that reports vendors; leave it empty otherwise */
      ,gdl: 'dataLayer' /* Name of GTM dataLayer */
-     ,dlStateEvents: true /* Fire GTM dataLayer Events for DOMloaded and PAGEready */
+     ,dlStateEvents: true /* Fire GTM dataLayer Events aDOMready and aPAGEready */
      ,useListener: false /* Use an event listener to check the consent (true). If it is false, a timer will be used (default) to check the consent */
      ,consent_events: 'cmpEvent,cmpUpdate' /* string with consent events (comma-separated) for updating the consent (leave it blank you you don't know, what it is) */
    /* aGTM Config End */
@@ -232,7 +251,7 @@ Inject the files as minified versions
 
 ### nonce
 
-Nonce value for the file injections. If it is set, the nonce will be added to all script-injections.
+Nonce value for the file injections. If it is set, the nonce will be added to all script-injections. If it is empty, aGTM uses the nonce of the `<script>` element that loaded it (read while `aGTM.js` runs, via `document.currentScript`), so a loader that passes its own nonce on is enough.
 
 - Type: string
 - Example: `ABC123`
@@ -247,6 +266,16 @@ The function returns `true`, if the consent info has loaded successful, otherwis
 Make sure, that the aGTM lib is loaded before the event listener runs!*
 If you don't know what that means, leave this option to false (default).
 For more information, read the chapter "[Use Event Listeners instead of the default timer](#use-event-listeners-instead-of-the-default-timer)".
+
+- Type: boolean
+- Example: `true`
+- Default: `false`
+
+### iframeSupport
+
+Enables aGTM inside an iframe context. When set to `true` and the page is running inside an iframe (`window.self !== window.top`), aGTM automatically grants consent and injects GTM — bypassing the normal CMP consent check. The iframe then listens for messages from the parent frame via `postMessage`.
+Use this if you want to run GTM inside an iframe without requiring its own consent banner.
+If the page is not an iframe, this setting has no effect.
 
 - Type: boolean
 - Example: `true`
@@ -267,7 +296,7 @@ Possible Values:
 - ""
   Do nothing.
 - "log"
-  Attach a flag/attribute to the dataLayer object with the name "dlPushFunction" and the value "overwritten".
+  Push an `exception` event (`errtype: "DL Error"`) once per page, with the hook's source (`fct_hook`), the URL of the script that set it (`fct_hook_src`, without query string; `inline` for an inline script of the page, `blob` for a blob: script, empty if unknown) and GTM's original (`fct_orig`). All three non-empty values send this event.
 - "use"
   Use the original (GTM) dataLayer.push function if it was overwritten (hooked) instead of the new (hooked) one.
 - "restore"
@@ -279,7 +308,7 @@ Possible Values:
 
 ### dlStateEvents
 
-Fires GTM dataLayer Events for `DOMloaded` and `PAGEready`
+Fires the GTM dataLayer Events `aDOMready` (DOM content loaded) and `aPAGEready` (page fully loaded), once per page each; like other aGTM events they wait for consent
 
 - Type: boolean
 - Example: `true`
@@ -306,7 +335,29 @@ Fires a GTM dataLayer Event `vPageview` after the page has load and (a)GTM is re
 
 Send (dataLayer) Events if the URL changes, but no page reload takes place (virtual Pageviews through History Change).
 The GTM dataLayer Event for a virtual Pageview has the event name `vPageview`.
-*Notice:* There are two more configuration options (`vPageviewsTimer` and `vPageviewsFallback`). At normally you don't need to use them. Read the developer docu for more information about it.
+aGTM detects URL changes via `popstate`/`hashchange` event listeners and — where the browser supports it — by intercepting `history.pushState`/`replaceState` with a Proxy. See also `vPageviewsTimer` and `vPageviewsFallback` below.
+
+- Type: boolean
+- Example: `true`
+- Default: `false`
+
+### vPageviewsTimer
+
+Polling interval in milliseconds for detecting URL changes when `vPageviews` is enabled.
+Set to `0` (default) to disable polling entirely and rely solely on the Proxy/event-listener approach.
+When set to a value > 0 and `vPageviewsFallback` is `false`, polling runs **always** alongside the other mechanisms.
+When set to a value > 0 and `vPageviewsFallback` is `true`, polling runs **only** when the browser does not support the ES6 Proxy API.
+
+- Type: number (milliseconds)
+- Example: `500`
+- Default: `0`
+
+### vPageviewsFallback
+
+Controls whether `vPageviewsTimer` polling is used as a fallback only (true) or always (false).
+Only relevant when `vPageviewsTimer` is set to a value > 0.
+- `false` (default): polling runs always if `vPageviewsTimer` > 0, regardless of Proxy support
+- `true`: polling runs only if the browser does not support the ES6 Proxy API
 
 - Type: boolean
 - Example: `true`
@@ -319,6 +370,20 @@ If it set to true, a separate Consent Event named `aGTM_consent` will be fired (
 - Type: boolean
 - Example: `true`
 - Default: `false`
+
+### jsErrors
+
+Capture JavaScript errors of the page as `exception` events (`errtype: "JS Error"`). Each
+event carries the error message with script URL, line and column, and `browser` built from
+`navigator.appCodeName | appName | appVersion | platform` (`appVersion` is effectively the
+User-Agent). Capture starts with `aGTM.f.init()`; the events go through `aGTM.f.fire()` and
+wait for consent — with one exception: `aGTM_ready` carries the queued events (`hastyEvents`) and every error message (`aGTM.errors`, not capped), and a `noConsent` container receives it before any decision (F-253). The first 5 errors are pushed as events, up to 100 counted.
+`false` installs no error listener at all. Only a real boolean counts — any other value
+keeps it on.
+
+- Type: boolean
+- Example: `false`
+- Default: `true`
 
 ### gtm
 
@@ -360,10 +425,15 @@ The object with the GTM containers to inject (GTM container ID as key, options a
     - Type: string
     - Example: `'debug_mode':true`
     - Example with options: `{ 'GTM-XXXXXXXX': { env:'&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x', 'debug_mode':true } }`
+  - *comment*
+    - Type: string
+    - Example: `'Client XYZ'`
 
 ### gtmPurposes
 
-The purpose(s) that must be agreed to in order to activate the GTM (comma-separated)
+The purpose(s) that must be agreed to in order to activate the GTM (comma-separated).
+**Leaving all three of `gtmPurposes`/`gtmServices`/`gtmVendors` empty is fail-closed since
+v1.5** — GTM is then not loaded at all; see [`allowEmptyConsentConditions`](#allowemptyconsentconditions).
 
 - Type: string
 - Example: `'Functional'`
@@ -385,6 +455,76 @@ The vendor(s) that must be agreed to in order to activate the GTM (comma-separat
 - Example: `'Google Inc'`
 - Default: `''`
 
+### allowEmptyConsentConditions
+
+Load GTM even though `gtmPurposes`, `gtmServices` and `gtmVendors` are **all** empty, i.e.
+run no consent gate at all.
+
+Default `false` means fail-closed: with no requirement configured, aGTM does not load GTM.
+Up to v1.4 the opposite applied — every `chelp()` check answers “nothing required →
+satisfied”, so an empty configuration granted consent to everybody, including a visitor who
+had just rejected everything.
+
+Set this to `true` only if you deliberately want no gate — for instance a container that
+carries nothing requiring consent. It cannot weaken a requirement you did configure: with
+at least one of the three set, the flag has no effect.
+
+If GTM stopped loading after upgrading to v1.5, this is the first thing to check — and the
+fix is usually a missing requirement, not this flag. aGTM writes one log entry
+(`m_consent_no_conditions`) in that case, readable via `aGTM_debug.js` or the aGTM
+Inspector.
+
+- Type: boolean
+- Example: `true`
+- Default: `false`
+
+### uidc
+
+The consent requirement for a server-side user-ID cookie, so that the request for `gtm.js`
+can say whether it is granted. The sGTM container that serves `gtm.js` has no consent
+signal of its own on that request; with this option set, aGTM appends `&uidc=1`
+(requirement granted) or `&uidc=0` (not granted, or no decision yet) to it.
+
+- Type: object `{ service, purpose, vendor, any }` with string values. One of the three
+  granted is enough; each is matched literally against the consent string (one name, no
+  list, no trimming), exactly as the sGTM Client matches it. With all three empty,
+  `any: true` grants on any explicit consent answer — note that this includes "deny all"
+  when the CMP still reports its essential services then. A value that is not a string
+  counts as empty.
+- Example: `{ service: 'UserID' }`
+- Default: `null` (no parameter is sent)
+
+Only sent to an own `gtmURL` (self-hosted or server-side GTM), never to Google's
+`gtm.js`. A receiver must read a missing parameter as "not granted".
+
+**The value is a snapshot taken when `gtm.js` is requested.** It is not updated when the
+visitor changes the decision later on the same page, so a receiver must use it for that
+request only and not store it (e.g. in a cookie) for later hits. A `noConsent` container
+that loads before any decision gets `uidc=0`; with a stored consent delivered as preset it
+gets the answer of that consent.
+
+The aGTM sGTM Client sets this option from its *Consent Service / Purpose / Vendor* fields
+(or *Create the user ID cookie without a consent requirement*), except under *Cookie Mode:
+Never*. It reports the **consent**, not the Client's own cookie rule: under *Always* the
+Client writes its cookie regardless and `uidc` may still say `0`. A standalone integrator
+sets the option by hand (since v1.5).
+
+### gtmAttr
+
+Additional HTML attributes to add to the GTM `<script>` tag. Useful e.g. for CMP attribute-based consent systems that require a specific `data-*` attribute on the script tag.
+
+- Type: object
+- Example: `{ 'data-cmp-ab': 'c905' }`
+- Default: `null`
+
+### dlSet
+
+Object that maps event property names to GTM dataLayer variable names. When set, aGTM reads the specified variables from the GTM dataLayer and automatically appends them to every fired event.
+
+- Type: object (key: target property name, value: dataLayer variable name)
+- Example: `{ 'userId': 'user_id' }` — reads the GTM dataLayer variable `user_id` and adds it as `userId` to every event
+- Default: `{}`
+
 ### consent_events
 
 string with consent events (comma-separated) for updating the consent
@@ -394,13 +534,192 @@ For more Information, read the chapter [Updating Consent Information](#updating-
 - Example: `'cmpEvent,cmpUpdate'`
 - Default: `''`
 
+### user_id
+
+Optional logged-in user CRM ID. Stored on `aGTM.d.session.uid` so integrators / GTM tags can read it. Not used internally by aGTM since v1.5 — session/uid resolution moved server-side into the sGTM Client.
+
+- Type: string
+- Example: `'u-12345'`
+- Default: `''`
+
+### session_salt
+
+Numeric salt used to obfuscate the consent-store POST payload (when `consent_store_enc: true`). Also serves as a fallback salt for the POST transport feature when no per-event salt and no `transport_salt` is configured. Same algorithm as `aGTM.f.enc()` (Base64 + Caesar shift — obfuscation, not encryption).
+
+- Type: number (integer ≥ 1)
+- Example: `42`
+- Default: `0` (no obfuscation)
+
+### consent_store_url
+
+POST endpoint that aGTM sends consent diffs to (Phase 3 of the v1.5 redesign). The sGTM Client handler manages the user-ID cookie AND persists the consent into the Session API record so the next library load returns it via `cfg.session.consent`. When the library is served by the sGTM Client, this URL is built **browser-side** at config time from `document.currentScript.src` + the fixed path `/aGTMconsent` — works under any reverse-proxy prefix transparently. Standalone integrators set this manually. Empty string disables the diff/store mechanism.
+
+- Type: string
+- Own endpoint (no sGTM Client): it receives `text/plain` with credentials and must answer with
+  exact-origin CORS — see [README-for-Integrators](README-for-Integrators.md) §"The consent-store endpoint".
+- Example: `'https://sgtm.example.com/aGTMconsent'`
+- Default: `''`
+
+### consent_store_enc
+
+If `true`, the consent-store POST payload is obfuscated using `session_salt`.
+
+> **Leave this off.** Obfuscation is Base64 + Caesar shift (`aGTM.f.enc`) — trivially reversible, no key
+> material — so it is *not* encryption and must not be claimed as one. More importantly, no server-side
+> decoder exists: the sGTM Client answers an obfuscated body with `501 Not Implemented` and stores
+> nothing, so turning this on silently disables your entire server-side consent persistence.
+
+- Type: boolean
+- Example: `true`
+- Default: `false`
+
+### consent_poll_ms
+
+Interval (ms) for the periodic CMP state-change poll started after the first successful init. Set to `0` to disable polling. Only takes effect when `consent_store_url` is set. Catches CMPs that emit consent-update events via direct `window.dataLayer.push()` (CCM19, Cookiebot, Usercentrics, …) — bypassing `aGTM.f.fire()` and the `consent_events` matcher — so the diff/POST mechanism still triggers. Default `2000` is a reasonable balance between latency and CPU.
+
+- Type: number (≥ 0)
+- Example: `1000`
+- Default: `2000`
+
+### session
+
+Pre-populated session object from the sGTM Client. Accepted when it is an object containing a `sid` OR a `consent` field. When the optional `consent` block is valid (`hasResponse: true`, `services` is a string), aGTM seeds `aGTM.d.consent` + `aGTM.d.consent_hash` from it and triggers a synchronous `call_cc()` at the end of `config()` so GTM injects on the first tick — no CMP wait. Standalone integrators usually leave this unset.
+
+- Type: object
+- Example: `{ sid: 's-123', uid: 'u-42', consent: { hasResponse: true, services: ',svc1,' } }`
+- Default: `null`
+
+### transport_url
+
+Endpoint URL for direct HTTP POST transport to a server-side backend (e.g., a sGTM collect endpoint or custom collection server). When set, events can be sent via `_post: true` in `aGTM.f.fire()`.
+
+- Type: string
+- Example: `'https://collect.example.com/ae'`
+- Default: `''`
+
+### transport_enc
+
+Enable obfuscation of POST payloads using Base64 + Caesar shift encoding. This is obfuscation, not
+encryption: it is trivially reversible and carries no key material, so do not list it as an encryption
+measure in a record of processing activities.
+
+- Type: boolean
+- Example: `true`
+- Default: `false`
+
+### transport_salt
+
+Numeric salt for POST payload obfuscation. Must be an integer ≥ 1. If not set, `session_salt` is used as fallback.
+
+- Type: number
+- Example: `42`
+- Default: `0` (no obfuscation)
+
+---
+
+### Accessing session state
+
+After `aGTM.f.config()` runs (typically right at page-load when the library is served by the sGTM Client), the session result is available in two places:
+
+- **`aGTM.d.session`** — the full session object passed in via `cfg.session` (empty `{}` if no session was supplied). When the sGTM Client's Sources API integration is enabled, it also carries the captured non-meta fields — notably **`aGTM.d.session.source`** (the affiliate source / `?source=` value by last-cookie-win), readable in webGTM via a plain "JavaScript Variable" pointing at `aGTM.d.session.source`.
+- **`aGTM.d.attribution`** — keyed-by-method attribution object populated from `cfg.session.attribution` (sGTM Client) merged with the current URL/referrer. Empty `{}` when no attribution preset is supplied. Read fields like `aGTM.d.attribution.last_touch.sou`. See [Developer Documentation → Attribution](README-for-Developers.md#attribution-hybrid-merge) for the per-field merge rules.
+- **`aGTM.d.session_status`** — consent-sync lifecycle string, readable from GTM Custom Variables or any JS on the page:
+
+One of `""` (feature inactive), `"preset"`, `"preset_with_consent"`, `"synced"` or
+`"confirmed"`. **What each value means and when it is set:**
+[README-for-Integrators.md → Session status](README-for-Integrators.md#session_status-lifecycle)
+— that table is the canonical one; this file deliberately does not repeat it, because
+five copies of it had already started to drift apart.
+
+Example use in a GTM Custom Variable (JavaScript Variable type):
+```javascript
+function() { return window.aGTM && window.aGTM.d ? window.aGTM.d.session_status : ''; }
+```
+
+The `"synced"` and `"preset_with_consent"` values are good metrics to watch in production — they tell you how often the sGTM Client's stored consent saved a CMP roundtrip.
+
+### Server-side auto-denial (sGTM Client)
+
+When the sGTM Client serves the library and the Session API has no recorded consent for a returning visitor (`counter > 0`), the Client constructs a denial-consent block server-side and embeds it in `cfg.session.consent` — only where the library can later replace it with the CMP's own answer — *Enable Consent Store route* on, *consent_store_enc* off, *useListener* off. Otherwise there is no auto-denial and the CMP decides; with the store off or *consent_store_enc* on, a decision stored earlier is not preset either (F-251):
+
+| Field | Value |
+|---|---|
+| `hasResponse` | `true` |
+| `feedback` | `"Consent denied by aGTM"` |
+| `services` | `",aGTMconsent,"` |
+| `gtmConsent` | `true` if the `auto_deny_load_gtm` template option is on (default), otherwise `false` |
+| `blocked` | mirrors `gtmConsent` (recognised by the `run_cc` chelp fallback) |
+
+GTM tags configured to require the `aGTMconsent` service will fire, and so will every tag without a consent condition; tags requiring any other consent signal will not. A visitor without a user-id cookie gets the auto-denial only when **nothing** is on file — a stored decision under the shared fingerprint means no preset at all, and the CMP decides.
+
+The preset never overrides a decision the CMP already holds: at init the library asks the CMP first. A decision it holds — grant or denial — wins at once and is stored; only while the CMP gives none does the library wait, up to 5 init attempts (≈ 1.5 s, so GTM loads that much later for such a visitor), before the auto-denial stands. A CMP slower than that is overruled: a grant until the next consent-poll tick (or, without a running poll, until a matching `consent_events` event or your own `aGTM.f.run_cc('update')`), a denial for the whole page — with `auto_deny_load_gtm` on, GTM is already loaded and a later denial cannot unload it. While the library waits, no consent counts and events queue.
+
+If the user later makes an explicit decision in the CMP banner, the periodic CMP poll (`consent_poll_ms`, runs only when `consent_store_url` is set; otherwise only a matching `consent_events` event or your own `aGTM.f.run_cc('update')` reads the CMP) catches it within a couple of seconds, the diff is detected and POSTed to `consent_store_url`, and `aGTM.d.session_status` advances to `"synced"`. The auto-denial values are wiped by the B2-reset in `run_cc('update')` so the user choice always wins.
+
+The auto-denial is built entirely in the sGTM Client (template + `jsSourceCode.js`); the library only recognises its sentinel at init and asks the CMP first.
+
 ---
 
 ## Consent Handling
 
+> **Loading the CMP itself before aGTM checks consent?** See the [CMP Loader Pattern](sgtmClient/README.md#cmp-loader-pattern) in the sGTM Client docs — a dedicated `noConsent` container is the recommended way; an inline script field in the sGTM Client template is available as a fallback.
+
+### When aGTM loads GTM without a consent decision
+
+aGTM's default is to wait for a consent decision before injecting GTM. That default is
+not absolute — the cases below load GTM without one. Four of them are switches **you**
+turn on deliberately, for good reasons; they are listed here so you can state them, not
+because there is anything wrong with them. Check which of these apply before you rely on
+the default in a privacy statement.
+
+> GTM is not the only thing that can happen before a decision. For the complete picture —
+> every request, its recipient, the setting that causes it and the delivered default — see
+> **[PRIVACY-DATAFLOW.md](PRIVACY-DATAFLOW.md)**.
+
+The second row used to be the exception — an empty consent-condition table is what aGTM
+**ships with**, so it applied until you configured something. As of v1.5 that case is
+fail-closed: an empty table now means GTM is not loaded, and running without a gate has to
+be requested explicitly.
+
+| Case | What happens | Configured in |
+|---|---|---|
+| **Consent check switched off** | No CMP is consulted at all. aGTM records `hasResponse: true` with the feedback *“No Consent Check configured”* and injects GTM right away. | `cmp: 'none'` |
+| **No consent conditions configured** | **Changed in v1.5: this is now fail-closed** — with no requirement configured, GTM is not loaded at all. Up to v1.4 the check had nothing to require, was satisfied by anything including a rejection, and GTM loaded after “reject all”. To deliberately run without a gate, say so explicitly. | `gtmPurposes` / `gtmServices` / `gtmVendors`, resp. the *Consent Check Conditions* table of the sGTM Client (**ships empty**). Opt-out: `allowEmptyConsentConditions: true` |
+| **`noConsent` containers** | Containers marked `noConsent: true` are injected at startup, before any decision. Intended for loading a CMP or consent-free diagnostics. | `gtm` container table, column *Consent Check* |
+| **Server-side auto-denial** | The sGTM Client records “no consent” for a returning visitor without a stored decision (only with *Enable Consent Store route* on, *consent_store_enc* and *useListener* off), and — with `auto_deny_load_gtm` (default **on**) — still loads GTM: tags gated on `aGTMconsent` and tags without a consent condition fire, nothing that requires a CMP consent. | sGTM Client, *auto_deny_load_gtm* |
+| **iFrame mode** | Inside an iframe, aGTM grants consent itself and skips the CMP check — the decision is expected to have been made in the parent document, which runs its own check, and events are forwarded there via `postMessage`. Note that this **also injects whatever GTM container is configured for the iframe instance**; if the iframe should only forward events to the parent, configure no container for it. From v1.5 the receiving "aGTM iFrame Support" tag in the parent **must** have the iframe's hostname in its allow-list, and it strips aGTM's control flags out of the message — see that tag's README before relying on `_noConsent` from an iframe. | `iframeSupport` |
+
+One more, not an option but a misconfiguration worth knowing: if you enable **Custom CMP Check**
+in the sGTM Client and leave the pre-filled default code in place, that code reports
+`hasResponse: true` and takes the granted purposes/services/vendors from your *static
+configuration* instead of from a CMP (its own feedback says *“no valid check fct given,
+cfg used”*). No visitor is ever asked. Replace the default with a real check, or leave
+Custom CMP Check off.
+
+**How to check your own setup** — this is the only reliable test, and it takes half a
+minute: open the site, reject everything in the consent banner, then read
+
+```javascript
+aGTM.d.consent.gtmConsent   // expected: false
+```
+
+If it is `true` after a rejection, GTM loads despite the rejection — in most cases
+because no consent conditions are configured. The conditions have to name what your CMP
+actually reports (a category or service name it emits).
+
+One distinction decides whether `true` after a rejection is a bug or the plan. If the
+conditions are meant to **gate**, do not name the essential/necessary category — many CMPs
+report it even after a rejection, so the gate stands open for everyone. If you deliberately
+load GTM as an **essential service** — regardless of the choice, but only once a choice
+exists — then naming exactly that category is the correct way to say so, and `true` after a
+rejection is the intended result. What that setup still buys you is timing: GTM waits for a
+decision instead of loading against a default-denied consent state — **provided the CMP
+adapter only reports `hasResponse` once a decision really exists.** That is a property of
+each adapter, not of the table; see `cmp/README-cmp.md` for the one that had it wrong.
+
 ### Use Event Listeners instead of the default timer
 
-By default, a timer is used to check whether the initial consent information is available. It will check every 100ms, whether the user hase given his consent (or declined it).
+By default, a timer is used to check whether the initial consent information is available. It will check every 500ms, whether the user has given his consent (or declined it).
 If you have the possibility to use an Event Listener for this, you can set the option "useListener" to true. In this case, no timer will start. But you need to add the following command to your Event Listener function:
 `aGTM.f.call_cc();`
 This command should run after the user has initial decided for consent.
@@ -429,9 +748,16 @@ There are 4 config options to inject the GTM consent-depending:
 - gtmPurposes
 - gtmServices
 - gtmVendors
+- allowEmptyConsentConditions
 
 You can use it to inject the GTM only if the regarding consent for it was given.
 That means, you can add one or more purpose(s), service(s) or vendor(s) to the option(s). If there is one or more missing consent of it, the GTM or GTAG will not be injected (only if all configured purposes and vendors have consent).
+
+**Leaving all three empty is fail-closed since v1.5.** With no requirement at all, GTM is
+not injected — up to v1.4 the opposite applied and it was injected for everybody, including
+a visitor who had just rejected everything. To deliberately run without a consent gate, set
+`allowEmptyConsentConditions: true`; it only covers this empty case and cannot weaken a
+requirement you did configure. `cmp: 'none'` and the iframe mode are unaffected either way.
 
 ### consent_events
 
@@ -494,30 +820,28 @@ See also chapter "Configuration Options" and especially "gtm".
 
 ## Optout
 
-You can use an OptOut option of aGTM. Therefore exists the URL Parameter `aGTMoptout`.
+aGTM has an opt-out: the visitor's objection to all measurement (Art. 21(1) GDPR). It is switched by the URL parameter `aGTMoptout`, so a privacy policy can link to it, e.g. `https://www.example.com/privacy?aGTMoptout=1`.
 
-If you add it to an URL and set the value to `1`, the execution of the aGTM will stop, all aGTM settings and data will be destroyed and an OptOut (Session) Cookie `aGTMoptout` will be set with the value of `1`.
-The cookie ensures that the opt-out remains active for the current session.
+- **`?aGTMoptout=1`** (any value except `0`): aGTM stops, all aGTM settings and data are destroyed, and the cookie `aGTMoptout` is set. Its value is the **day** of the objection (UTC midnight as epoch milliseconds) — not the exact time, so it identifies nobody.
+- **While it stands, aGTM sends nothing:** no GTM container (no `noConsent` container either), no events — `aGTM.f.fire()` and `aGTM.f.xsend()` return without sending, including `_noConsent` and `_post` events — and no consent-store POST.
+- **Lifetime:** 13 months, renewed on every visit — the objection expires 13 months after the **last** visit. **Safari** caps cookies written by script to 7 days (Intelligent Tracking Prevention), so there the objection expires 7 days after the last visit.
+- **Domain:** the cookie is written for the registrable domain (`example.com` for `www.example.com`; the shortest parent domain the browser accepts), so the sGTM Client on a subdomain sees it too. The objection, and `?aGTMoptout=0`, therefore apply to **every aGTM installation on that domain**. On `localhost` or an IP address it is host-only. On a plain `http://` page the browser drops the `Secure` cookie: the objection then holds for that page view only.
+- **`?aGTMoptout=0`** withdraws the objection and deletes the cookie.
+- **A stored consent does not override it.** The sGTM Client hands a stored consent to the library before `init()` runs; `aGTM.f.config()` checks the opt-out first, so GTM is not loaded. A later consent in the cookie banner does not lift the objection either — no CMP adapter can tell a fresh decision from a stored one. The way back is `?aGTMoptout=0`. aGTM does not report the objection to the CMP; the CMP keeps showing the visitor's last banner choice.
+- **sGTM Client:** with the cookie (or `?aGTMoptout=1` on the page that loads the library) the Client still serves the library, but skips the Session API, the Sources API and the user-ID cookie, and ignores consent POSTs (answers `204`, stores nothing). A user-ID cookie set before the objection is deleted, whether or not *Delete Cookie if Consent is denied* is ticked. **The bot check (if configured) still runs** — it protects the endpoint and sees IP address and user agent, as for every request. The Client sees the cookie only when it runs under the same registrable domain as the page.
+- **Single-page apps:** the link must load the page (a full page load). A router that handles `?aGTMoptout=1` without reloading never runs the opt-out.
+- Deleting the browser's cookies deletes the objection as well.
 
-You can stop the opt-out state using the URL Parameter `aGTMoptout` with the value `0`. This removes the OptOut Cookie.
+Before v1.5 the cookie was a session cookie with the value `1`, host-only. Such a cookie is taken over on the next visit (day = that visit) and replaced by the new one.
 
 **Opt-Out enabled together with Debug enabled**
 
-If you use the aGTM Setting `debug` with the value `true`, an existing opt-out state will be ignored.
+If you use the aGTM Setting `debug` with the value `true`, an existing opt-out state will be ignored (the library neither reads nor writes the cookie). The sGTM Client never passes `debug` to the library for a visitor who objected, even when its *Debug* field is ticked.
 You could use this to de-activate an aGTM within a Live-Website (using the opt-out) and inject after that your own aGTM code (with enabled debug).
 
 **Callback Function**
 
 You can use a Callback Function named `aGTM.f.optout_callback` - it will run after the aGTM OptOut was excecuted.
-
-**OptOut Functionality in short**
-
-* - Checks if the URL contains the `aGTMoptout` parameter.
-* - If `aGTMoptout` is set and not equal to "0", sets a cookie `aGTMoptout` with value "1" and enables opt-out.
-* - If `aGTMoptout` is equal to "0", removes the `aGTMoptout` cookie if it exists.
-* - If no URL parameter is present, checks if a `aGTMoptout` cookie exists with a value greater than "0".
-* - If opt-out is enabled, clears all properties of `aGTM` except `f`, reinitializes the object,
-* and calls an optional callback function `aGTM.f.optout_callback`.
 
 ---
 
@@ -543,11 +867,87 @@ This will replace the standard GTM URL (https://www.googletagmanager.com/gtm.js)
 In addition you need to set the GTM Container with the configuration option "gtm".
 Don't use the configuration option "gtmJS".
 
+The URL is used as given: aGTM only appends `?id=<container ID>&l=<dataLayer name>` (the parameter name follows "idParam"), plus "env" and, if set, `&uidc=`. So any path works, including the "Tag serving path" Google now shows in the "Google Tag Manager: Web Container" client, as long as the server behind it answers that path. Behind a reverse proxy that forwards a path prefix (e.g. `/rp/tp/gtm.js`), the sGTM client serving gtm.js must accept the prefix: in a test on 2026-11-29, Google's built-in Web Container client answered only `/gtm.js` without a prefix and returned 400 for the prefixed path.
+
 ### Loading the GTM code direct as Javascript (Base64-encoded)
 
 In case you have the output of your Google Tag Manager container stored in a database or somewhere else, you can use this option.
 The Javascript code must be assigned to the "gtm"/"gtmJS" configuration option (as string and base64-encoded).
 The configuration option "gtmURL" will be ignored in this case.
+
+### Google Search Console verification via Tag Manager
+
+If the site's ownership in Google Search Console is verified through the Google Tag Manager
+method, that verification will not survive the switch to aGTM: the standard container snippet is
+no longer in the page HTML, and GTM is injected by script only after the consent decision.
+Search Console re-checks verification periodically. Add another method before switching —
+a DNS TXT record (recommended), an HTML file or the meta tag.
+
+---
+
+## Loading a GTM environment (staging / preview)
+
+GTM environments let one container ID serve different versions — a staging one to
+your test site, the live one to visitors. GTM identifies them with three URL
+parameters that you get from **GTM → Admin → Environments → Get snippet**:
+`gtm_auth`, `gtm_preview` and `gtm_cookies_win`.
+
+There are two ways to hand them to aGTM, and you only need one:
+
+**Standalone (aGTM.js on your own server):** put them into the container's `env`
+option. The value is appended to the GTM script URL as-is, so write it as one
+query string. A leading `&` is expected — aGTM adds one if you forget it:
+
+```javascript
+aGTM.f.config({
+  gtm: { 'GTM-XYZ123': { env: '&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x' } }
+});
+```
+
+**Served from your server-side GTM:** the environment is configured per container
+in the Client, in the **URL Parameters** column — including the option to take the
+parameters straight from the `/aGTM.js` request, so one snippet can serve staging
+and live. See [sgtmClient/README.md](sgtmClient/README.md#gtm-container-setup).
+
+---
+
+## POST Transport
+
+aGTM can send events directly to a server-side endpoint via HTTP POST, independently of Google Tag Manager. This is useful for server-side event collection, pre-consent tracking, and use with a sGTM collect endpoint.
+
+### Configuration
+
+```javascript
+aGTM.f.config({
+  transport_url:  'https://collect.example.com/ae',
+  transport_enc:  true,   // obfuscate payload (default: false)
+  transport_salt: 42      // obfuscation salt (default: 0 = no obfuscation)
+});
+```
+
+### Per-event control
+
+Control POST per event using the `_post` property in `aGTM.f.fire()`:
+
+```javascript
+// Use global transport defaults
+aGTM.f.fire({ event: 'purchase', revenue: 99.9, _post: true });
+
+// Per-event overrides
+aGTM.f.fire({ event: 'purchase', _post: { url: 'https://...', enc: true, salt: 42 } });
+```
+
+POST respects the consent gate by default. Add `_noConsent: true` to send immediately without waiting for consent.
+
+### Event properties
+
+When calling `aGTM.f.fire()`, these special properties control routing and dispatch:
+
+| Property | Type | Description |
+|---|---|---|
+| `_post` | boolean \| object | Send event via HTTP POST. `true` uses global defaults; object `{ url, enc, salt }` overrides per event. |
+| `_noConsent` | boolean | Bypass the consent gate — event is dispatched and POST is sent immediately regardless of consent state. **From an iFrame** this flag only survives if the "aGTM iFrame Support" tag in the top frame has "Allow `_noConsent` from iFrames" switched on (off by default); `_post`/`_post_sent`/`_noDLPush` are always stripped there. |
+| `_noDLPush` | boolean | Skip the GTM dataLayer push (`sendnaus()` is not called). The event is still logged internally in `aGTM.d.dl` and `aGTM.l`, and POST transport still fires. Use with `_noConsent` for pre-consent events that must not trigger GTM tags. |
 
 ---
 
@@ -560,8 +960,17 @@ You'll find a list of it in the [GTM Template Documentation](gtm/README-gtm-temp
 
 ## DataLayer Events that aGTM uses
 
-And there is also an Overview about the GTM dataLayer Events of aGTM and for the GTM Custom Templates.
-You'll find the Event/Attributes Overview within the "assets" directory as [Excel file](assets/aGTM-Events.xlsx) or in this [Google Drive Sheet](https://docs.google.com/spreadsheets/d/1-kVwFAeEqyzorU7ri17Xg8Drvd2a03n-5EWB34KhfPU).
+**[EVENTS.md](EVENTS.md)** is the reference for the current version: every dataLayer event
+aGTM and its GTM Custom Templates push, with their attributes, the consent gate and the
+event flags (`_noConsent`, `_noDLPush`, `_post`).
+
+| | Documentation | Spreadsheet (event × attribute matrix) |
+|---|---|---|
+| **v1.5** (current) | [EVENTS.md](EVENTS.md) | [assets/aGTM-Events-v1.5.xlsx](assets/aGTM-Events-v1.5.xlsx) |
+| **v1.4.x** (deprecated) | [EVENTS-v1.4.md](EVENTS-v1.4.md) | [assets/aGTM-Events-v1.4.xlsx](assets/aGTM-Events-v1.4.xlsx) |
+
+There is also a [Google Drive Sheet](https://docs.google.com/spreadsheets/d/1-kVwFAeEqyzorU7ri17Xg8Drvd2a03n-5EWB34KhfPU),
+but it still holds the v1.1 state — use the files above instead.
 
 ---
 
@@ -573,7 +982,49 @@ Find the available extensions in the [aGTM Extension Documentation](ext/README-e
 
 ---
 
+## Troubleshooting
+
+Four things that go wrong most often. If none of them fits, the
+[aGTM Inspector](devtools-extension/README.md) shows consent, queue and injection
+state at a glance, and [Debugging](#debugging) below explains the log.
+
+**GTM does not load at all.**
+Check in this order: (1) does `aGTM.d.consent.gtmConsent` become `true`? If not,
+your CMP has not answered or the `consent_check` does not recognise it. (2) Do the
+`gtmPurposes` / `gtmServices` / `gtmVendors` requirements match what your CMP
+actually grants? A requirement that is never met blocks GTM forever — that is the
+point of it, but it is also the most common misconfiguration. (3) Is a container
+configured at all (`aGTM.c.gtm`)?
+
+**Events arrive twice.**
+Usually a tag that fires on both the original and the replayed event. Repeated
+events carry `aGTMrepeated: true` — exclude that in the trigger of tags that must
+fire only once (conversions above all).
+
+**Events go missing.**
+Events fired before consent are parked in `aGTM.d.f` and replayed after GTM loads
+— but only if the "aGTM - DL Repeat" tag is set up. Without it they stay parked.
+Check `aGTM.d.f` in the console: if it holds your events, the replay is missing,
+not the push.
+
+**A `_post` event never reaches the endpoint.**
+POST is consent-gated like everything else unless the event carries `_noConsent`.
+Also check `transport_url` — an event with `_post: true` and no URL sends nothing.
+
+---
+
 ## Debugging
+
+
+**aGTM Inspector (Chrome DevTools panel).** For interactive debugging there is a
+DevTools extension in [devtools-extension/](devtools-extension/) that shows the
+consent lifecycle, the event queue/replay, GTM injection, session & attribution,
+the effective config and the aGTM-relevant network calls live — plus a Diagnose tab
+with a health-score, a consent timeline and a shareable compliance report, and an
+opt-in Simulation tab to drive consent decisions without clicking a real banner.
+Install: download `aGTM-Inspector.zip` from the repo root (or use the
+`devtools-extension/` folder), then `chrome://extensions` → Developer mode →
+**Load unpacked**. See [devtools-extension/README.md](devtools-extension/README.md).
 
 All settings, data and functions are stored in only one object: `aGTM`
 You can enter the name of the object (aGTM) into the browser console and you'll get all settings and all data for debugging.
@@ -608,6 +1059,25 @@ A: There is a GTM Custom Template you can use to repeat these events.
 Q: *I want to understand how aGTM works, because I want to extend it or I want to use the internal functions for other purposes. Where can I find more information about that?*
 A: Therefore we have started a [Developer Documentation](README-for-Developers.md).
 
+Q: *I build GTM tags/variables or an sGTM handler and need to know what aGTM writes into the `aGTM` object, the dataLayer, and the server — session, consent, sources/attribution.*
+A: See the [Integrator Data Contract](README-for-Integrators.md) — the data surface for web GTM and server-side GTM.
+
+---
+
+## Contributing / Building from Source
+
+If you want to contribute or build the derived files (`aGTM.min.js`, `cmp/*.min.js`, `aGTM.base64`) yourself:
+
+**Requirements:** [Bun](https://bun.sh) (Arch/CachyOS: `sudo pacman -S bun`)
+
+```bash
+./build.sh    # builds all minified and base64 files
+```
+
+No `npm install` needed — `bunx terser` fetches terser automatically on first run.
+
+For details on the build process, ES5 requirements, and project conventions, see [Developer Documentation](README-for-Developers.md).
+
 ---
 
 ## Author and Contact
@@ -628,77 +1098,6 @@ Feel free to contact me if you found problems or improvements:
 
 ## Changelog
 
-- Version 1.4.1, *04.07.2025*
-  - Improved Usercentrics v3 Consent Check
-  - New Consent Check for Shopify CMP
-  - Improved Click Listener
-  - Added an aGTM Configurator (thanks to marco.brenn@inbiz.de 👍)
-  - README modifications
-
-- Version 1.4, *27.05.2025*
-  - sStrf-function and -use improved
-  - Bug in Click Listener Tag fixed (for Outbound Clicks)
-  - Click Listener Tag has now a configurable outbound link click Event Name
-  - Pageview Feature (and GTM template) can now recognize virtual Pageviews
-    **Attention!** With the introduction of virtual pageviews, the event name of the "normal" pageview has changed from "vPageview" to "aPageview." Virtual pageviews are sent as "vPageview."
-    The vPageview (with setting) is still available, but will be removed in version 2.0
-  - dataLayer monitoring and restoring feature added (configurable)
-  - **Attention!** The aGTM.js and aGTM.min.js are without `aGTM.f.init();` at the end
-  - **Attention!** A new implamentation code for a normal integration
-  - New Base64 aGTM Version (aGTM.base64) added, based on aGTM.min.js
-
-- Version 1.3, *25.03.2025*
-  - Added a aGTM Client Template for serverside GTM
-  - Added own function for JSON.stringify to avoid Exceptions with Circular Objects
-  - Problem solved, if DL entry is no object
-  - Consent Check for Secure Privacy added
-  - Consent Check for Perspective Funnel added
-
-- Version 1.2.2, *10.02.2025*
-  - Exception Handling for curious event objects
-  - Bugfix for Initialization in combination for old CMP functions
-  - MS Consent Mode bug fixed
-
-- Version 1.2.1, *22.01.2025*
-  - New and modified CMP Functions
-  - Problems with missing aGTM.n object solved
-
-- Version 1.2, *07.11.2024*
-  - New option for "gtm" setting: noConsent - use it to fire GTM Container without consent check
-  - New option for "cmp" setting: none - use it if you don't want to check the consent
-  - New Setting: "sendConsentEvent" - if it set to true, a separate Consent Event will be fired (after Consent Info is available)
-  - Possibility added to load aGTM without loading a container
-  - OptOut Function added, with clearing the aGTM object
-  - Bugfix for loading more than one GTM container
-  - MS Consent Mode added in GTM Consent Mode Template
-  - New CMP Functions
-  - GTM Templates are now within a subdiectory for each available Template
-  - Some GTM Template Updates
-  - README and inline comments updated
-
-- Version 1.1.3, *27.06.2024*
-  - Filter for GTM PINGs in fire Function added
-  - New settings in GTM Repeat Template
-  - New settings/infos in GTM Click Template
-
-- Version 1.1.2, *19.06.2024*
-  - Bugfix for JS Error Listener
-  - Shopware Acris Cookie Check added
-  - Clickskeks Cookiecheck added
-
-- Version 1.1.1, *13.06.2024*
-  - Bugfix for DOMready and PAGEready listener and vPageview template
-
-- Version 1.1, *04.06.2024*
-  - Improved functions for Custom GTM Template usage
-  - New Custom GTM Template for vPageview or State Events (providing Device and Page Infos and Bot Detection)
-  - **Attention!** The default values of `dlStateEvents` and `vPageview` have changed from `true` to `false`!
-
-- Version 1.0.1, *28.05.2024*
-  - Bugfix in config function (if cfg.consent hasn't exist)
-  - Some adjustments in Docu and implementation script
-
-- Version 1.0, *10.04.2024*
-  - Initial Version of aGTM
+See [CHANGELOG.md](CHANGELOG.md).
 
 ---

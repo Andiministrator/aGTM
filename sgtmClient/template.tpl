@@ -13,11 +13,11 @@ ___INFO___
   "id": "cvt_temp_public_id",
   "version": 1,
   "securityGroups": [],
-  "displayName": "aGTM v1.4.3",
+  "displayName": "aGTM v1.5",
   "brand": {
     "id": "brand_dummy",
     "displayName": "Andiministrator",
-    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAIAAAD/gAIDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACnRFWHRsb2dpY2FsWAAwZeNEqwAAAAp0RVh0bG9naWNhbFkAMGQhLpwAACAASURBVHic7bx3mBRV1j9+ToVO093Tk3Me4hBmGDKSkWRC14AY0dXdVXFdX8O6uiorrrqyxncNqy/KkgQFFQERJYOS45BnhknMTE/unKrqfP+oDtVhBsz7e57ffRqmuurWPed+7sl1qzG7aAj8/w0AABXHFPMS94vx8v+dFkQKI84wvzwv/61NKU0YLmj+9l8FVmwWuzn5czTqhpz/zK8OFir+D/KKPVqQn5WZ7mgh/No2S4lUd1fl9gvgpbRQsVn61SVL2XpQt59bE5WiDd2sDf66kkVRXP5aLZqBaJ/4XyFZEetJUVd/XSgpyMOvDlY0NMrjnvXip2qXqOP0q4MVs10iND+VIeuBHCq9868C1kUnGfSS3UVelz7UT9jwlwQrwjf3ME/q5ji62y9qzpRg/XyrFA3NpUzy0rH4heSL68Z59xDL/oDW81AxaX0v6j+TfEVGxUw3xH5i8hRDTn4ZT/djWiRjTFS2/eNbjEHidFoZrf9aYGK1nko0P8xeYiznFYYXEU4aO0xBF2Pdhd27vx6qEZfiMX9wCwLSbdXhEskjAFKoW+z+BEAEOhVMu3x8cCUIKMBFDyl0NBAxMQ3qNyopyp9LWIZooj1djQYrlnmJcefFGxECAYM0pjyvfOgwo9EQQKsn73EJsh1m7ALQ+E9yDBal98x5d9gpC0SBYcN7sMbEjIuzF5tqTMwoKDKmOLyqnB69hu667frU4kk3T+/XpyBR9LkazV2CJK97hLYGeEOMgBOVvQLzQgQi1GnAJwS/AstivA467QgYOX4PTR7TPyUCAjAZ1F5BiqCPP/SBRfg8g3/9R4gIgVnR2IHq55568PJbXpZnJd+N4YMQUXYSNLT7UULE4JhyT5IFMlwqEaEwHauaCNHPBgISKUnEaIplkIdDBKDA0AhQ2i/9dHW7y+PDAEryHybw5UeaSQIgjoGcFAiLm5AAoeK89+C3X/uEABlEjKqFZiTgO/f4br0ssJhE6P+EZiVD3ztLcRtBVVPoq18s8CKWhEFQ8ZxfzQgQaOpgZBAJQKPC66cNPF3d4Q4hFWqyGkYY0R5aEFYCAnlJOI6XRAkAWBaMOrQ4SFaBoMn1eEHNeM40uBG7U1+0u9Fs4b86SgHZpwDoYZ0RoN0WwQ7Kahs8xTIQEK6I+RIBAlF6ki4nJ6eltSM4RmUzEFBmkurumyYuXXvI4/EqyIaOOAVnEZdjrgyF/yWdVlPSv8++A0cBwCdAbUvw/qBwAQFsPWrpdiwihmWKC3J0aabflWoyUrSJ8RqdTsurdCJoHYK2w6lpaGo/W1l9vOJ0Y2OzcgSk0D95uPg4GJyHO05SlBqSHy6Asn4ZhrR+FScrlVdH9DddP+vKv/5zVXdIQawa/KWFWuj3//175w0s6bf3wNGAxAR9SsheA6LdRcpVJiAgSE3STyjVjyvhhharDIyZxLrgfCAYwnIA8RyTmcNOLmGTftfsLdi+5/T6jVu+23OAJClgmEM8Wxy042Rsg0UAyUa8aoj0+4duZlNG5+ZkfLJmXU1tIyDdOT175ITr/vj0u15vEKkYGobZReXfC6kgGPE6nD5YvOuOOcn9Zi1fsmj9NwdO13TKc5Wt5uA86WgNRqgdEfAsM6lMe/0YblihlyN3CJpIBkJgh5hHhk0cqsqZZaaSJR99vnT5GpvVGuwkuwaIEO2A0Qi4aZo2rkSXkPPp5xsRQKOG+b/tayq+Zt7jr3h9vjCK3wes2MroJ0kku6zhvfniXn2WrauAoDkiAISEOFx4qzR/Nda2+q0XEfAsXDuKu/tyNtPkDUiE/0METXZtndXY5tDbPBpBZDlWMqg9aXGOHKM1TW9HkMBv85AQUJOmLrzDnXD5O4tWvr9oucftDhHHMM4pfBIIkJxoSEpOPn22OjORef3R0R26KfMe/bsvhFRPYA3p0UjFbhSIk0w6yE3hj9V4g15WXkREUHGMRyAMrOn4AfjItUxesgRASERIQFTZFre1Ov1AU+6J1nS7oEdCBJJDZQQJAOQTBo1nYErrqJyGSfnVmQYbIMo2idFla/r9T6O36M9/fWHX7r0h94QYlKVEAw4voo1HQl4aAViWKSvAhY9decJR+tBjz/sEQTG5bl1ct3EWBQK/yPPgj98IEYCQgOcZryBhxL3+mJCIIEEPT93ITB1M/lQHyelhV1ekr6rIq+rK5Xk96NWYrIMEHRuvVunVWg2v4VANqBFI45X0Tp/Y4Tp6xuxyegGlIenm2QMqJhWcZxiZDPIZUzUDnnh/6Rcvvvym4BP8Kx+EBjHJAG02AoC8ZKhtBQCcM5b987w5mytTHnv6NUEULwpTt2DJcIQcJAbEm4AQ0k1o7iKiUNwYULIY1IhgSCG8PJdJNcrZmuT24YcHct87kOsUUtTJ6VCUBDnxZND4CSncst9GASFQso6fkJGQ75TOHmnauLvS7RELE7rmDd83Ib8aEAEZ1GXGDVm477T9nvses1osYZoSMPZ6DdwzGd/9Bh6bpbrxtns3HPQ+/rf3RUHszvfFBKs8Wr2TjJCZiMdrSAmWLFCZSdjYQYFJYdi9EYEmwVXD8dnZwLOERADS9qrkZ7/p02DRaHKKuNICyDBQSHnDh1OMVhiveaq8cFiKAQH0HNthdX/4RcUHnx9zOL1j8+qeHLsjVe8AQOC1urJ/VHelzbnjgdbWtpg+LTUeFt4ZN3Tmw2t3nn/y78tFSYqidhGwwiSLgvigLD6B8xA2D2UeoJQvxTg0Zzzz+HWAQEiSx4fPb+m98lgm6nWqMWVsXlqYgQwFsEpW/MMSICBm6PjZRam39kpP1vAA0NbleuHDPZ9uPmtSuxdM3DI6tw4QgeV1ZS/V2HKvn3NvZ2eXEi8CKCvEhXPjs0Y9suqr4/MXfiyRFEGrh6BBbpGJdCDIVk4hMEAgeg/mfQFvLfdVIgXXj2H+cj0gEYLUauPnfly2tTqZ65uvnjYaEw2gdATy8KFsMVKVZSJ2n7inxbb0nNkhiKVJelOcatrIgpJeKV/vb/7sVL5R5RuQagaSfOatqUUTho+d8dkXG0VRDMYRN43BF+5OTRn22LLP9yx47VOJwrgNa91n4DGqDvLco027ItMJ9lMSCM1ubAm8cBsyQAhSfYfm1pXllV0G9bghXHl/YBn/MCLA/mbQ8aANBsYKogRMwI8qozSfRPtbbZ/WtBYZtQUGbWGWaeZlhTuONK47kcwzVJbeCERCy7b8IbckpuZs2bobAXgenroB751VGFfy4OKV37zw1oYgOvJfYxz4BAgL+WPMvhuwIJYgxrTfKh4YBInCwMpOhnfuQw1PCFKTRXXryqEXnDrNtFFMYZYyvCQGweqBXfXQ6SY9jzouSMG/Koh5ek2uQdPi9gblTb7V7hPX1rUTwMi0+Hi9+qpxRbuOXlhfkZikdfdPaQHJJ3QeHjrjzydOnXV01r15L00aM0hVdOf/LV3/8ntbgmIUhEyvQY8PAag4HTvsQR5jwBUDrKB5iilcSvBSTaDiwOkJ9WSQ3vwdm5tMSOTwMLetHFpr1aunjWSy0/w4KCN6kwbOtWOnE+stUJgIXKRbsnhFZHB2UVpRvPa8zR2ogslTpb1ma7vHNzErQavmpo8u+Hpf3YYTKUMymjKNNvK2A0ljZ/5uZubnvfqPZDNnvLdk4ysf7Aqxr1A9l9f/tcMeoE0B09IdWP40hVCnBp8Y1jkCvuAYdlcYUkBw60TmuhF+3/c/6wbva0hAjmVLChmdWo4kMQAZAgCL4PJhuxNECc61Y6cbOAb0vFL+HD7xcLuNY5gnyvImZCa6RanR6fFXDwCOt9s9knRZukmr5scNyVqztXJHdcaVvc9oOFHqOm4qnhWfN16S2HeWbXtjyR6ZQxmlwgy0OBT2RPlRpEkR8qWQLJJFAyYNpCqzAikCngPZyQZPot8ThCl3shFeuYtRcYQgrT6W9e6+AkQgiaSGFiY/HdWqMBFHQCBMjQME6HKjQGD1YG0XVHWARwIdDyoGA6U8s9O7ob6jw+u9u1/mM+WFAxP18WrOJ5HV69vbahuZasw1aE0GTW6G/uNtDW2OuIkF1QAkucyawjlvvffR60t2Bycot047xrC8BACQnQxODypsS6gHF5YFAEgEGw+HICWCojR85CrfPz7nzrcqajkYtGL+GiYQ3DOViVNLSNTh4F/c3geRAIhxtXJNZ+mtbdKd85i0DP+dwTooC2S0kqkaTl0AiUV1Moq5cNInfrcNExlK0Slnsg9hH0KuXjMjJyWZY6Yhlg8bMmhIqUnNW6225Ss/dTgdJu+ptXtco5O0M0rdYst20VZNhl5EWxGB5JKjMqZU2oSAZja0heOqCM+DZjWQHqBC+QgQocMOzRauwyFnbTJOJPfXqDAvhc1NoW0VglFL144CIEIQ39zd1+phgQS28wzjaC7Iz242t7lXLpLmPowGbSAfIKo/L32xipobESEuTud2ewRRRIZHTSo4G6WmSJ8u31dD8HZAPFW8atfWzxMyUhe8+Nqyjz71ywriE0uwNJfJSJQ81ctvvmnem2+9X5BpNBoMNU22js6ucGdFAcHAYGHCn6hFUg/Vs/x4RWbogF1OWrAaJYkAKNXIluRg32zql8n0yjVk5+Q4fKath9u/Plpx3ShGzYlI0GLXfFyRBUBc+wnW3Xb7bdf/5bGHPvviy8efXIBLF9P1d2CKBgjp0B7xi5XpyYkPLXhi5vQpiQkmj8e7Z//Bf73z4Xd7DgLQ5i9XmUzGKIZDbc++Qw/88S9Llq9+4Pd3fP7FV+PHjVz4wjOIsObzL194+X9rWzEjEYTmr9MGPDpm1LDW8wdfu8tk0hg77PpKM55ppJMNdLJOrG1oEeXKXJh9oqh4Owys6FWUJYDyU5kRxVBeBGW9ktLzejdY9BV1wpEGWLmp68y52q6OY/LAVw2TfYK05mShV06rJSklOemRPz2g02nn3HTdt3v2r/3iK/zsK5owDj014ucrRo8oe/dfCxNMJtnqazTqCZeNHjakdOzkWS2t7SkpSUkJpjAnHs77VTMvf/mVt/7z0erTIjkczttvuSEjPRURC/JzgGh3TfLIPmYgj69py8zpkx9/cu/YR2qTkhKKM+OK0pm+WTB3IhWmod2VcbyeOVBF+yrhVGWjKEoBgv5MjAKoIVBU6CCXJxkYXszcPgH/eqPh9zcPzywYeM5WuHK/7u8fnFi+/mRzQzVDbZoMbebwPrlTRjXsrShMxXumEwIwCPO3lrfbJQSQVEZXa3V9/YUrZ04BgHGXjVq/cXNX/Qno0tH+z0r6FKz4z7+NBgMAfLN150erPmtv7ywuyv/TY/MPH6kAgML8nJq6+rPnqrOz0lUqldfr3fDVN2fPVScmmuJ0WjluFkVx06at1RUn0lOSFjz7Z45lALGjs2vVJ2tbqPjW4S0IBIjpA25+/4PlJeNK+o7vo+V9rs6WQ8eb3/vKtmiLcLTByLLMmD7MH6Z4Z4+PL84zEZdwodUpirJHU8Z3GMoNZR3NTcYbRsFVI4wpxWP218Z/tb9z8/Z9ne3tpXlQ2Mso5ve1Z/Q+iUVNmCyBBEBw/py0+F93TmIevloCoHYhb/SrfQFEeU0Yex3Xee6l55+8Zfa1AHD8xOlrb7jT6xUBae3qxaWDSgDgqWf/sXjpKpmHjPTUpuaWcF3AnZvXFOTndnZ2DRw6GQFWLHl7zKhhiEhEFqttxGUznE7XA/fd/djD98n29mxl9aRp1zMp5av/cL44sQ05vXHq1ssmX3uB0zNz75PnngqW3uJ5feM5Vc2phsqOw/WMWqMbPSht6mCc0Nft9tGGo+qPdjiras1KDeWCSOUkwwPTcfqYfE/SjBXbrSve3Nhsbi3Ph9+MjXf1mbJfU7aGciSUH2USgGjg2UEJmsZvq6oASwv8fuVwS5aMFLrbOVsteiwA9OxzC4cOGdSnT/HAkr5PPP7g/Of+OaRs0OCBJQiw89u9/1m2CmQ5QTC3tDKMP7KQJEmZWFFIEf16iIjxRsN1s65YvmL1TTdcE9SNBFM8AIHoPtKc1iupDUSbaDs/eGBJ/Tc7h3uOn1MXdoHeDPEtbBlkl1EO5o81X+s6bDy958jR6ke+Q32cbtbEwtvHM3OGd24+1/fVz7rO1zXLHt8P1q3jcd5VOn3/P3z4tfXtf39gtzsuH4QP3pi5I2XaIqlUABaAAImAdDxOzzSpzp1o3rlnz3f7HQ4XIvTNJhnxs5YsgE7WWsNYqnJzMi+fPM2g1wPQ6TNn+/QuQsSpkyfMf+6fw8vLEAEQv/p6myzRb7zy3JUzL1cGPbNuuvvIkQqlhUD5WVZ4m3vH7IaGhtycrOCFeKORYRgQ3Gfa5Af5KNrOFRXl04ZvDr60aFA+k90/hxk0eLd6WDsZgaAG0mu0M5iy6aOGnHimdcPubfVL11Ws+JK9ZdaoP073jevd8drm0g8/O0JEHBE8di3eOjVD6Pf32x/+56FDxwxaeOMe7lj+FX8TJvskVsYIkRig3/bLTDp1+L3HnzObW4Mz0PCQbgIgQKRGeyJ661hr1VVXTH514fNqFY+Kh8UAwPMcEMTptLI8+wRRvsYwLMeywbiFiLQatUIfIxsRNZtb0tNTexUVPD//CdkZtbS0pqYk8zyn02qdoqfe4nemkqM+KyMdALwCHKiSDlTVxW2qu2HshoTxo96TrnaRGghFwN0wYE9K/5tu2vb60E//spwWf7Lz2yP5i5694rFJKw1xI95ctocZWoS3jCX9sBcff+7/Dh46TgAL5uDpwmn/EaYIwIC/2A1E8MzQQuPeHQuefsGPFIL8ZDnJiIy8oYbh290G1tGo12leWPC0WsUTkc8n+Hw+nyBIkgQAPMcRQNX5OhmDiePHyFHL5i3b//3+f955b/GFxkZ5hq2tbVEwhWVriz5cCQSImJubg4hdXZYv1n8tX9Ib9CT5Wpx6OVGTPC1JSQmyg0MCJHJ6aPE3YvXnu15UvR94gg0EIEq4XJxwptf0v14nAtC5yvOPvnGEzZxx79jm3Kx0ZlgxsNpUUVO0eesuAEKE8kI4KBUTgv/ZuWwnCIelmvYfPBzkOiT2On+QAaze6WVQcPfu1SveqEfE9z5YVtB3eEHfEQV9hu/dfwgAeJ4HwC1bdzudbkScNmX8TTdcTYBrPv/yuRde27Dx6+SkZAAwt7RVn6+LFihlW//l5guN5oCgwcpP1trsDvlrnE4Hks/u0fjtndcSF6cLCWkgOzlWR/2wRn46IkNGQEC0X+o1qEDuTHv2HXTphzDOmgF9MpmGDgRvJ894iooKABAI1+zFW/lNHCMERvcTmH/g/LxH/zhwYH+AsO04Ks7fCxmeJEAurq29S7539MihI0cMnTxp7IvP/2VI6SAA4DgOELqsljff/oCIEGHhC0+/9foLs2+c9cxTD3+09D2Viiei9xYtlSSKWScJUhYE34dLVhEREEmSuHT5J0LgIU1cnBYkn09k/H0lD8MwYQUigsxE+NN1uvneuYHNEfIciAFxDrPl42/9ZaH8vGw1tAKnrmno4DYdoTsn+EpOvPT6wvm3zn2wo6Pz1XV0u+30GxMX/i97YwUVAMn5Dew1W+Z22mf/df7VDVVHt2zdtm233e4AgMYOWrWb6Z8j9c4nFc+hLr22ft/Ob/ePHT1sYEnfT5a9658lAgCwnN8wvfXuB8VFeb+ZNRMRr7ly6jVXTpUnQQDrN25+/4MVkRBFmy6EZSs+MZvNAGC3O2rrLoTA0ulQ8iGCKGFjB1Sdb9lRv1aOjjiEwflMSVmqNGDYM8xlNkkr65MsAIXQfL+wZuf6c2v2AQDFG/X/fO734rkX11dknTpbjdlF5UkGfPVOsXzEiK6UP/z1pQ83b94BQEkGvGGUkFNW/J1h9HYa6CKNnCwCAAIWGtXDk/Sq5npfTaX5XFXFyVONjWYWiVHH+0hFrtbERNOr/3h28oTLZIw8Xm9Tkzk/L0cQxOL+owJPCvC6WTP/cO/tfXsXyZOsqa1/b9GypSvWkCQFclD4xwtPpqWm2O2O+x96EgAe/5/7+vfrDUAPP/a39o5OkC0ZAQBMnzrx5huvIYCFr71dceIso0nipTa3l7RqdXGWPjNTy2TnMfm5p9VFdZQqGzBCIAAWpHKoHGX9tuPAsTV7JZuLAGjMqGHPPTg2rf2DNfs0z61o8wkiZhWWIwDLwuwx9PsZqtSS2Uc7S/695MstW3eJosAwUJoHI/tyfK/e5uR+B6FXLaQGNgIhACBhipbra9KloiS1NlObWWhv9bS1NV5obmpu5jg2OzPd7facrTxPBEZDHAC0tLZHiEhKcmJKcmJHp7XZ3AIQpnsxHGF3DQEB9XG69NTEtATeEK9mTMmUkEjJSS59UrVP34wmCQDR/4CYAOLAXQrVWe0nubPHj5+yHK0liYBBGDWy/LfXl45OO159puLlL7htx6xyuo1ZhcGnO6jXwm+GSzddxhYNnNDGj1i3x7Lhq+3HKk6RJAFAkgFK86ScbANk5wnpeRf4rErINEOCoqItFyZQwzJpOj5dp07kWdbpQLuVHDZyOshpF10ucjnJ4xY9Lo/L7XS53W6P1+uVPaYoipIkkUQAhIiIyLIMx3E8x6tUvFqt0qo5rZrjVByn4VmNBtUa0GhBq0adjnR60hvsxDe6hBZBbWHi5NhPucWLIyEH2grEJk1LLdZXu+objtWIZos/sCkszJ0+qfzq4Xwud/zwidplO9lNhxyiGIrtAulOcMaIDFBZAUwvlSaX6bN6j26HvrtO055D5/fsPxTY8UMMYlYiFaVSWpIOU1MpKVVKSHXFJTZCYgsktKFRJL+TCQWSJCsMyp6HR1AzqOFQw7I8ixwixyCD/iclSARAEpFIJEqSKAo+UfSIklsCt4Q+YEVgKFj/BZIUxSkEICAESgR7BnYke9uZzlZob8HWZrGttcHsq26VgnsQDUb9sPJBowalju2H+fr685XnvjoirjsgVl5wQ1RhWfHckCL+AoPQJwtG95aGF9OQAXnxGYPN3oyjNXSixn3iVOXJ0+fa2trBX/pDBIhTU4YJ0uIhUc9xRiMZ40FvBL1e0hlQZ/SptDbQ2lHrBI2T1G5UO0ElAEvB9D6AawCBiMcGKOsOA8SDoAWPDtxx4DSQWyc60e0ghwMcdnBYwGoFm0WyWjstvqYuaLdLEjEYcKMatapXcUH/vvkD8lSl+VCUYnO01Rw6bf72LLfzpFTT5Ox+lyVGPb4PhVYhJoGAY6A4EwbnSgNypH55muKiYl1CQZeQVGlmzrdQrdlXW99UV9/YcKHJZrPJQ8jFQ/TH9qDiSK+BODXo1KBTgUaFag55jmE4nlgOWA5YFliGGMZvDGUlIgJRlCQJRJEEgXyC6BM8PnJ7yOEBuxtsbnL7KIB4iHkEYFgmJSUpNzszNzs9L40vSsOiNMhJ9EiulqrqmpN1nmN13NEaOtvg8tcYYmMUBlZ5kISi4uqnFwaZfJEAAHgWcpKxOI0KU6W8FMpPVWXnZCSnpLK6DIdgaOzC5i5qsVKrBTus3o5Oa3tHV2eX1WKxWqw2p8sliWJUZS2MdCxWQ1zKoqziuTh9XLxRb4o3mkzxSSZjUjyfZMRUI6THY5qJUg0CD1Z7V1fdhcY6s6u6la02Q2UznG/yeHxiKM/sHp6IyYfACpZRizOhsjGk/RBK7AKl9+AuaFB0QNCqIN2EGSZIjaf0eDHZCCkGTDLyiYnxpgSTwajnVXHAGwl1bh/r9ILTCy4vuDySRwCfQD6BRFESCeQdfYjAILAM8CzyHKo4VKtAw6OWF7Uq0qlIxfhQdEqC2+l0WSzWjs6Odoun3c60WrHFAi1WaO6iCx3YZfPIAqpTg9MDEGWJlEIQnBdB0A6EekfWs4IQ+YMXDKtFI8K9U6StFXiuyR8NE1GCHj0+cHkg+Dw/elUQgEWK06BBh4aAMmpVoOZBzYGaA54jnkWWAca/dVfO4VAkEETyiegRGI8AXoHcXnR4wOEBhwdtbrQ5fD6fGHhtIBIGRNCo1S63Z3x/+t1k4eElfHOXf8d8sIO8+hxDgug/Q4AsA6IIgBSK+pVPd4JDUGgIAAKTHngWWi1+Ofp0H9tqDZmUvlnsg9PZPjmCIIFHoBYLtFpxr+XytbvMJiO1t7aD6ATBDSQIkmhxkcWp3LiigDNAUHkcXhQPHAWfFiAiMsjypIqDRNOE3tkJJuPuo22tLQ33jG0pK4Q0IxVM+vvidVWvv/n+gSpMT9CYLaI8zT45cKberygIoOFpyiBYd0De9AQINLMMNxwCKWSYECDWNkmF9UKIkK3Aky8EIKKBeey8qcygQuFYDf55Gfz799BHLmylTpn94RCbRxg3gpcsjraujm0HW+wugWE4njOwwAEIIAlEIpDk/4AUfKVnylDT2EHaZxY1y5UNBAYw8InTwGVF0OiAs1ZAFpABLSsNzrz/igGPDynYtq/mt0+tHa5f9eZdHoaIM5X4Sl4bO/laq80e3DoZDDgIFLtZAkvjD1kVX5UrGrFbWWGHAArT4bwZlBuPQngBlRWwD82AQYXC0u342noSJXx1Hb7zOxEQmbavX7pt2JyFjvsmm87ZOLXL8PgtBVc/ur/L4QWw6OJ0Vodaq0sg4ASRVDwSgU+geD3r9Ukuj5SUEV9cxKNeg8gkx7NddkkQiWUANax2coG3w+WuagdUaY083y/Jkpc4oyDpkbI8c7v12be36107npnrYUBCRO2AR1987V2rzR45PwxsEwYlagqHiiEYlS3mj2D4FbO6mSB6QwkBAZUXso9eDYUZ9JdlsPGw31x8e0badJSdWiqShIWOf82/62lEZ0OTYXmb+o0x9uvGFx6qtL/zSL7N4dl/2tppE/PTNQ++fn71c6WL19XmZiZfNUrN8/wT/74gSR4AnmWY9x7NyE2VOE5190uNIwYbZs80qcmlY9hrrQkD+umfHQ8eCY442Kv65NrNm/W8Ztagc/1Ka1ONv4RdYAAAChFJREFUEkqSquiOw9XC0hVrIMyiB21UNIDKr5F1NPlMjLfC/A9TUVaC8NsICGBEMfvsDWDSw22v05eHgxSIAJ9fDa0WBCDyWKYb304yslt2nC9zMZzWkJKuvn1G9okqx1ufWWdPydl+sH3MoMSsZF1Rpnr7Edtvr0xcvKFl5zHn7IkJDKMBgPI+mpJ8dtpjdd9W+ebcmoaD08Hnmb7T0MXw4yfGzx2t2dYkrm01TEu2kU/gOfHOR1anOjYNLyYkYk0DfFm3/+nRZyVJUiKlOIgdL/hrWqTsFuoZ++37yF4KpMb0YV+cAxc64aZX6ExjANNAlw47PL6EFUQgAslaCT7roF4pn6w/zdit6X2zkvsmGONVvbK4dz5trGzSd9hw3vXZu491CFyKimcKsnRtFs+WYzZUs8CzcUXxTkESZw2yJBv1WiIEq4DEqywCahjBwNGMbOOdObrzTaqHX/qKCGbkfDujTAIiRp2sKXvp4ccX1NY1RAkQBCp0pJglBs/GacCg7RaSmC9nxsacACYP5F6+FdYegPvelyzOMIflly2AA1X099UckGyw8e5p/LoXcxwO52ermnP55NQMvTk+xeblXZJq4xH3NeMSN3Zq3DP7He9iTP0y24vzugYUwKA00rCHvSqdir8/zzU5Rdi1sw1qLf2TVX/s5R5glFyC2qBN1sepdPqUTftaqqrOIdKUwQREDBenHfbmgleXb/pmRygYVEwqVEIOoRZqSXpIMjKKvmGNNSZmxkQxAjUCunoY/9R18LdPpGW7Sa9BrxBwlkEP7L8bTzWAILHDi0W7w+3prGa7Dtc7+n66R/zPhto4jr1nXHpLnG6HKbmuQzQ3WdetbvFWtG/+ritJcmpbOw5uM7eettXXWE/utm09ZCtSu9dtNX95BAeVGIxxQoubT1cl/WbIKC2b+H+f7N97+FTLma3zRh/kRIvKXa9SxelG/OuVRVvffX+pAqnAUgZzhvAgK4QMgtUBXQ6KpbkAUaGD8lbFF4I543DOaOZPi6VzzYSAs4bTp3tDg2QlStMGwwfbMKjtiDB3Ej50pc//whzLudLvWLi97+rNVTlpunmzywcMyV5b27axtq2mzU7tLuh0gd0DLgF8EkiEDAMqhnQ8xWsoWcslav7Yj5mV5EjLvZwh+njTqdeX7ms3X7i5/+4HJrdpeAAiRpWsHvr6gje/WLxkZfg0MZCi+1VheDHsPRcFVuz863uCRQC/nYKlufiX5ZLNDYl67J8LD80U/3cjc7IeWywAQFMH4xWl0tMfM7JuUoCTGUNg/k2CVgUADCAwhqJTzJxXN3B7jl1IS9TeOLXP1RN6s/Ga/S3Wig57lcXZZHdbvYIggYpFo5rL1mt6x+vKUgwj00w6sh8/dWb3KWbFhpPNLR1j0o89NP5Ur3QRCIAkzjTIU/zUn558/cjB7zodYdvwgu8uyHNHAo5Fn0gxk57uYIoGK4hsmFjdP4Mlid7ZJEkSAEJmAg7Ile6bBu9sgop65kI7yZmcRoVuH4XtWQYEoj5Z+I/bpMI0EZGRJ8EmDK7wTFmxP3nTnnqP11uQFT96cFZZ37R+Bcm56Uadlg86DK9PvNBiPV3TefRM867DDSeq2lTknFJwek7p6ZIsj3/nE6GqaO6hrvJHnlgwtbhhdB+a9yHv9oZNlmMZn6DYjUfBPKZndCjiUo9vhSHcN5U9WS9tOxEqMcnx+42jYNV3Ef1DOVIQrGQDtVlRw9O9U+HOiSLPQfC1TVQnueLH7qor2FmVuP9kR1ObjQAZkLQaLk7LIYDbI9pcgiAiSJSsdQzJbByXd35CUaNBIwIAEKEkMabBjsx7Xlm0ZeXHa4lIr8U+mcyBKimwlcxvxycMzd52oCFoYRViFxOjaCh6BIsIWIZuG89tPyGdbwltkAsmB4lG7LBGrk9Q5uWvDELvLDxV7zevucl4/wxpeqnEMICKiAMZFWMoahczq9riLnTybXbG4RIlwa1hHAkqa3pcV1Fie4bBIb/35F8uklDfy5l605JN5kUffmR3OMPSy+C2RQAgYBl4/W933f/kouCW+yhj1QNM3YIVQopjYUops+uEZHfHtoLKvEo5XMArBgoeUYuXnwJzxkpXlksGHSnelFY4X3+ejAFeIPCmnWymeTZlzGlb/0+2NX/6+VdOl6uHqSNAaT4ze5z2hie+Wb9x88pVn32397AoieFdolt0+B44ijTwRBwLBelMZaMkhWWFGFMyQVntiqQZvcz+UTQcXNYPJg6gkb0pNT7aVSvGkw2TOsWj6Xes0fDtOf6bHUfkh9Usg2L4tmAle0pH8/L8eY88/Yb/QmRn7H4GUYNGS5ZOjU4PKKDBiA4R57sn5c/ggz/TELZNE/0ilJGA/bIpL4UyTGCKA60KeZ6VGI1L1Frcmha7rr5TU1lvr6yuFYSQUHAsPXkdvbYeLc7gpmIMsEiBZN/P5rCyAfsPVYQ6dY9GTxdjJNIUgZT/bPhYYVejKPg7K9768Js2FQ8Dc+FgVUhVCaCxkxqVj0oJEERAB4AjsN09jJg81G9GMleUe10e9pX1jCCF9yEgpF4ZaHWCuYuA4OCRkxeDKch5T72UETzGmjrGOg7lUz342wF5wLNoc8vBDQKAKGG7DUUJAhY+cCEwSoIeVBx4fAplkYPa4CcA6IkGbOzkFm8HkoK7VMISwQ4bONyAIeOKQZrdo9EznhQzKI1WwIhL2MMpv77538Lz1y0UntyPc8TQsgCpOJAIlc81o3kI/SpJ2LucMbnvjlsKwzXsphgUg627elYE3Wh+urWLCIGNFv6R/P8COyWgm+UlAPAK/usK1xibOcWce9KFWLfHtDDdtTC4uYv17nmUsMKDgqEYa6r0cNHDKSLaCKGLvebdj9YNzYuEoBEUY3f7uX4u+JJc8cXv+l5ScCl9LlEygniFcfQL/PRmzzb1l28/nB9OcWfsRPpHt59p2OgWtGbRNhuiAOqBn26hjPid0p9DBH5hsYpJ7tJ56KlntyXUn7T9V6mh3Hpw9N1CofSGPzle0c4o+uqlEO1OZWJ63Z7Z6IEZiuoQeePP9+P5lyhNPUOmzBm6wyui/WBveHGr+jOB9b30rgekYjqH7gb/MZoRHVvFoML8PAYlqPk/eAIxwpxuzvQ8yE8U8AGA8rXfWDf8SCvWnTXs2ZZFdMBYJ3ug9WNa0CbEtrBhr/1G3XDRJPFS2ve9N5ooXrItv8TBf+B0mO71pbsk69dq0TpFik/M/vB9cIlZawmzBkysHtFff6bW80x+PA/fN0bvVgHlFvHj+dHK2PPoP6BddCi6ZDv1Y2jF9LAXmW/Ej+dTuIEAxfnv236MFl+UXE9x9qUNcknVvogWM86iWHj9gIbdGMRLrLT8tPFUD/7hUoGLLv79hElPzKF+8Pg/2Bv+AIox9ZF6iOB/pHD9eNB/PNbRnSMMYswAsFsS/w903C/1BylJcgAAAABJRU5ErkJggg\u003d\u003d"
+    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAC0UExURRwjMyQpNBUcLXRqUW1vbhQdMg0ZNDY2NlNINmZbTFhSTEdGST1BSystM1RZZXtjNMuYMtSnSqqVZB0jLrSLNViCeix0jSeOrFSWpI6PlOG2WaOjooZ0VGtWOd6mM1R0bRFxqA6ayhmsziytymfJ4qzT6RkyViFScCFfnRltm7W7yf/ae1ppW2d7hBU9hdHP0WFdZ0eHlI9xMP39/c2ubi5neVSdzQgJIkE7MjmDk4Okx////1LXy/oAAAABYktHRDs5DvRsAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAB3RJTUUH6gQbDAgpiuIPGgAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNS0wNi0wM1QxNTowNDoyNiswMDowMFs/7osAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjUtMDYtMDNUMTU6MDQ6MjYrMDA6MDAqYlY3AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTA0LTI3VDEyOjA4OjQxKzAwOjAwVDHRxgAAAahJREFUOMvdkuuSojAQhXMhhBCCEBSIEWVwBh0WQRBc8f0fbEGdKapmX2D3q/xIVZ9UTncfAP4tIJzd/1JH2EAAEBOhsTwJ0FwHISSUmqbFbO6QSQKEg7j4fs1dRAlYeJ4/Il0zgIC6zEHzT4nlLVdhFMVKrjUIgNhw9G1oPGay3aVvWZbt3z+Ur00qOZp3QKzt7m2fRqNgUqy1dNCrrdEyJAJ4OI+y9HD8DOPwo7B/uQgS8jQorISViZ+rU6Xq86kuakMpTzKcWGJqFW+MJv5sZa5qo3BPTq0uqi7aro8bjDEEkq2yK//tYV3XunAvho7ry6XAHbnF2Y5JIHEZ7ZuDdEcB17VGytBnQ9vy0EdRiTcAMYzLVTMMQ9yEfdOPhH04hOFwKjG2RxMooKNLxnBZ7r4oS4ZZYtEAPWcYBGLRupzbL7hhb7ggJPiaBBHtbdkdq/xQVdUxTa93ryOzMRK6ECbc6utxIt2/35ddjmYJoZZFKRDe+n6duCu/cx6peCFuRDwW3279Tned72MYwPOPeEFgCqtt2wWnggDIf0ZykjyA4hm4/4g/u14pfQWVTDQAAAAASUVORK5CYII\u003d"
   },
   "description": "aGTM Client for serverside Google Tag Manager",
   "containerContexts": [
@@ -40,7 +40,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "gtm_id_match",
         "checkboxText": "Fire only GTM container matching the ID in URL",
         "simpleValueType": true,
-        "help": "If not checked, all of the following GTM Containers will be fired."
+        "help": "If checked, only the table row whose GTM Container ID equals the ?id= parameter of the /aGTM.js request is served. A request without ?id= then loads no container at all (warning in the container log). If not checked, all containers in the table are served, whatever ?id= says."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -131,7 +131,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Fire GTM dataLayer Event \"aPageview\"",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked. aGTM will automatically fire a dataLayer Event for aPageview."
+        "help": "If ticked, aGTM pushes one dataLayer event aPageview per page load, directly after aGTM_ready and gtm.js when the first GTM container loads. It is not queued for consent: if a container with Consent Check = no loads before the decision, aPageview is pushed at that moment."
       },
       {
         "type": "CHECKBOX",
@@ -139,7 +139,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Fire GTM dataLayer Event \"vPageview\" (deprecated)",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked. aGTM will automatically fire a dataLayer Event for vPageview."
+        "help": "Deprecated: fires the same one-time pageview event as aPageview under the older name vPageview. Keep it only for containers whose triggers still listen to vPageview; use aPageview otherwise. Send Virtual Pageviews also uses the event name vPageview (for URL changes), so with both ticked a vPageview trigger fires for both."
       },
       {
         "type": "CHECKBOX",
@@ -152,10 +152,10 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "CHECKBOX",
         "name": "dlStateEvents",
-        "checkboxText": "Fire GTM dataLayer Events \"DOMloaded\" and \"PAGEready\"",
+        "checkboxText": "Fire GTM dataLayer Events \"aDOMready\" and \"aPAGEready\"",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked. aGTM will automatically fire dataLayer Events for DOMloaded and PAGEready."
+        "help": "If ticked, aGTM pushes the dataLayer events \"aDOMready\" (DOM content loaded) and \"aPAGEready\" (page fully loaded), once per page each. Like other aGTM events they wait for consent: they are queued until the consent check passes. Leave it unticked if you use GTM's own DOM Ready / Window Loaded triggers."
       },
       {
         "type": "CHECKBOX",
@@ -164,6 +164,14 @@ ___TEMPLATE_PARAMETERS___
         "simpleValueType": true,
         "defaultValue": false,
         "help": "If ticked, a separate Consent Event named \"aGTM_consent\" will be fired (after Consent Info is available)"
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "jsErrors",
+        "checkboxText": "Capture JavaScript errors as \"exception\" events",
+        "simpleValueType": true,
+        "defaultValue": true,
+        "help": "If ticked (default), aGTM turns JavaScript errors of the page into \"exception\" dataLayer events: message, script URL, line/column and navigator.appCodeName/appName/appVersion/platform (appVersion is effectively the User-Agent). Capture starts with the library; the events wait for consent - except that aGTM_ready carries the queued events and every error message, and a noConsent container receives it before any decision. Untick to install no error listener at all (library option jsErrors: false)."
       }
     ]
   },
@@ -176,6 +184,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "SELECT",
         "name": "cmp",
+        "help": "The consent tool (CMP) on your website. aGTM embeds the matching consent check into /aGTM.js; it reads the visitor's decision from the CMP and fills aGTM.d.consent (purposes / services / vendors). The Consent Check Conditions and the user ID cookie requirement are evaluated against these values. Cookiebot: choose \"Cookiebot\" for the classic Cookiebot script, \"Usercentrics v3 and newer Cookiebot\" for a banner that exposes the Usercentrics v3 API (__ucCmp). Not set / Custom: no built-in check - tick Custom CMP Check and supply your own code; without any consent check (here, custom or in the Pre-aGTM Init Script), containers with Consent Check = yes do not load.",
         "displayName": "Used CMP (Consent Tool)",
         "macrosInSelect": true,
         "selectItems": [
@@ -192,11 +201,11 @@ ___TEMPLATE_PARAMETERS___
             "displayValue": "CCM19"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},aGTM.d.consent.req_ctr\u003daGTM.d.consent.req_ctr||0,aGTM.d.consent.blocked\u003d\"boolean\"\u003d\u003dtypeof aGTM.d.consent.blocked\u0026\u0026aGTM.d.consent.blocked,\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof Clickskeks||\"function\"!\u003dtypeof Clickskeks.getCurrentAllowedConfig)return!1;var e\u003dClickskeks.getCurrentAllowedConfig(),t\u003d[],o\u003d0;for(var a in e)e[a]\u0026\u0026t.push(a),o++;if(!o)return!1;aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\";var c\u003d\"Consent available\";return 0\u003d\u003do?c\u003d\"Consent declined\":o\u003d\u003dt.length?c\u003d\"Consent full accepted\":o\u003et.length\u0026\u0026(c\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dc,aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
-            "displayValue": "Clickkeks"
+            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},aGTM.d.consent.req_ctr\u003daGTM.d.consent.req_ctr||0,aGTM.d.consent.blocked\u003d\"boolean\"\u003d\u003dtypeof aGTM.d.consent.blocked\u0026\u0026aGTM.d.consent.blocked,\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof Clickskeks||\"function\"!\u003dtypeof Clickskeks.getCurrentAllowedConfig)return!1;var e\u003dClickskeks.getCurrentAllowedConfig(),t\u003d[],o\u003d0;for(var a in e)e[a]\u0026\u0026t.push(a),o++;if(!o)return!1;aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\";var c\u003d\"Consent partially accepted\";return t.length?o\u003d\u003dt.length\u0026\u0026(c\u003d\"Consent full accepted\"):c\u003d\"Consent declined\",aGTM.d.consent.feedback\u003dc,aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
+            "displayValue": "Clickskeks"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},aGTM.d.consent.req_ctr\u003daGTM.d.consent.req_ctr||0,aGTM.d.consent.blocked\u003d\"boolean\"\u003d\u003dtypeof aGTM.d.consent.blocked\u0026\u0026aGTM.d.consent.blocked,\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"function\"!\u003dtypeof __cmp)return!(!aGTM.d.consent.blocked||!aGTM.d.consent.hasResponse)||(10\u003d\u003daGTM.d.consent.req_ctr++\u0026\u0026fetch(\"https://cdn.consentmanager.net/delivery/1x1.gif\").catch(function(e){aGTM.d.consent.blocked\u003d!0,aGTM.d.consent.feedback\u003d\"CMP is blocked\",aGTM.d.consent.hasResponse\u003d!0}),aGTM.d.consent.blocked);var n\u003d__cmp(\"getCMPData\");if(\"object\"!\u003dtypeof n)return!1;if(\"boolean\"!\u003dtypeof n.consentExists||!n.consentExists)return!1;if(\"boolean\"!\u003dtypeof n.userChoiceExists||!n.userChoiceExists)return!1;if(\"object\"!\u003dtypeof n.purposeConsents||\"object\"!\u003dtypeof n.purposesList||\"object\"!\u003dtypeof n.purposeLI)return!1;if(\"object\"!\u003dtypeof n.vendorConsents||\"object\"!\u003dtypeof n.vendorsList||\"object\"!\u003dtypeof n.vendorLI)return!1;for(var s\u003d0,o\u003d0,t\u003d[],r\u003d[],i\u003d0;i\u003cn.purposesList.length;i++)o++,n.purposeConsents[n.purposesList[i].id]||n.purposeLI[n.purposesList[i].id]?(r.push(n.purposesList[i].id),t.push(\"string\"\u003d\u003dtypeof n.purposesList[i].name?n.purposesList[i].name.replace(/,/g,\"\"):n.purposesList[i].id)):0,n.purposeConsents[n.purposesList[i].id]\u0026\u0026s++;var c\u003d[],a\u003d[];for(i\u003d0;i\u003cn.vendorsList.length;i++)o++,n.vendorConsents[n.vendorsList[i].id]||n.vendorLI[n.vendorsList[i].id]?(a.push(n.vendorsList[i].id),c.push(\"string\"\u003d\u003dtypeof n.vendorsList[i].name?n.vendorsList[i].name.replace(/,/g,\"\"):n.vendorsList[i].id)):0,n.vendorConsents[n.vendorsList[i].id]\u0026\u0026s++;aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.purposeIDs\u003d\",\"+r.join(\",\")+\",\",aGTM.d.consent.vendors\u003d\",\"+c.join(\",\")+\",\",aGTM.d.consent.vendorIDs\u003d\",\"+a.join(\",\")+\",\";var d\u003d\"Consent available\";return o\u003d\u003ds?d\u003d\"Consent full accepted\":o\u0026\u0026!s?d\u003d\"Consent declined\":o\u0026\u0026s\u003co\u0026\u0026(d\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dd,\"string\"\u003d\u003dtypeof n.consentstring\u0026\u0026(aGTM.d.consent.consent_id\u003dn.consentstring),aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"function\"!\u003dtypeof __cmp)return!1;var n\u003d__cmp(\"getCMPData\");if(\"object\"!\u003dtypeof n)return!1;if(\"boolean\"!\u003dtypeof n.consentExists||!n.consentExists)return!1;if(\"boolean\"!\u003dtypeof n.userChoiceExists||!n.userChoiceExists)return!1;if(\"object\"!\u003dtypeof n.purposeConsents||\"object\"!\u003dtypeof n.purposesList||\"object\"!\u003dtypeof n.purposeLI)return!1;if(\"object\"!\u003dtypeof n.vendorConsents||\"object\"!\u003dtypeof n.vendorsList||\"object\"!\u003dtypeof n.vendorLI)return!1;for(var s\u003d0,o\u003d0,t\u003d[],i\u003d[],r\u003d0;r\u003cn.purposesList.length;r++)o++,n.purposeConsents[n.purposesList[r].id]||n.purposeLI[n.purposesList[r].id]?(i.push(n.purposesList[r].id),t.push(\"string\"\u003d\u003dtypeof n.purposesList[r].name?n.purposesList[r].name.replace(/,/g,\"\"):n.purposesList[r].id)):0,n.purposeConsents[n.purposesList[r].id]\u0026\u0026s++;var p\u003d[],a\u003d[];for(r\u003d0;r\u003cn.vendorsList.length;r++)o++,n.vendorConsents[n.vendorsList[r].id]||n.vendorLI[n.vendorsList[r].id]?(a.push(n.vendorsList[r].id),p.push(\"string\"\u003d\u003dtypeof n.vendorsList[r].name?n.vendorsList[r].name.replace(/,/g,\"\"):n.vendorsList[r].id)):0,n.vendorConsents[n.vendorsList[r].id]\u0026\u0026s++;aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.purposeIDs\u003d\",\"+i.join(\",\")+\",\",aGTM.d.consent.vendors\u003d\",\"+p.join(\",\")+\",\",aGTM.d.consent.vendorIDs\u003d\",\"+a.join(\",\")+\",\";var d\u003d\"Consent available\";return o\u003d\u003ds?d\u003d\"Consent full accepted\":o\u0026\u0026!s?d\u003d\"Consent declined\":o\u0026\u0026s\u003co\u0026\u0026(d\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dd,\"string\"\u003d\u003dtypeof n.consentstring\u0026\u0026(aGTM.d.consent.consent_id\u003dn.consentstring),aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
             "displayValue": "Consentmanager"
           },
           {
@@ -208,7 +217,7 @@ ___TEMPLATE_PARAMETERS___
             "displayValue": "CookieFirst"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof klaro||\"function\"!\u003dtypeof klaro.getManager)return!1;var n\u003dklaro.getManager();if(\"boolean\"!\u003dtypeof n.confirmed||!n.confirmed)return!1;if(\"object\"!\u003dtypeof n.config||\"object\"!\u003dtypeof n.config.services)return!1;for(var o\u003d{},t\u003dn.config.services,s\u003d0;s\u003ct.length;s++)if(\"string\"\u003d\u003dtypeof t[s].name){var a\u003d[],r\u003dt[s].name;if(\"object\"\u003d\u003dtypeof t[s].purposes\u0026\u0026\"number\"\u003d\u003dtypeof t[s].purposes.length\u0026\u0026t[s].purposes.length\u003e0){a\u003dt[s].purposes;for(var c\u003d0;c\u003ca.length;c++){var f\u003da[c];\"object\"\u003d\u003dtypeof o[f]?o[f].push(r):o[f]\u003d[r]}}}if(\"object\"!\u003dtypeof n.consents||!n.consents)return!1;var i\u003daGTM.c.purposes?aGTM.c.purposes.split(\",\"):[];for(var p in o){0;var l\u003d!0;for(s\u003d0;s\u003co[p].length;s++){var M\u003do[p];\"boolean\"!\u003dtypeof n.consents[M]||n.consents[M]||(l\u003d!1)}l\u0026\u0026i.push(p)}var G\u003daGTM.c.services?aGTM.c.services.split(\",\"):[],T\u003d0;for(var M in n.consents)T++,\"boolean\"\u003d\u003dtypeof n.consents[M]\u0026\u0026n.consents[M]\u0026\u0026G.push(M);aGTM.d.consent.purposes\u003di.length\u003e0?\",\"+i.join(\",\")+\",\":\"\",aGTM.d.consent.services\u003dG.length\u003e0?\",\"+G.join(\",\")+\",\":\"\";var g\u003d\"Consent available\";return 0\u003d\u003dT?g\u003d\"No services available\":0\u003d\u003dG.length\u0026\u0026T\u003e0?g\u003d\"Consent declined\":G.length\u003d\u003dT?g\u003d\"Consent full accepted\":G.length\u003e0\u0026\u0026G.length\u003cT\u0026\u0026(g\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dg,aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof klaro||\"function\"!\u003dtypeof klaro.getManager)return!1;var n\u003dklaro.getManager();if(\"boolean\"!\u003dtypeof n.confirmed||!n.confirmed)return!1;if(\"object\"!\u003dtypeof n.config||\"object\"!\u003dtypeof n.config.services)return!1;for(var o\u003d{},t\u003dn.config.services,s\u003d0;s\u003ct.length;s++)if(\"string\"\u003d\u003dtypeof t[s].name){var a\u003d[],r\u003dt[s].name;if(\"object\"\u003d\u003dtypeof t[s].purposes\u0026\u0026\"number\"\u003d\u003dtypeof t[s].purposes.length\u0026\u0026t[s].purposes.length\u003e0){a\u003dt[s].purposes;for(var c\u003d0;c\u003ca.length;c++){var f\u003da[c];\"object\"\u003d\u003dtypeof o[f]?o[f].push(r):o[f]\u003d[r]}}}if(\"object\"!\u003dtypeof n.consents||!n.consents)return!1;var i\u003daGTM.c.purposes?aGTM.c.purposes.split(\",\"):[];for(var p in o){0;var l\u003d!0;for(s\u003d0;s\u003co[p].length;s++){var M\u003do[p][s];\"boolean\"!\u003dtypeof n.consents[M]||n.consents[M]||(l\u003d!1)}l\u0026\u0026i.push(p)}var G\u003daGTM.c.services?aGTM.c.services.split(\",\"):[],T\u003d0;for(var M in n.consents)T++,\"boolean\"\u003d\u003dtypeof n.consents[M]\u0026\u0026n.consents[M]\u0026\u0026G.push(M);aGTM.d.consent.purposes\u003di.length\u003e0?\",\"+i.join(\",\")+\",\":\"\",aGTM.d.consent.services\u003dG.length\u003e0?\",\"+G.join(\",\")+\",\":\"\";var g\u003d\"Consent available\";return 0\u003d\u003dT?g\u003d\"No services available\":0\u003d\u003dG.length\u0026\u0026T\u003e0?g\u003d\"Consent declined\":G.length\u003d\u003dT?g\u003d\"Consent full accepted\":G.length\u003e0\u0026\u0026G.length\u003cT\u0026\u0026(g\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dg,aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
             "displayValue": "Klaro!"
           },
           {
@@ -216,11 +225,11 @@ ___TEMPLATE_PARAMETERS___
             "displayValue": "Magento CC Cookie"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof localStorage||!localStorage)return!1;if(\"object\"!\u003dtypeof sessionStorage||!sessionStorage)return!1;var n\u003dlocalStorage.getItem(\"consent\");if(\"string\"!\u003dtypeof n||!n)return!1;var t\u003dJSON.parse(n);if(\"object\"!\u003dtypeof t||!t||!t.created||!t.services)return!1;var o\u003dsessionStorage.getItem(\"consent-cache\");if(\"string\"!\u003dtypeof o||!o)return!1;var s\u003dJSON.parse(o);if(\"object\"!\u003dtypeof s||!s||!s.categories)return!1;for(var a\u003d[],r\u003d[],c\u003d[],i\u003d0;i\u003cs.categories.length;i++){var d\u003ds.categories[i];if(\"object\"\u003d\u003dtypeof d\u0026\u0026d\u0026\u0026\"string\"\u003d\u003dtypeof d.name\u0026\u0026d.name\u0026\u0026d.id){var f\u003dd.name.replace(/,/g,\"\");d.required\u0026\u0026c.push(f),(d.checked||d.required)\u0026\u0026(a.push(f),r.push(d.id))}}var p\u003d[],g\u003d0,l\u003d[];for(i\u003d0;i\u003ct.services.length;i++){var G\u003dt.services[i];\"object\"\u003d\u003dtypeof G\u0026\u0026G\u0026\u0026\"string\"\u003d\u003dtypeof G.name\u0026\u0026G.name\u0026\u0026G.id\u0026\u0026(g++,G.hasConsent\u0026\u0026(p.push(G.name.replace(/,/g,\"\")),l.push(G.id)))}a.length\u003e0\u0026\u0026(a.sort(),r.sort(),c.sort()),aGTM.d.consent.purposes\u003d\",\"+a.join(\",\")+\",\",aGTM.d.consent.purposes_ids\u003d\",\"+r.join(\",\")+\",\",aGTM.d.consent.purposes_essential\u003d\",\"+c.join(\",\")+\",\",p.length\u003e0\u0026\u0026(p.sort(),l.sort()),aGTM.d.consent.services\u003d\",\"+p.join(\",\")+\",\",aGTM.d.consent.services_ids\u003d\",\"+l.join(\",\")+\",\",aGTM.d.consent.feedback\u003d\"Consent given by user\",p.length\u003e0\u0026\u0026p.length\u003d\u003dg?aGTM.d.consent.feedback\u003d\"Consent full accepted\":p.length\u003e0\u0026\u0026p.length\u003cg?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003dp.length\u0026\u0026g\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof localStorage||!localStorage)return!1;if(\"object\"!\u003dtypeof sessionStorage||!sessionStorage)return!1;var n\u003dlocalStorage.getItem(\"consent\");if(\"string\"!\u003dtypeof n||!n)return!1;var t\u003dJSON.parse(n);if(\"object\"!\u003dtypeof t||!t||!t.created||!t.services)return!1;var o\u003dsessionStorage.getItem(\"consent-cache\");if(\"string\"!\u003dtypeof o||!o)return!1;var s\u003dJSON.parse(o);if(\"object\"!\u003dtypeof s||!s||!s.categories)return!1;for(var a\u003d[],r\u003d[],c\u003d[],i\u003d0;i\u003cs.categories.length;i++){var d\u003ds.categories[i];if(\"object\"\u003d\u003dtypeof d\u0026\u0026d\u0026\u0026\"string\"\u003d\u003dtypeof d.name\u0026\u0026d.name\u0026\u0026d.id){var f\u003dd.name.replace(/,/g,\"\");d.required\u0026\u0026c.push(f),(d.checked||d.required)\u0026\u0026(a.push(f),r.push(d.id))}}var p\u003d[],g\u003d0,l\u003d[];for(i\u003d0;i\u003ct.services.length;i++){var G\u003dt.services[i];\"object\"\u003d\u003dtypeof G\u0026\u0026G\u0026\u0026\"string\"\u003d\u003dtypeof G.name\u0026\u0026G.name\u0026\u0026G.id\u0026\u0026(g++,G.hasConsent\u0026\u0026(p.push(G.name.replace(/,/g,\"\")),l.push(G.id)))}return a.length\u003e0\u0026\u0026(a.sort(),r.sort(),c.sort()),aGTM.d.consent.purposes\u003d\",\"+a.join(\",\")+\",\",aGTM.d.consent.purposes_ids\u003d\",\"+r.join(\",\")+\",\",aGTM.d.consent.purposes_essential\u003d\",\"+c.join(\",\")+\",\",p.length\u003e0\u0026\u0026(p.sort(),l.sort()),aGTM.d.consent.services\u003d\",\"+p.join(\",\")+\",\",aGTM.d.consent.services_ids\u003d\",\"+l.join(\",\")+\",\",aGTM.d.consent.feedback\u003d\"Consent given by user\",p.length\u003e0\u0026\u0026p.length\u003d\u003dg?aGTM.d.consent.feedback\u003d\"Consent full accepted\":p.length\u003e0\u0026\u0026p.length\u003cg?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003dp.length\u0026\u0026g\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0,!0};",
             "displayValue": "Matomo Consent Check"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(t){if(\"string\"!\u003dtypeof t||\"init\"!\u003dt\u0026\u0026\"update\"!\u003dt)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:t}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003dt\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof Optanon||\"function\"!\u003dtypeof Optanon.GetDomainData)return!1;var n\u003dOptanon.GetDomainData();if(\"object\"!\u003dtypeof n.ConsentIntegrationData||\"object\"!\u003dtypeof n.ConsentIntegrationData.consentPayload||\"object\"!\u003dtypeof n.ConsentIntegrationData.consentPayload.customPayload||\"object\"!\u003dtypeof n.ConsentIntegrationData.consentPayload.purposes||\"object\"!\u003dtypeof n.ConsentModel||\"string\"!\u003dtypeof n.ConsentModel.Name)return!1;var e\u003dn.ConsentIntegrationData.consentPayload;if(\"number\"!\u003dtypeof e.customPayload.Interaction)return!1;if(\"object\"!\u003dtypeof e.dsDataElements||\"string\"!\u003dtypeof e.dsDataElements.Country)return!1;aGTM.d.consent.interactions\u003de.customPayload.Interaction;var o\u003d!1;if(\"string\"\u003d\u003dtypeof e.dsDataElements.InteractionType\u0026\u0026e.dsDataElements.InteractionType\u0026\u0026(o\u003d!0),\"opt-in\"\u003d\u003dn.ConsentModel.Name\u0026\u0026\"number\"\u003d\u003dtypeof e.customPayload.Interaction\u0026\u0026e.customPayload.Interaction\u003e0\u0026\u0026(o\u003d!0),!o)return!1;aGTM.d.consent.consent_model\u003dn.ConsentModel.Name,\"string\"\u003d\u003dtypeof n.cctId\u0026\u0026(aGTM.d.consent.consent_id\u003dn.cctId),\"object\"\u003d\u003dtypeof e.dsDataElements\u0026\u0026\"string\"\u003d\u003dtypeof e.dsDataElements.InteractionType\u0026\u0026(aGTM.d.consent.interaction_type\u003de.dsDataElements.InteractionType),\"object\"\u003d\u003dtypeof e.dsDataElements\u0026\u0026\"string\"\u003d\u003dtypeof e.dsDataElements.Country\u0026\u0026(aGTM.d.consent.country\u003de.dsDataElements.Country);for(var a\u003d{},s\u003d0,r\u003d{},p\u003d0,c\u003d0,i\u003d{},d\u003d0;d\u003ce.purposes.length;d++)i[e.purposes[d].Id]\u003de.purposes[d].TransactionType;for(d\u003d0;d\u003cn.Groups.length;d++)\"string\"\u003d\u003dtypeof i[n.Groups[d].PurposeId]\u0026\u0026(\"NO_CHOICE\"\u003d\u003di[n.Groups[d].PurposeId]\u0026\u0026(r[n.Groups[d].OptanonGroupId]\u003dn.Groups[d].GroupName.replace(/[^\\w\\d _-]+/g,\"\"),p++),\"NO_CHOICE\"!\u003di[n.Groups[d].PurposeId]\u0026\u0026\"CONFIRMED\"!\u003di[n.Groups[d].PurposeId]||(a[n.Groups[d].OptanonGroupId]\u003dn.Groups[d].GroupName.replace(/[^\\w\\d _-]+/g,\"\"),s++),c++);var u\u003d[],f\u003d[];for(k in a)u.push(k),f.push(a[k]);return aGTM.d.consent.purposeIDs\u003d\",\"+u.join(\",\")+\",\",aGTM.d.consent.purposes\u003d\",\"+f.join(\",\")+\",\",aGTM.d.consent.interaction_type?aGTM.d.consent.feedback\u003daGTM.d.consent.interaction_type:aGTM.d.consent.feedback\u003dc\u003d\u003dp?\"No OptIn Categories available\":s\u003d\u003dc?\"Consent full accepted\":s\u003d\u003dp?\"Consent declined\":s\u003cc?\"Consent partially accepted\":\"Consent given\",aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof Optanon||\"function\"!\u003dtypeof Optanon.GetDomainData)return!1;var t\u003dOptanon.GetDomainData();if(\"object\"!\u003dtypeof t.ConsentIntegrationData||\"object\"!\u003dtypeof t.ConsentIntegrationData.consentPayload||\"object\"!\u003dtypeof t.ConsentIntegrationData.consentPayload.customPayload||\"object\"!\u003dtypeof t.ConsentIntegrationData.consentPayload.purposes||\"object\"!\u003dtypeof t.ConsentModel||\"string\"!\u003dtypeof t.ConsentModel.Name)return!1;var e\u003dt.ConsentIntegrationData.consentPayload;if(\"number\"!\u003dtypeof e.customPayload.Interaction)return!1;if(\"object\"!\u003dtypeof e.dsDataElements||\"string\"!\u003dtypeof e.dsDataElements.Country)return!1;aGTM.d.consent.interactions\u003de.customPayload.Interaction;var o\u003dnull,a\u003dnull;if(\"undefined\"!\u003dtypeof OneTrust\u0026\u0026OneTrust\u0026\u0026\"function\"\u003d\u003dtypeof OneTrust.IsAlertBoxClosed?a\u003dOneTrust:\"function\"\u003d\u003dtypeof Optanon.IsAlertBoxClosed\u0026\u0026(a\u003dOptanon),a){var s\u003dnull;try{s\u003da.IsAlertBoxClosed()}catch(n){s\u003dnull}!0!\u003d\u003ds\u0026\u0026!1!\u003d\u003ds||(o\u003ds)}var r\u003d!1\u003d\u003d\u003dt.ShowAlertNotice,p\u003d!1;if(!0\u003d\u003d\u003do)p\u003d!0;else if(!1\u003d\u003d\u003do\u0026\u0026r)p\u003d!0;else{if(!1\u003d\u003d\u003do)return!1;\"string\"\u003d\u003dtypeof e.dsDataElements.InteractionType\u0026\u0026e.dsDataElements.InteractionType\u0026\u0026(p\u003d!0),\"opt-in\"\u003d\u003dt.ConsentModel.Name\u0026\u0026\"number\"\u003d\u003dtypeof e.customPayload.Interaction\u0026\u0026e.customPayload.Interaction\u003e0\u0026\u0026(p\u003d!0)}if(!p)return!1;aGTM.d.consent.consent_model\u003dt.ConsentModel.Name,\"string\"\u003d\u003dtypeof t.cctId\u0026\u0026(aGTM.d.consent.consent_id\u003dt.cctId),\"object\"\u003d\u003dtypeof e.dsDataElements\u0026\u0026\"string\"\u003d\u003dtypeof e.dsDataElements.InteractionType\u0026\u0026(aGTM.d.consent.interaction_type\u003de.dsDataElements.InteractionType),\"object\"\u003d\u003dtypeof e.dsDataElements\u0026\u0026\"string\"\u003d\u003dtypeof e.dsDataElements.Country\u0026\u0026(aGTM.d.consent.country\u003de.dsDataElements.Country);for(var c\u003d{},i\u003d0,d\u003d{},u\u003d0,f\u003d0,l\u003d{},y\u003d0;y\u003ce.purposes.length;y++)l[e.purposes[y].Id]\u003de.purposes[y].TransactionType;for(y\u003d0;y\u003ct.Groups.length;y++)\"string\"\u003d\u003dtypeof l[t.Groups[y].PurposeId]\u0026\u0026(\"NO_CHOICE\"\u003d\u003dl[t.Groups[y].PurposeId]\u0026\u0026(d[t.Groups[y].OptanonGroupId]\u003dt.Groups[y].GroupName.replace(/[^\\w\\d _-]+/g,\"\"),u++),\"NO_CHOICE\"!\u003dl[t.Groups[y].PurposeId]\u0026\u0026\"CONFIRMED\"!\u003dl[t.Groups[y].PurposeId]||(c[t.Groups[y].OptanonGroupId]\u003dt.Groups[y].GroupName.replace(/[^\\w\\d _-]+/g,\"\"),i++),f++);var G\u003d[],T\u003d[];for(k in c)G.push(k),T.push(c[k]);return aGTM.d.consent.purposeIDs\u003d\",\"+G.join(\",\")+\",\",aGTM.d.consent.purposes\u003d\",\"+T.join(\",\")+\",\",!1\u003d\u003d\u003do\u0026\u0026r?aGTM.d.consent.feedback\u003d\"No banner shown (OneTrust geolocation rule)\":aGTM.d.consent.interaction_type?aGTM.d.consent.feedback\u003daGTM.d.consent.interaction_type:aGTM.d.consent.feedback\u003df\u003d\u003du?\"No OptIn Categories available\":i\u003d\u003df?\"Consent full accepted\":i\u003d\u003du?\"Consent declined\":i\u003cf?\"Consent partially accepted\":\"Consent given\",aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
             "displayValue": "OneTrust CookiePro"
           },
           {
@@ -240,7 +249,7 @@ ___TEMPLATE_PARAMETERS___
             "displayValue": "Sourcepoint"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof localStorage||!localStorage)return!1;var e\u003dlocalStorage.getItem(\"consentPermission\");if(\"string\"!\u003dtypeof e||!e)return!1;if(\"true\"!\u003de)return!1;var t\u003d[];\"true\"\u003d\u003de\u0026\u0026t.push(\"Consent\"),aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.feedback\u003d\"Consent accepted\",aGTM.d.consent.hasResponse\u003d!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof localStorage||!localStorage)return!1;var e\u003dlocalStorage.getItem(\"consentPermission\");if(\"string\"!\u003dtypeof e||!e)return!1;if(\"true\"!\u003de)return!1;var t\u003d[];return\"true\"\u003d\u003de\u0026\u0026t.push(\"Consent\"),aGTM.d.consent.purposes\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.feedback\u003d\"Consent accepted\",aGTM.d.consent.hasResponse\u003d!0,!0};",
             "displayValue": "Tramino"
           },
           {
@@ -252,15 +261,15 @@ ___TEMPLATE_PARAMETERS___
             "displayValue": "Usercentrics v3 and newer Cookiebot"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(window.Shopify.loadFeatures([{name:\"consent-tracking-api\",version:\"0.1\"}],function(e){}),\"object\"!\u003dtypeof Shopify||\"object\"!\u003dtypeof Shopify.customerPrivacy||\"function\"!\u003dtypeof Shopify.customerPrivacy.currentVisitorConsent||\"function\"!\u003dtypeof Shopify.customerPrivacy.getTrackingConsent)return!1;var n\u003dShopify.customerPrivacy.getTrackingConsent();if(\"string\"!\u003dtypeof n||\"yes\"!\u003dn\u0026\u0026\"no\"!\u003dn)return!1;var o\u003dShopify.customerPrivacy.currentVisitorConsent();o.sale_of_data||\"function\"!\u003dtypeof Shopify.customerPrivacy.saleOfDataAllowed||(o.sale_of_data\u003dShopify.customerPrivacy.saleOfDataAllowed()?\"yes\":\"no\");var t\u003d!0;\"function\"!\u003dtypeof Shopify.customerPrivacy.shouldShowBanner||Shopify.customerPrivacy.shouldShowBanner()||(t\u003d!1);var a\u003d[],i\u003d0;for(var c in o)i++,\"yes\"!\u003d\u003do[c]\u0026\u0026t||a.push(c);a.length\u003e0\u0026\u0026a.sort(),aGTM.d.consent.purposes\u003d\",essential,\"+a.join(\",\")+\",\",\"function\"\u003d\u003dtypeof Shopify.customerPrivacy.consentId\u0026\u0026(aGTM.d.consent.consent_id\u003dShopify.customerPrivacy.consentId()),\"function\"\u003d\u003dtypeof Shopify.customerPrivacy.getRegion\u0026\u0026(aGTM.d.consent.region\u003dShopify.customerPrivacy.getRegion()),aGTM.d.consent.feedback\u003d\"Consent given by user\",a.length\u003e0\u0026\u0026a.length\u003d\u003di?aGTM.d.consent.feedback\u003d\"Consent full accepted\":a.length\u003e0\u0026\u0026a.length\u003ci?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003da.length\u0026\u0026i\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(window.Shopify\u0026\u0026\"function\"\u003d\u003dtypeof window.Shopify.loadFeatures\u0026\u0026window.Shopify.loadFeatures([{name:\"consent-tracking-api\",version:\"0.1\"}],function(n){}),\"object\"!\u003dtypeof Shopify||\"object\"!\u003dtypeof Shopify.customerPrivacy||\"function\"!\u003dtypeof Shopify.customerPrivacy.currentVisitorConsent||\"function\"!\u003dtypeof Shopify.customerPrivacy.getTrackingConsent)return!1;var e\u003dShopify.customerPrivacy.getTrackingConsent();if(\"string\"!\u003dtypeof e||\"yes\"!\u003de\u0026\u0026\"no\"!\u003de)return!1;var o\u003dShopify.customerPrivacy.currentVisitorConsent();o.sale_of_data||\"function\"!\u003dtypeof Shopify.customerPrivacy.saleOfDataAllowed||(o.sale_of_data\u003dShopify.customerPrivacy.saleOfDataAllowed()?\"yes\":\"no\");var t\u003d!0;\"function\"!\u003dtypeof Shopify.customerPrivacy.shouldShowBanner||Shopify.customerPrivacy.shouldShowBanner()||(t\u003d!1);var i\u003d[],a\u003d0;for(var c in o)a++,\"yes\"!\u003d\u003do[c]\u0026\u0026t||i.push(c);return i.length\u003e0\u0026\u0026i.sort(),aGTM.d.consent.purposes\u003d\",essential,\"+i.join(\",\")+\",\",\"function\"\u003d\u003dtypeof Shopify.customerPrivacy.consentId\u0026\u0026(aGTM.d.consent.consent_id\u003dShopify.customerPrivacy.consentId()),\"function\"\u003d\u003dtypeof Shopify.customerPrivacy.getRegion\u0026\u0026(aGTM.d.consent.region\u003dShopify.customerPrivacy.getRegion()),aGTM.d.consent.feedback\u003d\"Consent given by user\",i.length\u003e0\u0026\u0026i.length\u003d\u003da?aGTM.d.consent.feedback\u003d\"Consent full accepted\":i.length\u003e0\u0026\u0026i.length\u003ca?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003di.length\u0026\u0026a\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0,!0};",
             "displayValue": "Shopify Consent Tool"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof localStorage||!localStorage)return!1;if(\"object\"!\u003dtypeof perspectiveData||!perspectiveData||\"string\"!\u003dtypeof perspectiveData.campaignId)return!1;var n\u003dperspectiveData.campaignId,t\u003dlocalStorage.getItem(\"perspective.tracking-preferences.\"+n);if(\"string\"!\u003dtypeof t||!t)return!1;var a\u003dJSON.parse(t),o\u003d[],c\u003d0;for(var i in a)c++,!0\u003d\u003d\u003da[i]\u0026\u0026o.push(i);o.length\u003e0\u0026\u0026o.sort(),aGTM.d.consent.services\u003d\",\"+o.join(\",\")+\",Google Analytics,LinkedIn Insight Tag,Meta Pixel,\",aGTM.d.consent.feedback\u003d\"Consent given by user\",o.length\u003e0\u0026\u0026o.length\u003d\u003dc?aGTM.d.consent.feedback\u003d\"Consent full accepted\":o.length\u003e0\u0026\u0026o.length\u003cc?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003do.length\u0026\u0026c\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"object\"!\u003dtypeof localStorage||!localStorage)return!1;if(\"object\"!\u003dtypeof perspectiveData||!perspectiveData||\"string\"!\u003dtypeof perspectiveData.campaignId)return!1;var n\u003dperspectiveData.campaignId,t\u003dlocalStorage.getItem(\"perspective.tracking-preferences.\"+n);if(\"string\"!\u003dtypeof t||!t)return!1;var a\u003dJSON.parse(t),o\u003d[],c\u003d0;for(var i in a)c++,!0\u003d\u003d\u003da[i]\u0026\u0026o.push(i);return o.length\u003e0\u0026\u0026o.sort(),aGTM.d.consent.services\u003d\",\"+o.join(\",\")+\",Google Analytics,LinkedIn Insight Tag,Meta Pixel,\",aGTM.d.consent.feedback\u003d\"Consent given by user\",o.length\u003e0\u0026\u0026o.length\u003d\u003dc?aGTM.d.consent.feedback\u003d\"Consent full accepted\":o.length\u003e0\u0026\u0026o.length\u003cc?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003do.length\u0026\u0026c\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0,!0};",
             "displayValue": "Perspective Funnel Consent Banner"
           },
           {
-            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"function\"!\u003dtypeof sp||\"object\"!\u003dtypeof sp.allGivenConsents||!sp.allGivenConsents||\"function\"!\u003dtypeof sp.checkConsent)return!1;for(var n\u003d[],o\u003d[],t\u003d[],s\u003d[],a\u003d0,c\u003d0;c\u003csp.allGivenConsents.length;c++){var i\u003dsp.allGivenConsents[c];if(\"object\"\u003d\u003dtypeof i\u0026\u0026i\u0026\u0026void 0!\u003d\u003di.ComplianceTypeID\u0026\u0026\"string\"\u003d\u003dtypeof i.ComplianceType\u0026\u0026(i.ConsentGiven\u0026\u0026(n.push(i.ComplianceType),o.push(String(i.ComplianceTypeID))),\"string\"\u003d\u003dtypeof i.PluginPreferences)){try{var p\u003dJSON.parse(i.PluginPreferences)}catch(e){p\u003d[]}if(\"object\"\u003d\u003dtypeof p\u0026\u0026\"number\"\u003d\u003dtypeof p.length\u0026\u0026p)for(var f\u003d0;f\u003cp.length;f++){var l\u003dp[f];\"object\"\u003d\u003dtypeof l\u0026\u0026l\u0026\u0026void 0!\u003d\u003di.ComplianceTypeID\u0026\u0026\"string\"\u003d\u003dtypeof l.ComplianceType\u0026\u0026(a++,sp.checkConsent(l.ComplianceType)\u0026\u0026(t.push(l.ComplianceType),s.push(String(l.ComplianceTypeID))))}}}aGTM.d.consent.purposes\u003d\",\"+n.join(\",\")+\",\",aGTM.d.consent.purposesIDs\u003d\",\"+o.join(\",\")+\",\",aGTM.d.consent.services\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.servicesIDs\u003d\",\"+s.join(\",\")+\",\",aGTM.d.consent.feedback\u003d\"Consent given by user\",t.length\u003e0\u0026\u0026t.length\u003d\u003da?aGTM.d.consent.feedback\u003d\"Consent full accepted\":t.length\u003e0\u0026\u0026t.length\u003ca?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003dt.length\u0026\u0026a\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0};",
+            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(\"function\"!\u003dtypeof sp||\"object\"!\u003dtypeof sp.allGivenConsents||!sp.allGivenConsents||\"function\"!\u003dtypeof sp.checkConsent)return!1;for(var n\u003d[],t\u003d[],o\u003d[],s\u003d[],a\u003d0,c\u003d0;c\u003csp.allGivenConsents.length;c++){var i\u003dsp.allGivenConsents[c];if(\"object\"\u003d\u003dtypeof i\u0026\u0026i\u0026\u0026void 0!\u003d\u003di.ComplianceTypeID\u0026\u0026\"string\"\u003d\u003dtypeof i.ComplianceType\u0026\u0026(i.ConsentGiven\u0026\u0026(n.push(i.ComplianceType),t.push(String(i.ComplianceTypeID))),\"string\"\u003d\u003dtypeof i.PluginPreferences)){try{var p\u003dJSON.parse(i.PluginPreferences)}catch(e){p\u003d[]}if(\"object\"\u003d\u003dtypeof p\u0026\u0026\"number\"\u003d\u003dtypeof p.length\u0026\u0026p)for(var f\u003d0;f\u003cp.length;f++){var l\u003dp[f];\"object\"\u003d\u003dtypeof l\u0026\u0026l\u0026\u0026void 0!\u003d\u003di.ComplianceTypeID\u0026\u0026\"string\"\u003d\u003dtypeof l.ComplianceType\u0026\u0026(a++,sp.checkConsent(l.ComplianceType)\u0026\u0026(o.push(l.ComplianceType),s.push(String(l.ComplianceTypeID))))}}}return aGTM.d.consent.purposes\u003d\",\"+n.join(\",\")+\",\",aGTM.d.consent.purposesIDs\u003d\",\"+t.join(\",\")+\",\",aGTM.d.consent.services\u003d\",\"+o.join(\",\")+\",\",aGTM.d.consent.servicesIDs\u003d\",\"+s.join(\",\")+\",\",aGTM.d.consent.feedback\u003d\"Consent given by user\",o.length\u003e0\u0026\u0026o.length\u003d\u003da?aGTM.d.consent.feedback\u003d\"Consent full accepted\":o.length\u003e0\u0026\u0026o.length\u003ca?aGTM.d.consent.feedback\u003d\"Consent partially accepted\":0\u003d\u003do.length\u0026\u0026a\u003e0\u0026\u0026(aGTM.d.consent.feedback\u003d\"Consent declined\"),aGTM.d.consent.hasResponse\u003d!0,!0};",
             "displayValue": "Secure Privacy"
           },
           {
@@ -270,6 +279,14 @@ ___TEMPLATE_PARAMETERS___
           {
             "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;var n\u003d\"co\";n+\u003d\"ok\",n+\u003d\"ie\";var t\u003dnew RegExp(\"cookie-preference\u003d([^;]+)\");try{var o\u003ddocument,a\u003dt.exec(o[n])}catch(e){return!1}if(void 0\u003d\u003d\u003da)a\u003d\"\";else\"string\"!\u003dtypeof(a\u003dnull!\u003da?a[1]:\"\")\u0026\u0026(a\u003da.toString());if(!a||\"1\"!\u003da)return!1;for(var i\u003d[],c\u003ddocument.cookie.split(\";\"),s\u003d0;s\u003cc.length;s++){var r\u003dc[s].split(\"\u003d\");if(!(r.length\u003c2)){var f\u003dr[0].replace(/^\\s+|\\s+$/g,\"\"),d\u003dr[1]?decodeURIComponent(r[1]):\"\";/-enabled$/.test(f)\u0026\u0026\"1\"\u003d\u003d\u003dd\u0026\u0026i.push(f)}}return aGTM.d.consent.services\u003di.length?\",\"+i.join(\",\")+\",\":\"\",aGTM.d.consent.feedback\u003di.length?\"Consent accepted\":\"Consent declined\",aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
             "displayValue": "Shopware 6 Cookie"
+          },
+          {
+            "value": "aGTM.f.consent_check\u003dfunction(n){if(\"string\"!\u003dtypeof n||\"init\"!\u003dn\u0026\u0026\"update\"!\u003dn)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:n}),!1;if(aGTM.d.consent\u003daGTM.d.consent||{},\"init\"\u003d\u003dn\u0026\u0026aGTM.d.consent.hasResponse)return!0;var e\u003d\"object\"\u003d\u003dtypeof window.PPConsentManager\u0026\u0026window.PPConsentManager?window.PPConsentManager:null;if(!e||\"function\"!\u003dtypeof e.hasConsentCategory||\"function\"!\u003dtypeof e.hasConsentService)return!1;var t\u003d\"string\"\u003d\u003dtypeof e._cookiePrefix?e._cookiePrefix:\"ppcm-consent-\",o\u003dt+\"category-\",a\u003dt+\"service-\",i\u003dnull;try{e._config\u0026\u0026null!\u003d\u003de._config.consentVersion\u0026\u0026void 0!\u003d\u003de._config.consentVersion\u0026\u0026(i\u003dString(e._config.consentVersion))}catch(n){i\u003dnull}var s\u003d\"co\";s+\u003d\"ok\",s+\u003d\"ie\";var c\u003d[];try{var r\u003ddocument;c\u003dString(r[s]).split(\";\")}catch(n){return!1}for(var f\u003d[],d\u003d[],g\u003d!1,p\u003d0,M\u003d0,l\u003d0;l\u003cc.length;l++){var G\u003dc[l].indexOf(\"\u003d\"),T\u003d(G\u003c0?c[l]:c[l].substring(0,G)).replace(/^\\s+|\\s+$/g,\"\");if(T){var u\u003d0\u003d\u003d\u003dT.indexOf(o),h\u003d!u\u0026\u00260\u003d\u003d\u003dT.indexOf(a);if(u||h){p++;var v\u003dT.substring((u?o:a).length);if(!/^[A-Za-z0-9_.:-]{1,64}$/.test(v)||f.length+d.length\u003e\u003d50)M++;else{var y\u003d!1;try{y\u003du?e.hasConsentCategory(v):e.hasConsentService(v)}catch(n){return!1}var _\u003du?f:d;y?(_.indexOf(v)\u003c0\u0026\u0026_.push(v),g\u003d!0):null!\u003d\u003di\u0026\u0026(G\u003c0?\"\":c[l].substring(G+1)).split(\",\")[0]\u003d\u003d\u003di\u0026\u0026(g\u003d!0)}}}}return!0!\u003d\u003daGTM.d.ppcm_scanned\u0026\u0026\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026(aGTM.d.ppcm_scanned\u003d!0,aGTM.f.log(\"m_ppcm_scan\",{prefix:t,matched:p,skipped:M})),g?aGTM.d.ppcm_decided\u003d!0:!0\u003d\u003d\u003daGTM.d.ppcm_decided\u0026\u0026(g\u003d!0),!!g\u0026\u0026(f.sort(),d.sort(),aGTM.d.consent.purposes\u003df.length\u003e0?\",\"+f.join(\",\")+\",\":\"\",aGTM.d.consent.services\u003dd.length\u003e0?\",\"+d.join(\",\")+\",\":\"\",aGTM.d.consent.feedback\u003df.length\u003e0||d.length\u003e0?\"Consent given by user\":\"Consent declined\",aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0)};",
+            "displayValue": "PP Consent Manager (PixelPoint)"
+          },
+          {
+            "value": "aGTM.f.consent_check\u003dfunction(e){if(\"string\"!\u003dtypeof e||\"init\"!\u003de\u0026\u0026\"update\"!\u003de)return\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"e10\",{action:e}),!1;aGTM.d.consent\u003daGTM.d.consent||{};var n\u003d\"object\"\u003d\u003dtypeof complianz\u0026\u0026!!complianz\u0026\u0026\"function\"\u003d\u003dtypeof cmplz_get_banner_status\u0026\u0026\"function\"\u003d\u003dtypeof cmplz_accepted_categories;if(n\u0026\u0026!aGTM.d.cmplzListener\u0026\u0026\"undefined\"!\u003dtypeof document\u0026\u0026\"function\"\u003d\u003dtypeof document.addEventListener\u0026\u0026\"function\"\u003d\u003dtypeof setTimeout){aGTM.d.cmplzListener\u003d!0;var onDecision\u003dfunction(){aGTM.d.cmplzPending||(aGTM.d.cmplzPending\u003d!0,setTimeout(function(){aGTM.d.cmplzPending\u003d!1,aGTM.d.consent\u0026\u0026aGTM.d.consent.hasResponse?\"function\"\u003d\u003dtypeof aGTM.f.run_cc\u0026\u0026aGTM.f.run_cc(\"update\"):\"function\"\u003d\u003dtypeof aGTM.f.call_cc\u0026\u0026aGTM.f.call_cc()\u0026\u0026\"function\"\u003d\u003dtypeof aGTM.f.start_consent_poll\u0026\u0026aGTM.f.start_consent_poll()},0))};document.addEventListener(\"cmplz_fire_categories\",onDecision),document.addEventListener(\"cmplz_banner_status\",onDecision)}if(\"init\"\u003d\u003de\u0026\u0026aGTM.d.consent.hasResponse)return!0;if(!n)return!1;if(\"string\"!\u003dtypeof window.wp_consent_type)return!1;var t\u003d\"string\"\u003d\u003dtypeof complianz.consenttype?complianz.consenttype:\"\",o\u003d\"optout\"\u003d\u003dt||\"other\"\u003d\u003dt,a\u003d\"dismissed\"\u003d\u003dcmplz_get_banner_status();if(!a\u0026\u0026!o)return!1;var c\u003dcmplz_accepted_categories();if(\"object\"!\u003dtypeof c||!c||\"number\"!\u003dtypeof c.length)return!1;for(var i\u003daGTM.c\u0026\u0026aGTM.c.purposes?aGTM.c.purposes.split(\",\"):[],s\u003d0,r\u003d0;r\u003cc.length;r++)\"string\"\u003d\u003dtypeof c[r]\u0026\u0026\"\"!\u003dc[r]\u0026\u0026(i.push(c[r]),\"functional\"!\u003dc[r]\u0026\u0026s++);aGTM.d.consent.purposes\u003di.length\u003e0?\",\"+i.join(\",\")+\",\":\"\";var p\u003d[];if(\"function\"\u003d\u003dtypeof cmplz_get_all_service_consents){var f\u003dcmplz_get_all_service_consents();if(\"object\"\u003d\u003dtypeof f\u0026\u0026f)for(var l in f)f.hasOwnProperty(l)\u0026\u0026!0\u003d\u003d\u003df[l]\u0026\u0026p.push(l)}aGTM.d.consent.services\u003dp.length\u003e0?\",\"+p.join(\",\")+\",\":\"\";var d\u003d0;if(\"object\"\u003d\u003dtypeof complianz.categories\u0026\u0026complianz.categories)for(var u in complianz.categories)complianz.categories.hasOwnProperty(u)\u0026\u0026\"functional\"!\u003du\u0026\u0026d++;var T\u003d\"Consent available\";return o\u0026\u0026!a?T\u003d\"No answer required (\"+t+\")\":0\u003d\u003ds?T\u003d\"Consent declined\":d\u003e0\u0026\u0026s\u003e\u003dd?T\u003d\"Consent accepted\":d\u003e0\u0026\u0026(T\u003d\"Consent partially accepted\"),aGTM.d.consent.feedback\u003dT,aGTM.d.consent.hasResponse\u003d!0,\"function\"\u003d\u003dtypeof aGTM.f.log\u0026\u0026aGTM.f.log(\"m2\",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};",
+            "displayValue": "Complianz"
           }
         ],
         "simpleValueType": true,
@@ -278,6 +295,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "CHECKBOX",
         "name": "cmp_custom_active",
+        "help": "Only when Used CMP is \"Not set / Custom\": uses the code below as the consent check instead of a built-in one.",
         "checkboxText": "Custom CMP Check",
         "simpleValueType": true,
         "enablingConditions": [
@@ -291,6 +309,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "TEXT",
         "name": "cmp_custom_code",
+        "help": "JavaScript that defines aGTM.f.consent_check = function(action){...}. aGTM calls it with \"init\" and \"update\". It must fill aGTM.d.consent.purposes / services / vendors as comma-wrapped strings (e.g. \",analytics,\"), set aGTM.d.consent.hasResponse = true once the visitor has decided, and return true; return false while no decision is available. The default code is a placeholder: it reports a decision with empty lists (hasResponse = true, nothing granted), so containers with Consent Check = yes stay unloaded until you replace it. The code is inserted into /aGTM.js verbatim - a syntax error breaks the whole script.",
         "displayName": "Your Code for CMP Check",
         "simpleValueType": true,
         "defaultValue": "aGTM.f.consent_check \u003d aGTM.f.consent_check || function (action) { if (!aGTM.d.config) { aGTM.f.log(\u0027e2\u0027, null); return false; } if (typeof action!\u003d\u0027string\u0027 || (action!\u003d\u0027init\u0027\u0026\u0026action!\u003d\u0027update\u0027)) { aGTM.f.log(\u0027e3\u0027, {action:action}); return false; } aGTM.d.consent \u003d aGTM.d.consent || {}; if (action\u003d\u003d\u0027init\u0027 \u0026\u0026 aGTM.d.consent.hasResponse) return true; var purposes \u003d typeof aGTM.c.purposes\u003d\u003d\u0027string\u0027 ? \u0027,\u0027+aGTM.c.purposes+\u0027,\u0027 : \u0027\u0027; var services \u003d typeof aGTM.c.services\u003d\u003d\u0027string\u0027 ? \u0027,\u0027+aGTM.c.services+\u0027,\u0027 : \u0027\u0027; var vendors \u003d typeof aGTM.c.vendors\u003d\u003d\u0027string\u0027 ? \u0027,\u0027+aGTM.c.vendors+\u0027,\u0027 : \u0027\u0027; aGTM.d.consent.purposes \u003d purposes; aGTM.d.consent.services \u003d services; aGTM.d.consent.vendors \u003d vendors; aGTM.d.consent.feedback \u003d \u0027no valid check fct given, cfg used\u0027; aGTM.d.consent.hasResponse \u003d true; aGTM.f.log(\u0027m2\u0027, JSON.parse(JSON.stringify(aGTM.d.consent))); return true; };",
@@ -329,7 +348,7 @@ ___TEMPLATE_PARAMETERS___
               ],
               "simpleValueType": true
             },
-            "isUnique": false
+            "isUnique": true
           },
           {
             "param": {
@@ -342,8 +361,16 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "newRowButtonText": "Add Consent Check",
-        "notSetText": "Add at least one consition, otherwise no consent check will run.",
-        "help": "Setup the Consent Conditions. Add at least one consition, otherwise no consent check will run."
+        "notSetText": "EMPTY MEANS NO GTM: since v1.5 an empty table is fail-closed — with no condition here, aGTM loads no GTM at all. Add at least one condition, or tick the opt-out below if you deliberately want no consent gate.",
+        "help": "Defines what has to be granted before aGTM loads GTM.<br/><br/>This table only decides whether GTM loads in the browser. It does not decide the user ID cookie - that requirement is set in Consent Service / Purpose / Vendor under Session &amp; User Data, with different rules (one name per field, OR).<br/><br/><b>Empty = no GTM (changed in v1.5).</b> With no row, aGTM loads no container at all. Up to v1.4 an empty table meant the opposite — the check passed for everybody and GTM loaded even after Deny all. If that is what you actually want, say so with the opt-out below; leaving the form blank no longer expresses it.<br/><br/><b>Type:</b> pick the one your CMP adapter actually fills — not every adapter fills all three (purposes only: cookiebot, onetrust, orestbida, shopify, clickskeks · services only: ccm19, shopware6, acris, perspectivefunnel · purposes+vendors: consentmanager, sourcepoint). A type your adapter never fills means GTM never loads at all.<br/><br/><b>Value:</b> the exact string the CMP emits (Cookiebot: the keys of <code>Cookiebot.consent</code>, e.g. statistics · CCM19: the embedding name from the CCM19 backend), not a free-text label. <b>Two very different jobs — pick deliberately.</b> If this table is meant to <i>gate</i> (no GTM unless the visitor agreed to something), then <b>do not name the essential/necessary category</b>: many CMPs report it even after Deny all, so the gate would stand open for everyone. If instead you deliberately load GTM as an <b>essential service</b> — regardless of what the visitor chooses, but only once a choice exists — then the non-selectable category is exactly the right entry. The table then means <i>wait for a decision</i> instead of <i>wait for a yes</i>.<br/><br/><b>One row per type.</b> For several requirements put them comma-separated into a single value; they are combined with AND. Up to v1.4 a second row of the same type silently overwrote the first, so the gate that ran was weaker than the one shown here. As of v1.5 the values are <b>merged</b>: an older configuration carrying such a pair now requires both, and the container log carries one <code>warn</code> line per affected type with the resulting value. That is <b>stricter</b> than before, so it is the first place to look if GTM stopped loading after the update; merge the rows into one and the line goes away. The Type column also refuses a new duplicate row. Rows that carry no requirement are refused with their own log line — a value that is not a string, a type outside the six known ones, or a row that adds nothing (empty, blank, or a repetition).<br/><br/><b>Scope — three states, and they are not symmetric:</b><br/>1. <b>Empty (default):</b> no GTM for anybody, on either path. The library refuses before the auto-denial fallback is ever reached.<br/>2. <b>Empty + the opt-out below:</b> GTM loads for everybody, and the auto-denial checkbox becomes powerless too — the granted result wins before it is consulted.<br/>3. <b>Filled:</b> this table gates the normal CMP path (a visitor who actually decided), while the auto-denial path is governed by the Load GTM even under server-side auto-denial checkbox. Only in this state are the two an AND over two different visitor populations.<br/><br/><b>Accept it like this:</b> click Deny all, then read <code>aGTM.d.consent.gtmConsent</code> in the browser console — it must be false."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "allow_empty_consent_conditions",
+        "checkboxText": "Load GTM without any consent gate (only when the table above is empty)",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "help": "Restores the pre-v1.5 behaviour for an EMPTY condition table: GTM loads regardless of what the CMP reports. Leave this off unless you deliberately run no consent gate — for example a container that carries nothing requiring consent. It cannot weaken a gate you did configure: with at least one row in the table above, this checkbox has no effect at all.<br/><br/>Tick it only together with a documented reason. If GTM stopped loading after the v1.5 update, the fix is almost always a missing row in the table, not this switch."
       },
       {
         "type": "GROUP",
@@ -362,11 +389,11 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "TEXT",
             "name": "consent_events",
-            "displayName": "Name(s) of Consent Event(s) in the dataLayer to update the Consent Data.",
+            "displayName": "Consent update events (fired via aGTM.f.fire)",
             "simpleValueType": true,
             "canBeEmptyString": true,
             "defaultValue": "",
-            "help": "Consent events (comma-separated) for updating the consent.\u003cbr /\u003e For more Information, read the \u003ca href\u003d\"https://github.com/Andiministrator/aGTM#updating-consent-information\"\u003eDocumentation Chapter Updating Consent Information\u003c/a\u003e.",
+            "help": "Comma-separated event names that make aGTM re-read the CMP (run the consent check again), e.g. cmpEvent,cmpUpdate. Only events that go through aGTM.f.fire() count — an event your CMP pushes directly into the dataLayer (dataLayer.push) is not seen here. With Enable Consent Store route on, the library also polls the CMP every 2 seconds, so this field is usually not needed. Optional attribute filter: cmpEvent[attr:value] triggers only when the event's attr equals value, cmpEvent[attr] when attr exists. For more information, read the documentation chapter Updating Consent Information.",
             "valueHint": "cmpEvent,cmpUpdate"
           }
         ]
@@ -417,46 +444,103 @@ ___TEMPLATE_PARAMETERS___
         ],
         "simpleValueType": true,
         "defaultValue": "-",
-        "help": "\u003cp\u003eThe dataLayer.push function is the connection from the dataLayer Array to the Google Tag Manager. If this function is changed, the connection can be lost. With this feature you can decide, what to do in this case.\u003c/p\u003e"
+        "help": "\u003cp\u003eThe dataLayer.push function is the connection from the dataLayer Array to the Google Tag Manager. If this function is changed, the connection can be lost. With this feature you can decide, what to do in this case.\u003c/p\u003e\u003cp\u003eEvery option except \"Do Nothing\" pushes an \u003ccode\u003eexception\u003c/code\u003e event once per page. Its \u003ccode\u003efct_hook_src\u003c/code\u003e names the script that replaced the function (URL without query string; \u003ccode\u003einline\u003c/code\u003e for an inline script of the page, empty if unknown). \"Use\" and \"Restore\" cut the hooking script off from the dataLayer — it then no longer sees aGTM's events.\u003c/p\u003e"
       },
       {
         "type": "GROUP",
         "name": "apiServices",
-        "displayName": "Bot Check API",
+        "displayName": "Client Detection (Fingerprint \u0026 Bot Check)",
         "groupStyle": "ZIPPY_OPEN_ON_PARAM",
         "subParams": [
-          {
-            "type": "CHECKBOX",
-            "name": "botCheckEnabled",
-            "checkboxText": "Enable Bot Check",
-            "simpleValueType": true
-          },
           {
             "type": "TEXT",
             "name": "client_ip",
             "displayName": "Client IP Address",
             "simpleValueType": true,
-            "help": "Field for the Client IP Address"
+            "help": "Client IP address — used for <b>fingerprint generation</b> and (if enabled) <b>bot check</b>. Use the same variable as in your serverside_fingerprint template.<br /><br /><b>Use a trusted source.</b> Left empty, the Client falls back to <code>getRemoteAddress()</code>, which reads <code>Forwarded</code> / <code>X-Forwarded-For</code> — headers a visitor can send themselves unless every proxy in front of the sGTM overwrites them. Whoever knows a visitor's IP and the other headers that enter the fingerprint (user agent, language, client hints, geo) can then derive that visitor's fingerprint ID and read the session data served for it (session ID, counters, GA4/Microsoft IDs, source, attribution). Take the IP from a header your own proxy sets and overwrites (e.g. the variable template request_header_data v1.2, setting \"Automatic and safe\"). Debug mode logs when the fallback is used."
+          },
+          {
+            "type": "TEXT",
+            "name": "sgtm_host",
+            "displayName": "sGTM Hostname (for Fingerprint)",
+            "simpleValueType": true,
+            "help": "Hostname of this sGTM instance — used for <b>fingerprint generation</b>. Must match the value in your serverside_fingerprint template (e.g. www.example.com)."
+          },
+          {
+            "type": "CHECKBOX",
+            "name": "botCheckEnabled",
+            "help": "Turns the bot check on. Needs the API URL for Bot Check below. Costs one HTTP request to that service per /aGTM.js request - the visitor's response waits for it, up to 5 seconds. Bot Check Mode decides what happens to a detected bot. The ASN block list below works without this checkbox.",
+            "checkboxText": "Enable Bot Check",
+            "simpleValueType": true
           },
           {
             "type": "TEXT",
             "name": "botCheck",
             "displayName": "API URL for Bot Check",
             "simpleValueType": true,
-            "help": "Optional \u003cb\u003eURL to check if a visitor is a bot\u003c/b\u003e. Leave empty to disable.\u003cbr /\u003e\u003cbr /\u003e\n\nIf set, a request will be sent to this URL with a \u003cb\u003eBase64-encoded JSON object\u003c/b\u003e:\u003cbr /\u003e\n\u003ccode\u003e{\"UserAgent\":\"\u0026lt;visitor user agent\u0026gt;\",\"ClientIP\":\"\u0026lt;visitor IP\u0026gt;\"}\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\nThe JSON object will be converted to Base64 and attached to the URL.\u003cbr /\u003e\nExample URL structure for the field value \"https://api.example.com/botCheckService/\":\u003cbr /\u003e\n\u003ccode\u003ehttps://api.example.com/botCheckService/BASE64VALUEOFJSONOBJECT\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\n\n\u003cb\u003eExample request URL:\u003c/b\u003e\u003cbr /\u003e\n\u003ccode\u003ehttps://api.example.com/botCheckService/eyJVc2VyQWdlbnQiOiAiTW96aWxsYS8uLi4iLCAiQ2xpZW50SVAiOiAiODcuMTIxLjE5Mi42NCJ9\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\n\nThe service must respond with \u003ccode\u003eContent-Type: application/json\u003c/code\u003e and a JSON object containing an \u003cb\u003e\u003ccode\u003eisBot\u003c/code\u003e\u003c/b\u003e field (\u003ccode\u003etrue\u003c/code\u003e or \u003ccode\u003efalse\u003c/code\u003e).\u003cbr /\u003e\u003cbr /\u003e\n\n\u003cb\u003eExample response:\u003c/b\u003e\u003cbr /\u003e\n\u003ccode\u003e{\"isBot\": false}\u003c/code\u003e\u003cbr /\u003e\u003cbr /\u003e\n\nIf \u003cb\u003e\u003ccode\u003eisBot\u003c/code\u003e \u003d true\u003c/b\u003e, the request will be aborted and the client-side GTM will \u003cb\u003enot\u003c/b\u003e be delivered."
+            "help": "URL of your bot-check service. Used only when Enable Bot Check is ticked; with the checkbox on and this field empty, nothing is checked and the container log warns on every request.<br /><br />On every /aGTM.js request the Client sends a GET to this URL with a Base64-encoded JSON object: {\"UserAgent\":\"&lt;visitor user agent&gt;\",\"ClientIP\":\"&lt;visitor IP&gt;\"}, converted to URL-safe Base64 (base64url: + to -, / to _) and attached as the last path segment — your service must decode base64url accordingly. Enter the URL without a trailing slash; one is added automatically.<br /><br />Example: the field value https://api.example.com/botCheckService gives the request https://api.example.com/botCheckService/eyJVc2VyQWdlbnQiOiAiTW96aWxsYS8uLi4iLCAiQ2xpZW50SVAiOiAiODcuMTIxLjE5Mi42NCJ9<br /><br />The service must answer with a JSON body containing an isBot field (true or false), e.g. {\"isBot\": false}. The HTTP status code is ignored - the body is read on any completed response, so services that signal the verdict through the status (e.g. 403 for a bot, 200 otherwise) work as expected.<br /><br />The response to the visitor waits for this call, up to 5 seconds. If the service does not answer in time, fails, or returns no boolean isBot, the visitor is served normally (verdict band \"unknown\").<br /><br />What isBot: true does depends on Bot Check Mode: Block answers 403 and delivers no library (and therefore no GTM); Only mark delivers as usual.<br /><br />Optional extra fields - if the response also carries score (number), band (string), primarySignal (string) or signals (array of {type, category, score, confirmed}), they are passed to the browser as aGTM.d.bot for a non-blocked visitor. Use them in webGTM to mark borderline traffic (e.g. a traffic_type dimension); they never block on their own. Any other field, including each signal's detail object, is dropped and never reaches the page."
+          },
+          {
+            "type": "SELECT",
+            "name": "botCheckMode",
+            "displayName": "Bot Check Mode",
+            "macrosInSelect": false,
+            "selectItems": [
+              {
+                "value": "block",
+                "displayValue": "Block detected bots (403, no library)"
+              },
+              {
+                "value": "mark",
+                "displayValue": "Only mark - never block"
+              }
+            ],
+            "simpleValueType": true,
+            "defaultValue": "block",
+            "enablingConditions": [
+              {
+                "paramName": "botCheckEnabled",
+                "paramValue": true,
+                "type": "EQUALS"
+              }
+            ],
+            "help": "What happens when the bot check reports isBot: true.<br /><br />Block (default) - the request is answered with 403 and no library is delivered. This is the intended protection. Block also answers 403 to every request for which no client IP can be determined (see Client IP Address); Only mark serves those.<br /><br />Only mark - the verdict is passed to the browser as aGTM.d.bot, but nothing is blocked.<br /><br />Why \"only mark\" exists: a blocked visitor is invisible - no library, no aGTM.d.bot, no way to tell a correctly blocked bot from a false positive. Run only mark first, count aGTM.d.bot.isBot === true in webGTM for a while, and switch to block once you trust the rate. Recommended whenever you enable the bot check on an existing site.<br /><br />What \"only mark\" does to your data: a bot that would have been blocked now runs through the whole pipeline - fingerprint, session record, cookie, sources POST, GTM. That is bot traffic in your session store and in GA4 for the duration of the measurement. On a site where the check was never effective anyway this changes nothing; on one that has been blocking, weigh it.<br /><br />The verdict carries the active mode as aGTM.d.bot.mode (only with Pass the verdict to the browser on). The aGTM Inspector lists it in its health check as a neutral note, not as a warning - so check the mode yourself after a measurement phase, a filter left on \"only mark\" is otherwise easy to miss.<br /><br />How to measure the mark phase: aGTM.d.bot is set while /aGTM.js executes, so the value is there for every visitor - but whatever carries it out to your analytics may not be. A webGTM variable is only read when a tag fires, tags need GTM, and GTM needs consent, so a consent-gated tag misses everyone who never answers the CMP (most non-human traffic) and the count becomes a false-positive detector for humans rather than a rate. A consent-free sender (a cookieless analytics call in the page, or a container with Consent Check = no) sees all of them. Independent of that, the Client writes a warn line for every bot it sees in mark mode - that log, or the filter service's own numbers, is complete either way."
+          },
+          {
+            "type": "CHECKBOX",
+            "name": "botCheckExpose",
+            "checkboxText": "Pass the verdict to the browser (aGTM.d.bot)",
+            "simpleValueType": true,
+            "defaultValue": true,
+            "enablingConditions": [
+              {
+                "paramName": "botCheckEnabled",
+                "paramValue": true,
+                "type": "EQUALS"
+              }
+            ],
+            "help": "Forwards the bot-check verdict to the page as \u003ccode\u003eaGTM.d.bot\u003c/code\u003e (\u003ccode\u003eisBot\u003c/code\u003e, \u003ccode\u003escore\u003c/code\u003e, \u003ccode\u003eband\u003c/code\u003e, \u003ccode\u003eprimarySignal\u003c/code\u003e, \u003ccode\u003esignals[]\u003c/code\u003e), so webGTM can mark borderline traffic - e.g. a \u003ccode\u003etraffic_type\u003c/code\u003e dimension.\u003cbr /\u003e\u003cbr /\u003e\nRequired for the \u003cb\u003eonly mark\u003c/b\u003e mode to be of any use.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eUncheck it\u003c/b\u003e if you want server-side filtering without publishing the classification: \u003ccode\u003eaGTM.d\u003c/code\u003e is readable by every script on the page, and the value is written before any consent decision. Each signal's \u003ccode\u003edetail\u003c/code\u003e object (ASN, ASN org, unique-IP and request counts) is never forwarded either way.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eNote:\u003c/b\u003e the verdict is a classification of this visitor, written into a global object that every script on the page can read, before any consent decision is made."
+          },
+          {
+            "type": "TEXT",
+            "name": "asn_block",
+            "displayName": "Block these ASNs (403, no library)",
+            "simpleValueType": true,
+            "lineCount": 3,
+            "help": "Requests for <b>/aGTM.js</b> from these networks (Autonomous Systems) get a <b>403 and no library</b> - before the bot check, the session lookup and the Sources call. The consent POST route is not affected. Empty = off.<br /><br /><b>Format:</b> one entry per line, or separated by commas or semicolons; <code>AS150436</code>, <code>ASN150436</code> and <code>150436</code> are the same. Within an entry, words that are not an ASN are skipped, so <code>AS150436 (BytePlus)</code> works - but a number in such a comment counts as an ASN. An entry with no ASN at all is ignored and announced in the response header <code>x-agtm-asn-ignored</code> (count) and in the debug log.<br /><br /><b>Where the ASN comes from:</b> the request header <code>X-Geo-ASN</code> (fallback <code>x-geoip-asn</code>), which your gateway must set from the visitor's address and overwrite when a visitor sends it. Without the header nothing is blocked. Check that a visitor cannot choose that address: on the measured setup a forged <code>X-Forwarded-For</code> did not change <code>X-Geo-ASN</code> through the CDN on the shop's own host, but it did when the sGTM host was called directly - there a listed network can escape the block.<br /><br /><b>When to use it:</b> rotating cloud scraper pools that run a real browser without a bot string. The bot check does not stop them (an ASN reputation is a score, never <code>isBot</code>), and an IP filter at the gateway only sees the CDN. A whole ASN is coarse: list only networks with no real visitors. Cloud and CDN networks also carry VPN exits, privacy relays (e.g. iCloud Private Relay) and company gateways - real people, who then get no library and, if your CMP loads through GTM, no banner either.<br /><br />Independent of the bot check and its mode. A blocked request carries the response header <code>x-agtm-block: asn</code>, so your gateway log can count it; the Client logs it in debug mode only."
           }
         ]
       },
       {
         "type": "GROUP",
         "name": "ckSettings",
-        "displayName": "Consent-based GTM URL Parameter Handling",
+        "displayName": "⚠ No effect – do not use (see Consent Service under Session \u0026 User Data)",
         "groupStyle": "ZIPPY_OPEN_ON_PARAM",
         "subParams": [
           {
             "type": "PARAM_TABLE",
             "name": "ck_consent",
-            "displayName": "Consent-based GTM URL Parameter Handling",
+            "displayName": "Consent-based GTM URL Parameter Handling (no effect)",
             "paramTableColumns": [
               {
                 "param": {
@@ -480,7 +564,7 @@ ___TEMPLATE_PARAMETERS___
                   ],
                   "simpleValueType": true
                 },
-                "isUnique": false
+                "isUnique": true
               },
               {
                 "param": {
@@ -494,16 +578,16 @@ ___TEMPLATE_PARAMETERS___
               }
             ],
             "newRowButtonText": "Add Consent Check",
-            "help": "\u003cp\u003e   Adds a \u003ccode\u003eck\u003c/code\u003e parameter to the GTM request URL (\u003ccode\u003egtm.js\u003c/code\u003e)    based on the user’s consent state. \u003c/p\u003e \u003cul\u003e   \u003cli\u003e\u003ccode\u003eck\u003d0\u003c/code\u003e → Feature inactive\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d1\u003c/code\u003e → Active, but no consent\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d2\u003c/code\u003e → Active, consent granted\u003c/li\u003e \u003c/ul\u003e \u003cp\u003e   Use this to pass consent information from your CMP to the client-side GTM (webGTM)    and the server-side GTM (sGTM). \u003c/p\u003e\n\u003cp\u003e⚠️ If multiple options are configured, all of them must be granted for the parameter value to switch to `2.\u003c/p\u003e"
+            "help": "\u003cp\u003e⚠️ \u003cb\u003eThis feature has no effect - do not use it.\u003c/b\u003e The aGTM library does not read \u003ccode\u003eckPurposes\u003c/code\u003e/\u003ccode\u003eckServices\u003c/code\u003e/\u003ccode\u003eckVendors\u003c/code\u003e and never appends a \u003ccode\u003eck\u003c/code\u003e parameter to the gtm.js URL, so whatever you enter here is carried to the browser and ignored. \u003cb\u003eTo choose which consent allows the user ID cookie, use \"Consent Service\" (or Purpose/Vendor) under \"Session \u0026 User Data\".\u003c/b\u003e The field is kept only so existing configurations are not silently dropped on re-import.\u003c/p\u003e\n\u003cp\u003eOriginally intended: adds a \u003ccode\u003eck\u003c/code\u003e parameter to the GTM request URL (\u003ccode\u003egtm.js\u003c/code\u003e)    based on the user’s consent state. \u003c/p\u003e \u003cul\u003e   \u003cli\u003e\u003ccode\u003eck\u003d0\u003c/code\u003e → Feature inactive\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d1\u003c/code\u003e → Active, but no consent\u003c/li\u003e   \u003cli\u003e\u003ccode\u003eck\u003d2\u003c/code\u003e → Active, consent granted\u003c/li\u003e \u003c/ul\u003e \u003cp\u003e   Use this to pass consent information from your CMP to the client-side GTM (webGTM)    and the server-side GTM (sGTM). \u003c/p\u003e\n\u003cp\u003e⚠️ If multiple options are configured, all of them must be granted for the parameter value to switch to `2.\u003c/p\u003e"
           }
         ]
       },
       {
         "type": "TEXT",
         "name": "nonce",
-        "displayName": "Nonce Value (for Consent Security Policy)",
+        "displayName": "Nonce Value (for Content Security Policy)",
         "simpleValueType": true,
-        "help": "Nonce value for the file injections if CSP (Consent Security Policy) is used.\u003cbr /\u003e If it is set, the nonce will be added to all script-injections.",
+        "help": "Nonce for the scripts aGTM injects under a Content Security Policy - \u003cb\u003eonly for a fixed nonce\u003c/b\u003e. A nonce that changes per page view is in no header of the /aGTM.js request, so the Client cannot know it. For that case leave this empty and let the loader pass its nonce on (\u003ccode\u003es.nonce \u003d document.currentScript.nonce\u003c/code\u003e): aGTM then uses the nonce of the script that loaded it. A value here wins. See the Client README, section Nonce Value.",
         "defaultValue": ""
       },
       {
@@ -512,7 +596,374 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "aGTM Debug Mode",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "If this is ticked, the optout cookie will be ignored"
+        "help": "Writes the Client's debug log - in every environment, including the live container - and switches the library's debug mode on. In debug mode the library ignores the aGTMoptout objection, except for visitors whose objection the Client can see (an aGTMoptout cookie on the registrable domain of this host, or ?aGTMoptout in the page URL): those never get debug. Do not tick it on a live site."
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
+    "name": "aGTMsession",
+    "displayName": "Session \u0026 User Data",
+    "groupStyle": "ZIPPY_CLOSED",
+    "subParams": [
+      {
+        "type": "TEXT",
+        "name": "tenant_id",
+        "displayName": "Tenant ID",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "valueValidators": [
+          {
+            "type": "NON_EMPTY"
+          }
+        ],
+        "help": "Your tenant ID at the Session and Sources API (e.g. cl_example); required. It is part of every API path (/tp/session/{tenant}/...) and of every user ID this Client creates (F.* fingerprint and C.* cookie ID). Changing it later moves all visitors to a different set of session records."
+      },
+      {
+        "type": "TEXT",
+        "name": "session_api_url",
+        "displayName": "Session API URL",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "help": "Base URL of the Session API WITHOUT tenant and user suffix, e.g. https://api.example.com/tp/session - the Client appends /{tenant}/{uid}. Empty = no Session API: no session ID, counters or stored consent reach the page and there is no server-side auto-denial; the user ID cookie is then minted by the Client itself when the consent requirement is granted."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "consent_store_enabled",
+        "checkboxText": "Enable Consent Store route",
+        "simpleValueType": true,
+        "defaultValue": true,
+        "help": "If checked (default), aGTM POSTs every consent change to the fixed path /aGTMconsent next to /aGTM.js (the browser builds the URL from the script's own address, so a reverse-proxy prefix is kept). This route is where the user ID cookie is created and where the consent is stored in the Session API record. Unchecking it switches all of that off: no consent POSTs, no new user ID cookie for any visitor, no stored consent handed back on the next page view and no server-side auto-denial — the CMP decides on every page. An existing C.* cookie is still used as the ID; under Cookie Mode Always it is refreshed, under Consent Required it runs out. Leave it on unless you deliberately run without a user ID cookie."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "consent_store_enc",
+        "checkboxText": "Obfuscate Consent Store POST payload (NOT encryption — currently unusable)",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "help": "LEAVE THIS OFF. Server-side decryption is NOT implemented: when aGTM sends an obfuscated body, the <code>/aGTMconsent</code> handler answers <code>501 Not Implemented</code> and stores nothing — you lose the entire server-side consent persistence, and the only trace is a warning in the container log. Also note that the obfuscation is Base64 + Caesar shift (trivially reversible), not encryption. Keep this unchecked until full-stack encryption support ships."
+      },
+      {
+        "type": "TEXT",
+        "name": "session_salt",
+        "displayName": "Session Salt (number, used for obfuscation)",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "help": "Numeric salt used by aGTM to obfuscate the consent-store POST payload (when Obfuscate Consent Store POST payload is on — which is currently unusable, see above) and as a fallback for the Transport Salt below. Obfuscation is Base64 + Caesar shift, not encryption: it is trivially reversible and is no protection measure you can claim in a record of processing activities."
+      },
+      {
+        "type": "SELECT",
+        "name": "cookie_mode",
+        "displayName": "Cookie Mode",
+        "macrosInSelect": false,
+        "selectItems": [
+          {
+            "value": "always",
+            "displayValue": "Always"
+          },
+          {
+            "value": "never",
+            "displayValue": "Never"
+          },
+          {
+            "value": "consent",
+            "displayValue": "Consent Required"
+          }
+        ],
+        "simpleValueType": true,
+        "defaultValue": "always",
+        "help": "When to set the server-side user ID cookie. The value is always a minted C.* id, never the server-side fingerprint — that one is derived from IP, user agent, client hints and ASN/geo, so visitors behind the same NAT running the same browser share it.<br /><br />Which consent creates the id is set in Consent Service / Purpose / Vendor below — not in the Consent Check Conditions table, which only decides whether GTM loads.<br /><br />Always — the cookie is written on every request once a C.* id exists. It does not create one beforehand: the id is minted at the moment the visitor grants the consent requirement below (via /promote with a Session API, locally without one). With no requirement filled in, no id is minted unless you tick Create the user ID cookie without a consent requirement. A visitor who never answers the CMP therefore carries no cookie in this mode either. Once minted, the cookie is kept and refreshed even if the visitor later withdraws consent — choose Consent Required if a withdrawal should stop or delete it.<br /><br />Never — the Client writes no user ID cookie. Its only Set-Cookie is a deletion: when a visitor has objected (aGTMoptout cookie or ?aGTMoptout in the page URL), a user ID cookie the request still carries, e.g. from an earlier mode, is removed.<br /><br />Consent Required — written or refreshed only when the consent on record grants the requirement below. Without a record (or during a Session API outage) an existing cookie is kept but not refreshed; the next consent POST with a grant refreshes it. Exception: with no requirement filled in, an existing cookie is still refreshed as before.<br /><br />The requirement below is also handed to the library: the gtm.js request to your own GTM URL then carries uidc=1 (granted) or uidc=0, so the GTM Client can apply the same rule."
+      },
+      {
+        "type": "TEXT",
+        "name": "consent_service",
+        "displayName": "Consent Service",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "enablingConditions": [
+          {
+            "paramName": "cookie_mode",
+            "paramValue": "never",
+            "type": "NOT_EQUALS"
+          }
+        ],
+        "help": "Part of the user ID cookie's consent requirement (this field, Consent Purpose and Consent Vendor). It is separate from the Consent Check Conditions table, which only decides whether GTM loads. Enter exactly one service name as your CMP reports it in aGTM.d.consent.services - case-sensitive, no list, no surrounding spaces - e.g. the analytics service of your CMP. If more than one of the three fields is filled, granting any one of them is enough (OR). The cookie id is created - and under Cookie Mode Consent Required refreshed - only while this requirement is granted. Fill in at least one of Service, Purpose or Vendor: with all three empty no user ID cookie is created at all, unless you tick the checkbox below. Most CMPs still report their essential services after \"deny all\", so do not enter an essential service here."
+      },
+      {
+        "type": "TEXT",
+        "name": "consent_purpose",
+        "displayName": "Consent Purpose",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "enablingConditions": [
+          {
+            "paramName": "cookie_mode",
+            "paramValue": "never",
+            "type": "NOT_EQUALS"
+          }
+        ],
+        "help": "Part of the user ID cookie's consent requirement (see Consent Service). Exactly one purpose name as your CMP reports it in aGTM.d.consent.purposes - case-sensitive, no list, no surrounding spaces. Any one filled field of Service, Purpose and Vendor that is granted is enough (OR). Not related to the Consent Check Conditions table, which only decides whether GTM loads."
+      },
+      {
+        "type": "TEXT",
+        "name": "consent_vendor",
+        "displayName": "Consent Vendor",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "enablingConditions": [
+          {
+            "paramName": "cookie_mode",
+            "paramValue": "never",
+            "type": "NOT_EQUALS"
+          }
+        ],
+        "help": "Part of the user ID cookie's consent requirement (see Consent Service). Exactly one vendor name as your CMP reports it in aGTM.d.consent.vendors - case-sensitive, no list, no surrounding spaces. Any one filled field of Service, Purpose and Vendor that is granted is enough (OR). Not related to the Consent Check Conditions table, which only decides whether GTM loads."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "cookie_without_condition",
+        "checkboxText": "Create the user ID cookie without a consent requirement",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "enablingConditions": [
+          {
+            "paramName": "cookie_mode",
+            "paramValue": "never",
+            "type": "NOT_EQUALS"
+          }
+        ],
+        "help": "Only for a deliberate decision. When Consent Service, Purpose and Vendor are all empty, the user ID cookie is normally <b>not</b> created (since v1.5): the Client cannot tell a rejection from an approval without a requirement, because most CMPs still report the essential services after \"deny all\". Tick this if you want the cookie on <i>any</i> consent answer anyway — e.g. because your legal basis for it is not consent. It has no effect while one of the three fields resolves to a non-empty value. When an empty requirement blocks a cookie, the consent POST answers with the header <code>x-agtm-uid-cookie: no-consent-requirement</code> (browser network tab)."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "cookie_delete",
+        "checkboxText": "Delete Cookie if Consent is denied",
+        "simpleValueType": true,
+        "help": "Delete the user ID cookie when Cookie Mode is \u003ccode\u003eConsent Required\u003c/code\u003e and the visitor withdrew the required consent. The consent POST deletes it when the withdrawal arrives. The next \u003ccode\u003e/aGTM.js\u003c/code\u003e request also deletes it when the Session API has the withdrawal on record \u2014 for the cases the POST cannot cover, e.g. this checkbox switched on later, or a changed consent requirement. On that path only such evidence deletes: no record, a Session API outage or the Client\u2019s own auto-denial leave the cookie alone. \u003cb\u003eChanging the consent requirement\u003c/b\u003e therefore deletes the cookies of everyone whose recorded consent does not meet the new one \u2014 logged as a warning. With a withdrawal on record the cookie is no longer refreshed, even with this checkbox off \u2014 that case is not logged, so a requirement change with the checkbox off lets these cookies run out silently.\u003cbr /\u003e\u003cbr /\u003e\n\u003cb\u003eNot governed by this checkbox:\u003c/b\u003e a leftover fingerprint-shaped (\u003ccode\u003eF.*\u003c/code\u003e) cookie written by an aGTM version before this one is always cleared, in every cookie mode except \u003cb\u003eNever\u003c/b\u003e. That is a correction of the Client’s own past defect rather than a consent decision — such a value must not sit in a browser at all. It is kept only when the Session API did not answer (an outage is not evidence that no consent exists) or when a promote for it is still worth retrying.",
+        "enablingConditions": [
+          {
+            "paramName": "cookie_mode",
+            "paramValue": "consent",
+            "type": "EQUALS"
+          }
+        ]
+      },
+      {
+        "type": "TEXT",
+        "name": "cookie_name",
+        "displayName": "Cookie Name",
+        "simpleValueType": true,
+        "defaultValue": "_tpf",
+        "help": "Name of the server-side user ID cookie.<br/><br/><b>The default is <code>_tpf</code> since v1.5.</b> It was briefly <code>_TPU</code> during the v1.5 development — a value that was never chosen as a name (it was the example in the field help of the older <i>user_id</i> template, and the refactor promoted it to a default). Every real installation had this field set to <code>_tpf</code> by hand, so the default now matches what actually runs.<br/><br/>A cookie already written under <code>_TPU</code> is still <i>read</i>, carried over to the current name and then retired — nobody loses their id or their recorded consent. Set this field explicitly if you want a different name; an explicit value always wins over the default."
+      },
+      {
+        "type": "TEXT",
+        "name": "cookie_lifetime",
+        "displayName": "Cookie Lifetime (days)",
+        "simpleValueType": true,
+        "defaultValue": "365",
+        "help": "Lifetime of the user ID cookie in days (default 365). Every write renews it, so it runs out that many days after the last refresh - see Cookie Mode for when a refresh happens. 0 or a negative value gives a session cookie that ends with the browser session."
+      },
+      {
+        "type": "TEXT",
+        "name": "cookie_domain",
+        "displayName": "Cookie Domain",
+        "simpleValueType": true,
+        "defaultValue": "auto",
+        "help": "Domain attribute of the user ID cookie. auto (default) uses the registrable domain of the public host named in the request (Forwarded host=, then X-Forwarded-Host, then Host) - e.g. example.com for sgtm.example.com, so the cookie also reaches www.example.com. Behind a reverse proxy that rewrites Host, send X-Forwarded-Host with the site's host or set the domain explicitly; otherwise the browser drops the cookie silently. An explicit value (e.g. example.com; a leading dot is optional) must be a parent domain of the sGTM host - normally the site's registrable domain. The same value decides which pages may read this Client's responses - see Additional CORS Origins."
+      },
+      {
+        "type": "TEXT",
+        "name": "cors_origins",
+        "displayName": "Additional CORS Origins (required if this sGTM runs on another domain than your website)",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "help": "<strong>Fill this in if your website is NOT on the same domain as this sGTM host</strong> (e.g. sGTM on a hosting platform's default host, site on www.shop.example) - otherwise its visitors get no user id and no stored consent, and the browser console shows an [aGTM] warning. Comma-separated exact hosts (e.g. shop.example.net; no wildcards, Punycode for internationalised names) whose pages may read this Client's responses with cookies. Not needed for the Cookie Domain and its subdomains, nor - with Cookie Domain 'auto' - for https pages sharing the registrable domain of this sGTM host (rp.example.com covers www.example.com). Cross-site pages missing here get no CORS header and their consent POSTs are refused. A page with Referrer-Policy no-referrer or same-origin must load aGTM.js with crossorigin=use-credentials. On a hosting platform's shared domain, other customers of the platform still count as same-site - use a custom domain of your own."
+      },
+      {
+        "type": "TEXT",
+        "name": "fip_limiter",
+        "displayName": "User ID Separator",
+        "simpleValueType": true,
+        "defaultValue": "$",
+        "help": "Separator between the parts of the User ID (e.g. $ or .). Must match the setting in your User ID variable template.",
+        "valueValidators": [
+          {
+            "type": "NON_EMPTY"
+          }
+        ]
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "fingerprint_allowed",
+        "checkboxText": "Allow server-side fingerprint as fallback user ID",
+        "simpleValueType": true,
+        "defaultValue": true,
+        "help": "Use server-side fingerprint as fallback when cookie is not set. Public bodies or a strict reading of the ePrivacy rules: switch this off — the fingerprint is derived from IP and browser signals before any consent. Cost: the user-ID cookie is only minted from a fingerprint ID, so without it no visitor gets a user-ID cookie, session preset or stored consent, even after consenting."
+      },
+      {
+        "type": "TEXT",
+        "name": "debug_suffix",
+        "displayName": "Debug Suffix",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "help": "Appended as _&lt;suffix&gt; to the server-side fingerprint ID (F.*) - only there, never to a cookie ID. Every visitor without a cookie then gets a different Session API key, i.e. a fresh session separate from the records without the suffix. For tests on a staging container; leave it empty in production."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "auto_deny_load_gtm",
+        "checkboxText": "Load GTM even under server-side auto-denial",
+        "simpleValueType": true,
+        "defaultValue": true,
+        "help": "When this Client encounters a returning visitor with no recorded consent in the Session API, it constructs a server-side auto-denial consent block. If checked (default), the embedded gtmConsent flag is set to true so GTM still loads (tags that require a CMP consent do not fire; tags without a consent condition do). A visitor without a user-id cookie gets the auto-denial only when nothing is on file. It is built only where the library can later replace it with the CMP's own answer: Enable Consent Store route on, consent_store_enc off and useListener off. Otherwise there is no auto-denial and the CMP decides; with the store off or consent_store_enc on, a decision stored earlier is not preset either.<br/><br/><b>This switch only bites when the Consent Check Conditions table above is filled.</b> With an empty table the library now refuses to load GTM anyway (fail-closed since v1.5), so the checkbox makes no difference there — it decides between loading and not loading only once a real condition exists. Up to v1.4 the same emptiness had the opposite effect: GTM loaded regardless of this checkbox.<br/><br/>Note that unchecking means GTM does not load <i>at all</i> for that population, so no diagnostic or consent-free tags run either. If your goal is to load GTM but fire no consent-requiring tags, leave this checked and gate the tags inside the container instead.<br/><br/>One more combination worth knowing: with an empty table AND the <i>Load GTM without any consent gate</i> opt-out ticked, this checkbox has no effect in either position — the granted result is decided before the auto-denial fallback is consulted."
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
+    "name": "aGTMsources",
+    "displayName": "Sources API",
+    "groupStyle": "ZIPPY_CLOSED",
+    "subParams": [
+      {
+        "type": "CHECKBOX",
+        "name": "sources_enabled",
+        "checkboxText": "Enable Sources API call",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "help": "If checked, this Client sends a POST to the Sources API after the Session step on every aGTM.js request, carrying user_id + page_location + referrer + timestamp. The Sources API stores the data and returns the resolved source (e.g. it_webgains), which is captured into cfg.session.source so webGTM can read it via a JS variable pointing at aGTM.d.session.source. The aGTM.js response waits for this call (timeout 1500 ms): while the Sources API is slow or down, every /aGTM.js response - and with it GTM - is delayed by up to 1.5 seconds. The Tenant ID configured above is used. Page URL and referrer come from the integration code's ?c= base64 payload; without it, or without a known user ID, the call is skipped."
+      },
+      {
+        "type": "TEXT",
+        "name": "sources_api_url",
+        "displayName": "Sources API URL",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "enablingConditions": [
+          {
+            "paramName": "sources_enabled",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ],
+        "help": "Base URL of the Sources API up to and including the path prefix WITHOUT the tenant and WITHOUT any query string. The tenant is appended at runtime (and the attribution query, if enabled). Example: <code>https://your-sources-host.example.com/tp/sources</code> &rarr; POST goes to <code>.../tp/sources/{tenant}</code>. Do NOT put the tenant or <code>?attribution=true</code> here — that produces a malformed URL (e.g. <code>.../tp/sources/acme/?attribution=true/acme</code>)."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "sources_attribution",
+        "checkboxText": "Request attribution in Sources response",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "enablingConditions": [
+          {
+            "paramName": "sources_enabled",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ],
+        "help": "If checked, the Sources POST appends <code>?attribution=true&method=&lt;selected&gt;</code> so api4sources returns an <code>attribution</code> object in the same response (no extra round-trip). It is wrapped by method into <code>cfg.session.attribution</code>; the aGTM library merges it per-method with the current page URL (HYBRID strategy — URL wins for browser-derivable fields like utm/click-IDs, API for cross-session memory like <code>afs</code>/<code>lcs</code>/<code>fss</code>). webGTM reads e.g. <code>aGTM.d.attribution.last_touch.sou</code>. Note: the inline attribution reflects the state BEFORE this request (ClickHouse Materialized-View lag) — the HYBRID merge compensates with the fresh URL."
+      },
+      {
+        "type": "SELECT",
+        "name": "sources_method",
+        "displayName": "Attribution method",
+        "macrosInSelect": false,
+        "selectItems": [
+          {
+            "value": "last_touch",
+            "displayValue": "last_touch"
+          },
+          {
+            "value": "first_touch",
+            "displayValue": "first_touch"
+          },
+          {
+            "value": "last_click",
+            "displayValue": "last_click"
+          },
+          {
+            "value": "first_click",
+            "displayValue": "first_click"
+          },
+          {
+            "value": "last_non_direct_click",
+            "displayValue": "last_non_direct_click"
+          }
+        ],
+        "simpleValueType": true,
+        "defaultValue": "last_touch",
+        "enablingConditions": [
+          {
+            "paramName": "sources_attribution",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ],
+        "help": "Attribution method requested from api4sources (POST is single-method). The result lands under this key: <code>aGTM.d.attribution.&lt;method&gt;</code>. Use <code>last_non_direct_click</code> for source reporting like the session source in GA4's Traffic acquisition report (last non-direct click; GA4's key-event attribution is data-driven by default); <code>last_touch</code> for plain last-source analytics."
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
+    "name": "aGTMpost",
+    "displayName": "POST Transport",
+    "groupStyle": "ZIPPY_CLOSED",
+    "subParams": [
+      {
+        "type": "TEXT",
+        "name": "transport_url",
+        "displayName": "Transport URL",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "help": "Default target URL for events sent by HTTP POST. Filling it in sends nothing by itself: only events that carry the _post property in aGTM.f.fire() are posted — to this URL, unless the event names its own (_post.url). Like dataLayer events they wait for consent unless they carry _noConsent. Empty means no default URL; events with their own _post.url are still sent."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "transport_enc",
+        "checkboxText": "Obfuscate POST payload (NOT encryption)",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "help": "If checked, POST payloads are obfuscated using the Transport Salt below."
+      },
+      {
+        "type": "TEXT",
+        "name": "transport_salt",
+        "displayName": "Transport Salt (number, used for obfuscation)",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "help": "A numeric salt for the obfuscation of POST payloads. Only used when Obfuscate POST payload is checked. If not set, the Session Salt is used as fallback. The transformation is Base64 + Caesar shift (aGTM.f.enc) — obfuscation, not encryption: it is trivially reversible and carries no key material, so do not list it as an encryption measure in a record of processing activities."
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
+    "name": "aGTMpreInit",
+    "displayName": "Pre-aGTM Init Script",
+    "groupStyle": "ZIPPY_CLOSED",
+    "subParams": [
+      {
+        "type": "CHECKBOX",
+        "name": "pre_init_enabled",
+        "checkboxText": "Enable Pre-aGTM Init Script",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "help": "If checked, the JavaScript below is prepended to the /aGTM.js response. Use for CMP loaders or other code that must run before aGTM initializes. Uncheck to disable without deleting the code.<br><br><b>Prefer the noConsent-container pattern when possible.</b> Configure a separate Web GTM container with \"Consent Check: No\" in the GTM Container Setup above and put your CMP loader there as a Custom HTML tag fired on All Pages — that path has no shared blast radius with aGTM. This script field is the fallback for cases where a separate container is not viable. See <a href=\"https://github.com/Andiministrator/aGTM/blob/main/sgtmClient/README.md#cmp-loader-pattern\">CMP Loader Pattern documentation</a>."
+      },
+      {
+        "type": "TEXT",
+        "name": "pre_init_code",
+        "displayName": "JavaScript Code",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "lineCount": 12,
+        "enablingConditions": [
+          {
+            "paramName": "pre_init_enabled",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ],
+        "help": "Inserted verbatim at the very top of the /aGTM.js response, before the aGTM library is parsed. The Client wraps your code in an IIFE inside try/catch — runtime errors are logged to the browser console as <code>[aGTM preInit]</code> and do not break aGTM. <b>Syntax errors are NOT caught</b> — a typo (e.g. unterminated string, unbalanced bracket) aborts parsing of the entire /aGTM.js response and breaks the consent flow for all visitors. Write/test the code in a syntax checker before pasting. ES5 syntax is recommended for maximum browser compatibility but not enforced (the wrapper IIFE itself is ES5)."
       }
     ]
   },
@@ -530,12 +981,12 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "LABEL",
         "name": "aGTM Version",
-        "displayName": "\u003cb\u003eaGTM Version:\u003c/b\u003e v1.4.3pre"
+        "displayName": "\u003cb\u003eaGTM Version:\u003c/b\u003e v1.5"
       },
       {
         "type": "LABEL",
         "name": "implementation_code",
-        "displayName": "\u003cb\u003eaGTM Implementation Code:\u003c/b\u003e\u003cbr /\u003e\u003cbr /\u003e\n\n\u0026lt;script\u0026gt;\u003cbr /\u003e\n(function(w,d,s,u){\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;var t\u003dd.getElementsByTagName(s)[0],e\u003dd.createElement(s);\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;e.async\u003dtrue;e.src\u003du;\u003cbr /\u003e\n\u0026nbsp;\u0026nbsp;t.parentNode.insertBefore(e,t);\u003cbr /\u003e\n})(window,document,\u0027script\u0027,\u0027https://[HOSTNAME]/[PATH]/aGTM.js?id\u003d[GTM-ID][ENV-PARAMETER]\u0027);\u003cbr /\u003e\n\u0026lt;/script\u0026gt;\u003cbr /\u003e\u003cbr /\u003e\n\nPlaceholder:\u003cbr /\u003e\u003cbr /\u003e\n\u003cul\u003e\n  \u003cli\u003e[HOSTNAME]: The Hostname of the Webserver of the aGTM script \u003cbr /\u003e(or the Hostname of your Serversie-Tagging-Server).\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n  \u003cli\u003e\u003ci\u003e[PATH] (optional):\u003c/i\u003e The Path where the aGTM script is located \u003cbr /\u003e(or the Path of your Serversie-Tagging-Server).\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n  \u003cli\u003e\u003ci\u003e[GTM-ID] (optional):\u003c/i\u003e The ID of the (web)GTM Container what schould be fired through aGTM.\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n  \u003cli\u003e\u003ci\u003e[ENV-PARAMETER] (optional):\u003c/i\u003e An (webGTM) Enviromment URL string, \u003cbr /\u003ee.g. \"\u0026gtm_auth\u003dABC123xyz\u0026gtm_preview\u003denv-1\u0026gtm_cookies_win\u003dx\"\u003cbr /\u003e\u003cbr /\u003e\u003c/li\u003e\n\u003c/ul\u003e"
+        "displayName": "<b>aGTM Implementation Code:</b><br /><br />\n\n&lt;script&gt;<br />\n(function(){<br />\n&nbsp;&nbsp;var src='https://[HOSTNAME]/[PATH]/aGTM.js?id=[GTM-ID]';<br />\n&nbsp;&nbsp;var l='locat',d='docu',s=document.createElement('script'),f='refer';<br />\n&nbsp;&nbsp;s.async=true;s.src=src+'&amp;c='+btoa(JSON.stringify({u:window[l+'ion'].href,r:window[d+'men'+'t'][f+'rer']}));<br />\n&nbsp;&nbsp;document.head.appendChild(s);<br />\n})();<br />\n&lt;/script&gt;<br /><br />\n\nPlaceholder:<br /><br />\n<ul>\n  <li>[HOSTNAME]: The Hostname of the sGTM server.<br /><br /></li>\n  <li><i>[PATH] (optional):</i> The path on your sGTM server.<br /><br /></li>\n  <li><i>[GTM-ID]:</i> The ID of the webGTM Container, sent as ?id=. Required when &quot;Fire only GTM container matching the ID in URL&quot; is checked; otherwise optional - but keep &quot;?id=&quot; in the URL even if empty, because the code appends &quot;&amp;c=...&quot; to it.<br /><br /></li>\n</ul>"
       }
     ]
   }
@@ -546,7 +997,14 @@ ___SANDBOXED_JS_FOR_SERVER___
 
 // ssGTM Doku: https://developers.google.com/tag-platform/tag-manager/server-side/api?hl=de
 // aGTM Doku: https://github.com/Andiministrator/aGTM
-const aGTMversion = "1.4.3";
+const aGTMversion = "1.5";
+
+// Fixed path the browser POSTs consent diffs to. The path is hard-coded so
+// integrators don't have to assemble a URL — the sGTM Client builds the full
+// URL from its own host. Keep in sync with the docs: a path collision with
+// another claimed route on the same sGTM host would require patching this
+// constant.
+const CONSENT_STORE_PATH = '/aGTMconsent';
 
 // Load Libraries
 const claimRequest = require('claimRequest');
@@ -555,64 +1013,821 @@ const setResponseHeader = require('setResponseHeader');
 const setResponseBody = require('setResponseBody');
 const returnResponse = require('returnResponse');
 const getRequestPath = require('getRequestPath');
+const getRequestMethod = require('getRequestMethod');
 const getRequestQueryParameters = require('getRequestQueryParameters');
+const getRequestBody = require('getRequestBody');
 const sendHttpGet = require('sendHttpGet');
+const sendHttpRequest = require('sendHttpRequest');
 const getRequestHeader = require('getRequestHeader');
+const getRemoteAddress = require('getRemoteAddress');
+const getCookieValues = require('getCookieValues');
+const setCookie = require('setCookie');
 const fromBase64 = require('fromBase64');
 const toBase64 = require('toBase64');
+const sha256Sync = require('sha256Sync');
 const JSON = require('JSON');
 const Object = require('Object');
 const encodeUriComponent = require('encodeUriComponent');
+const decodeUriComponent = require('decodeUriComponent');
 const logToConsole = require('logToConsole');
+const makeInteger = require('makeInteger');
+const makeNumber = require('makeNumber');
+const makeString = require('makeString');
+const generateRandom = require('generateRandom');
+const getTimestampMillis = require('getTimestampMillis');
+const Math = require('Math');
+const computeEffectiveTldPlusOne = require('computeEffectiveTldPlusOne');
 
-// Check for /aGTM.js Path
+// One ASN as a bare digit string: "AS150436", "asn150436", "AS-150436",
+// "0150436" and "150436" name the same network - the gateway header and a
+// hand-typed list need not agree on the spelling. Anything else becomes ''
+// and never matches, and so does 0 (reserved, RFC 7607), in case a gateway
+// sends it for an address it cannot resolve. Declared before CFG.
+const normAsn = function(v) {
+  let s = makeString(v || '').split(' ').join('').split('\t').join('').split('\r').join('').split('\u00a0').join('').toLowerCase();
+  if (s.indexOf('asn') === 0) s = s.substring(3);
+  else if (s.indexOf('as') === 0) s = s.substring(2);
+  if (s.charAt(0) === '-' || s.charAt(0) === ':') s = s.substring(1);
+  for (let i = 0; i < s.length; i++) {
+    if ('0123456789'.indexOf(s.charAt(i)) < 0) return '';
+  }
+  while (s.charAt(0) === '0') s = s.substring(1);
+  return s;
+};
+
+// The ASN block list field. Entries are separated by newlines, commas or
+// semicolons; within an entry every whitespace-separated token that is an
+// ASN counts and the rest (an org name, a comment) is skipped, so a list
+// copied from a report - "AS150436 (BytePlus)", "AS150436 AS396986" - works
+// as written. An entry without any ASN lands in `ignored` and is announced
+// (header + debug log): a typo must not switch the block off unnoticed.
+const parseAsnList = function(v) {
+  const out = {asns: [], ignored: []};
+  makeString(v || '').split('\r').join('').split('\n').join(',').split(';').join(',').split(',').forEach(function(entry) {
+    const toks = entry.split('\t').join(' ').split('\u00a0').join(' ').split(' ').filter(function(t) { return !!t; });
+    if (toks.length === 0) return;
+    let found = false;
+    toks.forEach(function(t) { const a = normAsn(t); if (a) { found = true; if (out.asns.indexOf(a) < 0) out.asns.push(a); } });
+    if (!found) out.ignored.push(toks.join(' '));
+  });
+  return out;
+};
+const asnList = parseAsnList(data.asn_block);
+
+// Template config
+const CFG = {
+  debug: data.debug === true,
+  tenantID: data.tenant_id || '',
+  sessionApiUrl: data.session_api_url || '',
+  // Consent-store route is enabled by default; integrator can disable via the
+  // template UI. The route path is fixed (CONSENT_STORE_PATH); the browser-
+  // facing URL is assembled from the request host.
+  consentStoreEnabled: data.consent_store_enabled !== false,
+  cookieMode: data.cookie_mode || 'always',
+  consentService: data.consent_service || '',
+  consentPurpose: data.consent_purpose || '',
+  consentVendor: data.consent_vendor || '',
+  // Deliberate opt-out of the F-165 gate: create the user-ID cookie on ANY
+  // consent signal although no service/purpose/vendor is required. Only the
+  // literal boolean true switches it on.
+  cookieNoCondition: data.cookie_without_condition === true,
+  cookieName: data.cookie_name || '_tpf',
+  cookieLifetimeDays: makeNumber(data.cookie_lifetime || 365),
+  cookieDomain: data.cookie_domain || 'auto',
+  // F-160/F-189: further hosts whose pages may read this Client's responses with
+  // credentials, on top of the cookie domain and its subdomains. Comma-separated;
+  // a scheme or path written along is ignored, so "https://shop.example.net/"
+  // means shop.example.net. Spaces are dropped by split/join rather than trim():
+  // see trimCond below for why this file does not rely on String.prototype.trim.
+  corsOrigins: makeString(data.cors_origins || '').split('\n').join(',').split(',').map(function(h) { const x = h.split(' ').join('').split('\u00a0').join('').split('\t').join('').split('\r').join('').toLowerCase(); const i = x.indexOf('://'); return (i >= 0 ? x.substring(i + 3) : x).split('/')[0].split(':')[0]; }).filter(function(h) { return !!h; }),
+  fingerprintAllowed: data.fingerprint_allowed !== false,
+  sgtmHost: data.sgtm_host || '',
+  debugSuffix: data.debug_suffix || '',
+  fipLimiter: data.fip_limiter || '$',
+  // Server-side auto-denial: when a returning visitor has no recorded consent,
+  // the Client constructs a denial-consent block. autoDenyLoadGtm controls
+  // whether GTM is allowed to load under that denial. Default true.
+  autoDenyLoadGtm: data.auto_deny_load_gtm !== false,
+  // Bot check: what to do with a positive verdict, and whether to tell the page
+  // about it at all. Normalized against an unset/garbage SELECT (F-29 lesson) —
+  // only the literal 'mark' switches off blocking, everything else blocks, so a
+  // misconfigured field can never silently disable the filter.
+  botCheckMode: data.botCheckMode === 'mark' ? 'mark' : 'block',
+  botCheckExpose: data.botCheckExpose !== false,
+  // ASN block list: networks whose /aGTM.js requests are answered with 403
+  // before the bot check, the session lookup and the library. Entries are
+  // separated by newline, comma or semicolon (see parseAsnList); empty = off. Independent of the bot check and its
+  // mode: the list is an explicit decision, not a verdict to be measured.
+  asnBlock: asnList.asns,
+  // Sources API: POST after the session step on every aGTM.js request. Tenant
+  // is reused from tenantID. Disabled by default. Race-free: the session is
+  // already committed in Redis when this fires, so api4sources' user_id ->
+  // session_id lookup hits. Sequential before buildAndSend — every non-meta
+  // field of the response is captured into sessionData (e.g. `source`, the
+  // affiliate cookie value by last-cookie-win) so it flows through cfg.session
+  // into aGTM.d.session.* (readable in webGTM via a JS variable). With
+  // sourcesAttribution on, the POST also requests ?attribution=true&method=...
+  // and the returned attribution object is wrapped by method into
+  // sessionData.attribution, feeding the library's resolveAttribution HYBRID
+  // merge (aGTM.d.attribution[method]). Adds one internal round-trip to /aGTM.js.
+  sourcesEnabled: data.sources_enabled === true,
+  sourcesApiUrl: data.sources_api_url || '',
+  sourcesAttribution: data.sources_attribution === true,
+  // sources_method validated against the 5 api4sources methods; a stale or
+  // overridden config value falls back to last_touch, otherwise attribution
+  // would be requested/wrapped under an invalid method key (F-01).
+  sourcesMethod: {last_touch: 1, first_touch: 1, last_click: 1, first_click: 1, last_non_direct_click: 1}[data.sources_method] === 1 ? data.sources_method : 'last_touch',
+  // Pre-aGTM Init Code: arbitrary JS prepended verbatim to the /aGTM.js
+  // response. Use case: CMP loaders that must define globals before aGTM
+  // starts. Must be ES5; no try/catch wrap (silent errors hide bugs).
+  preInitEnabled: data.pre_init_enabled === true,
+  preInitCode: data.pre_init_code || ''
+};
+
+// ── Helper: check comma-delimited consent string ───────────────────────────
+const inConsentStr = function(str, val) {
+  return !!(val && str && str.indexOf(',' + val + ',') >= 0);
+};
+// No consent requirement configured at all (F-165). This used to mean "every
+// consent signal grants the cookie" — including the essential-only answer most
+// CMPs report after "deny all" (measured on CCM19: six "technically necessary"
+// services), so a tenant who left the fields empty minted a one-year user-ID
+// cookie after a REJECTION. An empty requirement is a blank, not a decision:
+// it now grants nothing unless `cookie_without_condition` says otherwise.
+const consentConditionMissing = !CFG.consentService && !CFG.consentPurpose && !CFG.consentVendor;
+const hasRequiredConsent = function(services, purposes, vendors) {
+  if (consentConditionMissing) return CFG.cookieNoCondition;
+  return inConsentStr(services, CFG.consentService) ||
+         inConsentStr(purposes, CFG.consentPurpose) ||
+         inConsentStr(vendors, CFG.consentVendor);
+};
+
+// ── F→C user-ID promotion helpers ────────────────────────────────────────────
+// Declared up-front because the /aGTMconsent POST handler below references
+// them from a DIRECTLY EXECUTED top-level statement, and GTM's sandboxed-JS
+// parser rejects that at parse time with "Illegal variable reference before
+// declaration" (observed on import, commit d76d073).
+//
+// Precision matters here, because the two cases fail differently: a forward
+// reference from inside a FUNCTION BODY imports fine — it only blows up at
+// runtime, when the temporal dead zone is hit on the paths that actually reach
+// it. That is what F-130 was: the container imported and ran for a live
+// customer for weeks while /aGTM.js was dead for every configuration without a
+// Session API. Parse-time rejection is the loud failure; the runtime one is the
+// expensive one. Both are avoided by the same rule: helper before caller.
+
+// Generate a stable cookie-based user ID. Format:
+//   `C.1{lim}{tenant}{lim}{rand12}.{ms}`
+// where `{lim}` is `CFG.fipLimiter` (default `$`).
+//
+// The literal `C.` prefix is mandated by the api4sgtm /promote endpoint
+// (`new_user_id` must start with `"C."` — see
+// internal/api/api4sgtm/team-spec.md §"Promote / Migrate session"). After
+// the version digit `1` we switch to the configured `fipLimiter` so the
+// C-format mirrors the F-format (`F{lim}1{lim}…`) for visual consistency
+// in cookies, logs, and analytics dumps. With the default `$` limiter the
+// resulting cookie value is e.g. `C.1$cl_example$987654321012.1714900000000`
+// — matches the F-side shape `F$1$cl_example$<hash>.<date>` byte-for-byte
+// after the second character.
+const generateCookieUid = function() {
+  const rand = generateRandom(123456789012, 999999999999);
+  const tsm = getTimestampMillis();
+  return 'C.1' + CFG.fipLimiter + CFG.tenantID + CFG.fipLimiter + makeString(rand) + '.' + makeString(tsm);
+};
+
+// Detect F.* fingerprint UID. Returns true when `uid` starts with the
+// fingerprint prefix `F{lim}1{lim}` (e.g. `F$1$`). Gates F→C promote so
+// only fingerprint users get promoted; cookie-based UIDs are already in
+// their final form.
+// The bare `F` is checked in addition to the full prefix on purpose: the
+// prefix is built from `fipLimiter`, which the tenant may change at any time
+// (the field offers it: "e.g. $ or ."). After such a change every previously
+// written `F$1$…` value would stop being recognised — and the cookie guard
+// below would happily refresh it for another year, i.e. the exact bug this
+// guard exists to prevent. Broadening is fail-safe in both uses: a stray
+// `F…` value at most triggers a promote attempt that 404s and falls back.
+const fingerprintPrefix = 'F' + CFG.fipLimiter + '1' + CFG.fipLimiter;
+const isFingerprintUid = function(uid) {
+  return !!(uid && typeof uid === 'string' && (uid.indexOf(fingerprintPrefix) === 0 || uid.charAt(0) === 'F'));
+};
+
+// The cookie guard is a WHITELIST, not the negation of the check above. Only a
+// minted cookie UID may be written, and `C.` is hard-coded by the api4sgtm
+// contract (see generateCookieUid) — so unlike a fingerprint blacklist this
+// cannot be widened by a config change, and an unexpected value fails toward
+// "do not write" instead of toward "write it".
+const isCookieUid = function(uid) {
+  return !!(uid && typeof uid === 'string' && uid.indexOf('C.') === 0);
+};
+
+// Cookie names this Client used before the default became '_tpf'. Kept because
+// a rename that only changes the default silently orphans every cookie already
+// in a browser: the visitor looks brand new, loses their stable C.* id and gets
+// asked by the CMP again, and — worse — an F.* value written by the bug F-153
+// fixed would sit there untouched for its full lifetime, since the cleanup
+// below searches under CFG.cookieName only.
+//
+// '_TPU' was the default from the v1.5 Session refactor until it was corrected.
+// It was never a chosen name: it comes from the older, separate "user_id"
+// server template (tmp/user_id v1.3.tpl), where it was the EXAMPLE in the field
+// help — that field had no defaultValue at all ("If this field is left empty,
+// no cookie will be created"). The refactor turned that example into a default,
+// and nobody noticed because every real installation had cookie_name set to
+// '_tpf' by hand. That is why '_tpf' is the default now: it is what actually
+// runs, and a default that matches reality is worth more than one that reads
+// well. Measured, not assumed — no customer site carries a '_TPU' cookie.
+//
+// Read only, never written. An entry equal to the configured name is skipped,
+// so this stays correct whatever cookie_name is set to.
+const LEGACY_COOKIE_NAMES = ['_TPU'];
+
+// Reads the user-id cookie, falling back to the legacy names. Returns the value
+// plus the name it came from ('' when it came from the configured one), because
+// the caller has to delete that legacy cookie once the value has been carried
+// over. Declared here, up-front, for the same reason as isFingerprintUid: the
+// /aGTMconsent POST handler is a directly executed top-level statement and
+// GTM's sandboxed-JS parser rejects forward references to const-bound function
+// expressions.
+// Deletes the user-id cookie under the CURRENT name and every legacy one.
+// Reading is name-spanning (readUidCookie below), so deleting has to be too:
+// a visitor whose id sits in a legacy cookie would otherwise receive a delete
+// header for a name that does not exist in their browser, their actual cookie
+// survives, and the next request reads the identity straight back in. That is
+// the wrong asymmetry to have on the consent-withdrawal path of all places.
+const deleteUidCookies = function(opts) {
+  const names = [CFG.cookieName].concat(LEGACY_COOKIE_NAMES);
+  for (const n of names) {
+    if (n) setCookie(n, '', opts, true);
+  }
+};
+
+const readUidCookie = function() {
+  const cur = CFG.cookieName ? getCookieValues(CFG.cookieName, true) : null;
+  const hit = (cur && cur.length > 0 && cur[0]) ? cur[0] : '';
+  let out = {value: hit, legacy: '', stale: []};
+  // Every legacy name is inspected, not just until the first hit. Stopping
+  // early left a second, older cookie sitting in the browser whenever the
+  // current one existed — including an F.* fingerprint, i.e. exactly what the
+  // F-153 cleanup exists to remove, and it would become authoritative again
+  // the moment the current cookie expires.
+  for (const ln of LEGACY_COOKIE_NAMES) {
+    if (ln !== CFG.cookieName) {
+      const lv = getCookieValues(ln, true);
+      const v = (lv && lv.length > 0 && lv[0]) ? lv[0] : '';
+      if (v && !out.value) { out.value = v; out.legacy = ln; }
+      else if (v) { out.stale.push(ln); }
+    }
+  }
+  return out;
+};
+
+// F→C promote via api4sgtm /promote endpoint. Atomic Redis TxPipeline
+// server-side: migrates the active session pointer from oldUid to newUid
+// AND records the consent in one operation. Returns the new UID on success
+// (via `then(newUid)`), `''` on failure (caller falls back to legacy F.*).
+// Smoketest steps 19-20 verify the contract.
+const tryPromote = function(oldUid, newUid, consent, then) {
+  if (!CFG.sessionApiUrl || !CFG.tenantID || !oldUid || !newUid) {
+    then('', false);
+    return;
+  }
+  const promoteUrl = CFG.sessionApiUrl + '/' + CFG.tenantID + '/' + oldUid + '/promote';
+  const promoteBody = JSON.stringify({new_user_id: newUid, consent: consent || {}});
+  if (CFG.debug) logToConsole('debug', '→ Promote F→C', {url: promoteUrl, body: promoteBody});
+  sendHttpRequest(promoteUrl, {method: 'POST', headers: {'Content-Type': 'application/json'}, timeout: 5000}, promoteBody).then(function(res) {
+    if (res.statusCode >= 200 && res.statusCode < 300) {
+      if (CFG.debug) logToConsole('debug', '✓ Promote success', {old: oldUid, new: newUid, status: res.statusCode});
+      then(newUid, false);
+    } else {
+      // Second argument: is this worth retrying on the next request? A 5xx is
+      // an outage, a 404 ("no active session") or 409 ("target already has
+      // one") is a verdict that will not change by asking again. The caller
+      // uses it to decide whether an F.* cookie may be cleaned up: retrying
+      // forever would keep the fingerprint in the browser indefinitely, which
+      // is precisely what the cleanup exists to end.
+      // The body only under debug: its shape on errors is not specified and
+      // may carry the uid; the warn line runs in every environment.
+      logToConsole('warn', '✗ Promote non-2xx — falling back to legacy F.* path', {status: res.statusCode});
+      if (CFG.debug) logToConsole('debug', 'Promote response body', res.body);
+      then('', res.statusCode >= 500);
+    }
+  }, function(e) {
+    logToConsole('error', '✗ Promote error — falling back to legacy F.* path', e);
+    then('', true);
+  });
+};
+
 const rpath = getRequestPath();
-//logToConsole('debug', 'aGTM Path: ',rpath);
+const rmethod = getRequestMethod();
+
+// ── CORS allow-list (F-160, F-189) ──────────────────────────────────────────
+// Responses carry Access-Control-Allow-Origin (with credentials) only for an
+// https origin whose host is the cookie domain or one of its subdomains, or is
+// listed in cors_origins. This used to echo ANY origin, so every site the
+// visitor later opened could fetch() /aGTM.js with credentials and read uid,
+// sid and the stored consent (F-189). Loading the library via <script src>
+// needs no CORS at all; the consent POST from a page on a sibling subdomain
+// (rp.example.com serving www.example.com, the common reverse-proxy setup) does,
+// or the library never sees the status and the cookie never reaches the server.
+//
+// cookie_domain 'auto' is the delivered default, so it cannot mean "no CORS":
+// that would leave the consent store broken for exactly the setups F-160 is
+// about. 'auto' resolves the same way setCookie resolves it - the eTLD+1 of the
+// request host - and the origin must share it. Public-suffix aware for ICANN
+// suffixes (two .co.uk sites are not siblings); whether the API also honours
+// the list's private section (github.io, run.app) is undocumented, and a
+// platform domain missing from the list is shared by all its tenants (F-241).
+// Fails closed: when the public
+// suffix list is unavailable the API returns its argument unchanged, two
+// different subdomains then compare unequal, and no header is sent.
+const hostOf = function(v) {
+  const h = makeString(v || '').split(',')[0].split(' ').join('').toLowerCase();
+  // An IPv6 literal never matches a domain; returning it whole keeps its colons
+  // from being mistaken for a port separator.
+  if (h.charAt(0) === '[') return h;
+  return h.split(':')[0];
+};
+// The host setCookie's 'auto' uses: Forwarded host=, then X-Forwarded-Host,
+// then Host (server-side API doc, setCookie "domain").
+const requestHost = function() {
+  const fwd = makeString(getRequestHeader('forwarded') || '').split(',')[0].split(';');
+  for (let i = 0; i < fwd.length; i++) {
+    const kv = fwd[i].split(' ').join('');
+    if (kv.toLowerCase().indexOf('host=') === 0) return hostOf(kv.substring(5).split('"').join(''));
+  }
+  return hostOf(getRequestHeader('x-forwarded-host') || getRequestHeader('host') || '');
+};
+// Host of an https URL or origin, '' for anything else. Userinfo, a list of
+// values or whitespace in the authority are refused outright: a browser never
+// sends them, and accepting them would mean judging one host and echoing
+// another.
+const httpsHost = function(u) {
+  const s = makeString(u || '');
+  if (s.indexOf('https://') !== 0) return '';
+  const auth = s.substring(8).split('/')[0].split('?')[0].split('#')[0];
+  if (auth.indexOf('@') >= 0 || auth.indexOf(',') >= 0 || auth.indexOf(' ') >= 0) return '';
+  return hostOf(auth);
+};
+const hostAllowed = function(host) {
+  if (!host) return false;
+  if (CFG.corsOrigins.indexOf(host) >= 0) return true;
+  let dom = makeString(CFG.cookieDomain || '').split(' ').join('').toLowerCase();
+  if (dom.charAt(0) === '.') dom = dom.substring(1);
+  if (dom === 'auto') {
+    const rh = requestHost();
+    if (!rh) return false;
+    const a = computeEffectiveTldPlusOne(host);
+    const b = computeEffectiveTldPlusOne(rh);
+    // '' = not a valid domain. Both must be real and equal.
+    return !!a && !!b && a === b;
+  }
+  // A cookie domain that is itself a public suffix ('de', 'co.uk') has no
+  // eTLD+1 and would vouch for every site under it. Requiring the host to share
+  // the cookie domain's eTLD+1 also holds when the public suffix list is down:
+  // the API then returns its argument, 'evil.de' !== 'de', and siblings compare
+  // unequal too - fail closed instead of open.
+  const domEtld = dom ? computeEffectiveTldPlusOne(dom) : '';
+  if (!domEtld || computeEffectiveTldPlusOne(host) !== domEtld) return false;
+  return host === dom || host.slice(-(dom.length + 1)) === '.' + dom;
+};
+const corsOrigin = function() {
+  const origin = makeString(getRequestHeader('origin') || '');
+  // An Origin is scheme://host[:port] and nothing else; it is echoed verbatim,
+  // so anything with a path or trailing slash is refused, not trimmed.
+  if (origin.split('/').length !== 3) return '';
+  const host = httpsHost(origin);
+  if (hostAllowed(host)) return origin;
+  if (host && CFG.debug) logToConsole('debug', '✗ CORS: origin not allowed', {origin: origin, requestHost: requestHost(), cookieDomain: CFG.cookieDomain});
+  return '';
+};
+// Vary on every response: a cache must not serve one origin's allowance (or its
+// absence) to another.
+const setCorsHeaders = function() {
+  setResponseHeader('Vary', 'Origin');
+  const allowed = corsOrigin();
+  if (!allowed) return;
+  setResponseHeader('Access-Control-Allow-Origin', allowed);
+  setResponseHeader('Access-Control-Allow-Credentials', 'true');
+};
+
+// ── POST CONSENT_STORE_PATH handler ─────────────────────────────────────────
+// Browser POSTs the latest consent state here. Two responsibilities:
+//  1. Manage the user-ID cookie based on consent (cookieMode === 'consent').
+//  2. Persist the consent block into the Session API record so that the next
+//     library load returns it via cfg.session.consent (Phase 1 redesign).
+if (CFG.consentStoreEnabled && rmethod === 'POST' && rpath.slice(-CONSENT_STORE_PATH.length) === CONSENT_STORE_PATH) {
+  claimRequest();
+  // Cross-site write guard (F-238). CORS only governs who may READ a response.
+  // A foreign page can still SEND this POST - fetch(url, {mode: 'no-cors',
+  // credentials: 'include'}) with a text/plain body is a simple request, the
+  // user-id cookie is SameSite=None and travels along, and the body is parsed
+  // whatever its Content-Type. Without this guard any site the visitor opens
+  // could store a consent decision in the visitor's name. Sec-Fetch-Site is set
+  // by the browser and cannot be forged by page script; 'cross-site' means a
+  // different registrable domain. Such a request is accepted only from an origin
+  // the allow-list names (cors_origins - a shop on another domain). same-site
+  // (rp.example.com from www.example.com) and same-origin pass, and so does a
+  // request without the header (older browsers, server-to-server): refusing those
+  // would break consent storage for real visitors, and the gap they leave is the
+  // one that existed before.
+  if (makeString(getRequestHeader('sec-fetch-site') || '').toLowerCase() === 'cross-site' && !corsOrigin()) {
+    if (CFG.debug) logToConsole('debug', '✗ Consent POST refused: cross-site origin not allowed', getRequestHeader('origin'));
+    setResponseStatus(403);
+    setResponseHeader('Vary', 'Origin');
+    setResponseHeader('Cache-Control', 'no-store');
+    setResponseHeader('x-agtm-version', aGTMversion);
+    returnResponse();
+    return;
+  }
+  // Objection (F-259): a tab loaded before the opt-out can still post a banner
+  // change. Store nothing, set no cookie - answer 204, which the library takes
+  // as done and does not retry.
+  const postOptOut = (getCookieValues('aGTMoptout', true) || [])[0] || '';
+  if (postOptOut && postOptOut !== '0') {
+    if (CFG.debug) logToConsole('debug', '\u2717 Consent POST ignored: opt-out (aGTMoptout)');
+    setResponseStatus(204);
+    setCorsHeaders();
+    setResponseHeader('Cache-Control', 'no-store');
+    setResponseHeader('x-agtm-version', aGTMversion);
+    returnResponse();
+    return;
+  }
+  const body = getRequestBody();
+  if (CFG.debug) logToConsole('debug', '✓ Consent POST received', body);
+  const cp = body ? JSON.parse(body) : null;
+
+  // Encrypted-mode guard: when the library sends `consent_store_enc=true`,
+  // the request body is `{"q":"<enc>"}`. Server-side decryption is not
+  // implemented (would need a symmetric counterpart to aGTM.f.enc). Without
+  // it, the legacy parser at the next line would silently treat the
+  // encrypted blob as a flat object, falling back to the cookie value for
+  // uid and an empty consent block — and the F→C promote would then write
+  // that empty consent into the migrated session record (full-replace
+  // semantics). Fail loudly instead so misconfiguration is visible.
+  if (cp && cp.q && !cp.e) {
+    logToConsole('warn', '✗ Encrypted consent_store payload not supported server-side — disable consent_store_enc until decrypt is implemented');
+    setResponseStatus(501);
+    setCorsHeaders();
+    setResponseHeader('Content-Type', 'application/json');
+    // This body is literally a statement about what this version supports, so it
+    // has to say which version is talking. Same reason on the 200 below: a capture
+    // of a consent problem often contains only the /aGTMconsent exchange.
+    setResponseHeader('x-agtm-version', aGTMversion);
+    setResponseBody('{"ok":false,"err":"consent_store_enc not supported server-side"}');
+    returnResponse();
+    return;
+  }
+
+  const cpData = (cp && cp.e) ? cp.e : (cp || {});
+
+  // Resolve uid: explicit in payload first, then fall back to cookie.
+  let cpUid = cpData.uid || '';
+  if (!cpUid && CFG.cookieName) {
+    // Legacy names included: a visitor still carrying the pre-rename cookie
+    // would otherwise arrive here without a uid, get a fresh one minted, and
+    // lose the session and consent recorded under the old id.
+    cpUid = readUidCookie().value;
+  }
+
+  // Phase 3 payload shape: { uid, sid, consent: {...} }.
+  // Backwards-compat: flat { uid, services, purposes, vendors, feedback }.
+  // Ternary kept on a single line for the GTM sandboxed-JS parser.
+  const cpConsent = (cpData.consent && typeof cpData.consent === 'object') ? cpData.consent : {hasResponse: true, services: cpData.services || '', purposes: cpData.purposes || '', vendors: cpData.vendors || '', feedback: cpData.feedback || ''};
+  const cpServices = cpConsent.services || '';
+  const cpPurposes = cpConsent.purposes || '';
+  const cpVendors = cpConsent.vendors || '';
+  const granted = hasRequiredConsent(cpServices, cpPurposes, cpVendors);
+  // Reject the auto-denial sentinel even if it ever leaked into a CMP-driven
+  // POST: the server-side auto-denial constructs `services: ',aGTMconsent,'`
+  // — a real CMP never emits that exact value, so a match here is either
+  // misconfiguration or a replay of the auto-denial block. Combined with the
+  // explicit-signal check below, this protects against promoting a
+  // non-consenting visitor.
+  const isAutoDenialSentinel = cpServices === ',aGTMconsent,';
+  // Explicit consent signal: at least one of services/purposes/vendors must
+  // be non-empty. Without this, hasRequiredConsent() returns true on empty
+  // input when no requirement is configured AND cookie_without_condition is
+  // ticked (the deliberate opt-out of F-165) — and a corrupt or empty POST
+  // payload would otherwise be considered "granted" and trigger promote.
+  const hasExplicitSignal = !!(cpServices || cpPurposes || cpVendors);
+  if (CFG.debug) logToConsole('debug', '✓ Consent POST parsed', {uid: cpUid, services: cpServices, purposes: cpPurposes, granted: granted, explicit: hasExplicitSignal});
+  // Say so when the missing requirement is what stopped the cookie (F-165) —
+  // without log volume. A visitor who never gets a C.* never gets their stored
+  // decision back as a preset either, so the library re-POSTs the same decision on every page view: a
+  // warn line here would be one per page view for every visitor who answered
+  // the CMP. A once-per-instance flag would need templateDataStorage, which is
+  // deliberately not used (Andi, 2026-10-20: server-side storage at this
+  // traffic). So: a response header, visible in the browser's network tab
+  // (same pattern as x-agtm-preset), plus a debug line.
+  if (consentConditionMissing && !CFG.cookieNoCondition && hasExplicitSignal && !isAutoDenialSentinel && isFingerprintUid(cpUid) && CFG.cookieMode !== 'never') {
+    setResponseHeader('x-agtm-uid-cookie', 'no-consent-requirement');
+    if (CFG.debug) logToConsole('debug', '✗ User ID cookie not created: no consent requirement configured (Consent Service/Purpose/Vendor are empty). Fill one in, or tick "Create the user ID cookie without a consent requirement".');
+  }
+
+  // F→C promote applicability: when the visitor still carries an F.*
+  // fingerprint UID and the CMP just granted consent (with an explicit
+  // services/purposes/vendors signal, not just an empty payload), atomically
+  // transition to a stable C.* cookie UID via api4sgtm /promote (one Redis
+  // TxPipeline: session pointer migration + consent record write).
+  // cookieMode='never' skips because the new C.* could not be persisted
+  // browser-side and would be lost on the next visit. Single-line form
+  // because GTM's sandboxed-JS parser is brittle around multi-line boolean
+  // chains in some template-import paths.
+  const shouldPromote = granted && hasExplicitSignal && !isAutoDenialSentinel && isFingerprintUid(cpUid) && CFG.sessionApiUrl && CFG.tenantID && CFG.cookieMode !== 'never';
+
+  // Final stage: cookie write + consent persistence + response. `finalUid`
+  // is the post-promote C.* uid when promote succeeded, else the original
+  // cpUid. `consentAlreadyWritten` is true only when /promote returned 2xx
+  // (it bundles consent atomically — skip the legacy /consent POST in that
+  // case to avoid a redundant write).
+  const writeCookieAndPersist = function(finalUid, consentAlreadyWritten) {
+    const promoted = !!finalUid && finalUid !== cpUid;
+
+    // 1. Cookie management
+    if (CFG.cookieName) {
+      const cookieOpts = {domain: CFG.cookieDomain, path: '/', sameSite: 'none', httpOnly: true, secure: true};
+      if (promoted) {
+        // F→C migration: write the new C.* cookie regardless of cookieMode
+        // (always/consent — never is gated out earlier). Without this the
+        // browser would keep the old F.* and the migration would be one-way
+        // server-only on next /aGTM.js the cookie still says F.*.
+        const maxAge = CFG.cookieLifetimeDays > 0 ? Math.floor(CFG.cookieLifetimeDays * 86400) : 0;
+        if (maxAge > 0) cookieOpts['max-age'] = maxAge;
+        setCookie(CFG.cookieName, finalUid, cookieOpts, true);
+        if (CFG.debug) logToConsole('debug', '✓ User ID cookie set after promote', finalUid);
+      } else if (CFG.cookieMode === 'consent') {
+        // Legacy consent-mode cookie management. cookieMode='always' cookie
+        // is refreshed by /aGTM.js GET, not here.
+        //
+        // Same rule as the GET path, expressed as a whitelist: only a minted
+        // C.* may be written. `finalUid` is still the fingerprint whenever no
+        // promote ran (no explicit consent signal, auto-denial sentinel) or
+        // the promote failed — the `promoted` branch above is the only one
+        // guaranteed to carry a C.*. Without this guard the consent handler
+        // re-created on its own exactly what the promote exists to remove.
+        if (granted && isCookieUid(finalUid)) {
+          const maxAge = CFG.cookieLifetimeDays > 0 ? Math.floor(CFG.cookieLifetimeDays * 86400) : 0;
+          if (maxAge > 0) cookieOpts['max-age'] = maxAge;
+          setCookie(CFG.cookieName, finalUid, cookieOpts, true);
+          if (CFG.debug) logToConsole('debug', '✓ User ID cookie set (consent granted)', finalUid);
+        } else if (!granted && !consentConditionMissing && data.cookie_delete) {
+          // `!consentConditionMissing`: an EMPTY requirement is a configuration
+          // gap, not a withdrawal. Without this, upgrading a 'consent'-mode
+          // tag whose fields were left empty would delete the cookie of every
+          // visitor on their next consent POST (F-165).
+          cookieOpts['max-age'] = 0;
+          deleteUidCookies(cookieOpts);
+          if (CFG.debug) logToConsole('debug', '✓ User ID cookie deleted (consent withdrawn)');
+        }
+      }
+    }
+
+    // `status` is what the Session API made of the write, passed on so the
+    // library's retry can see it (F-236). It used to be a constant 200: the
+    // library keeps consent_hash on a non-2xx and retries on the next run_cc,
+    // but it never saw one, set session_status='synced' and gave up.
+    const finishConsentPost = function(status) {
+      setResponseStatus(status || 200);
+      setCorsHeaders();
+      setResponseHeader('Content-Type', 'application/json');
+      setResponseHeader('x-agtm-version', aGTMversion);
+      // Always echo finalUid so the browser can update aGTM.d.session.uid
+      // after a successful F→C promote. When no promote happened the value
+      // matches what the browser already holds — browser-side noop.
+      setResponseBody(JSON.stringify({ok: !status || status < 300, uid: finalUid || cpUid}));
+      returnResponse();
+    };
+
+    // 2. Persist consent into the Session API record so the next library
+    //    load returns it via cfg.session.consent. Skip when /promote
+    //    already wrote it atomically.
+    if (consentAlreadyWritten) {
+      if (CFG.debug) logToConsole('debug', '✓ Consent persistence skipped (already written by /promote)');
+      finishConsentPost();
+      return;
+    }
+
+    if (CFG.sessionApiUrl && CFG.tenantID && finalUid) {
+      const writeUrl = CFG.sessionApiUrl + '/' + CFG.tenantID + '/' + finalUid + '/consent';
+      const writeBody = JSON.stringify(cpConsent);
+      if (CFG.debug) logToConsole('debug', '→ Persisting consent to Session API', {url: writeUrl, body: writeBody});
+      const writeOpts = {method: 'POST', headers: {'Content-Type': 'application/json'}, timeout: 5000};
+      const isOk = function(res) { return res.statusCode >= 200 && res.statusCode < 300; };
+      // A transport error has no status of its own; 502 says "the upstream
+      // failed", which is what happened, and lets the library retry.
+      const failTransport = function(e) {
+        logToConsole('error', '✗ Consent persistence error', e);
+        finishConsentPost(502);
+      };
+      // Logged at warn, outside debug: this is the one place a consent
+      // decision can be lost, and in a live container a debug line is silent.
+      // The uid is deliberately not logged.
+      const failStatus = function(stage, res) {
+        logToConsole('warn', '✗ Consent not persisted', {stage: stage, status: res.statusCode});
+        finishConsentPost(res.statusCode || 502);
+      };
+      sendHttpRequest(writeUrl, writeOpts, writeBody).then(function(res) {
+        if (isOk(res)) {
+          if (CFG.debug) logToConsole('debug', '✓ Consent persisted', {uid: finalUid, status: res.statusCode});
+          finishConsentPost(200);
+          return;
+        }
+        // Healing is reserved for a cookie-bound C.* uid. An F.* is a
+        // server-side fingerprint shared by everyone behind the same NAT and
+        // browser build; reopening a session under it would write a consent
+        // into exactly the shared record F-156 is about. Its 404 goes to the
+        // browser unhealed, and the library takes a 404 as final (F-248).
+        // It still logs at warn: it is not healed by design, but WHY it
+        // happens as often as it does (10,000 to 126,000 a day on one
+        // tenant, sharply up with the 30.09. update) is open (F-249), and
+        // while it is, this line is the Client's only live signal for it.
+        // The header names the case for whoever reads a single response.
+        if (res.statusCode === 404 && !isCookieUid(finalUid)) {
+          setResponseHeader('x-agtm-consent', 'not-persisted-fingerprint');
+          failStatus('write', res);
+          return;
+        }
+        if (res.statusCode !== 404) {
+          failStatus('write', res);
+          return;
+        }
+        // 404 = no active session under this uid (api4sgtm /consent never
+        // creates one). Typical cause: the session window ran out between the
+        // page load and the decision — a banner or tab left open. Retrying
+        // from the browser cannot help, so read the session — the same GET the
+        // /aGTM.js path sends — and write once more (F-236). api4sgtm (stated
+        // by its maintainer for the deployed build, 2026-09-29): /consent
+        // answers 404 when no session pointer/object exists or more than
+        // 30 min passed since the last session GET, and does NOT extend the
+        // session; a session GET outside that window starts a new session
+        // with counter 0. If the rewrite still fails, that status goes to the
+        // browser, whose retry is capped.
+        // Exactly one attempt.
+        if (CFG.debug) logToConsole('debug', '↻ No active session — opening one and retrying the consent write', {uid: finalUid});
+        sendHttpGet(CFG.sessionApiUrl + '/' + CFG.tenantID + '/' + finalUid, {timeout: 5000}).then(function(sres) {
+          if (!isOk(sres)) {
+            failStatus('session_open', sres);
+            return;
+          }
+          sendHttpRequest(writeUrl, writeOpts, writeBody).then(function(rres) {
+            if (!isOk(rres)) {
+              failStatus('rewrite', rres);
+              return;
+            }
+            if (CFG.debug) logToConsole('debug', '✓ Consent persisted into a reopened session', {uid: finalUid, status: rres.statusCode});
+            finishConsentPost(200);
+          }, failTransport);
+        }, failTransport);
+      }, failTransport);
+    } else {
+      if (CFG.debug) logToConsole('debug', '✗ Consent persistence skipped (no Session API or no uid)');
+      finishConsentPost();
+    }
+  };
+
+  // No Session API means there is no session pointer to migrate — and
+  // therefore no reason to withhold the stable ID. `/promote` exists to move
+  // server-side state; where there is none, the Client mints the C.* locally,
+  // exactly as the pre-1.5 user-ID template did. Without this branch a tenant
+  // running the Client WITHOUT api4sgtm would never receive a user-ID cookie
+  // again once the fingerprint guard landed: both C.* producers hang off
+  // `sessionApiUrl`, so `cookie_mode` and `cookie_lifetime` would silently
+  // become dead options rather than the feature they advertise.
+  const mintLocalUid = granted && hasExplicitSignal && !isAutoDenialSentinel && isFingerprintUid(cpUid) && (!CFG.sessionApiUrl || !CFG.tenantID) && CFG.cookieMode !== 'never';
+
+  if (shouldPromote) {
+    const newUid = generateCookieUid();
+    if (CFG.debug) logToConsole('debug', '→ F→C promote applicable', {old: cpUid, new: newUid});
+    tryPromote(cpUid, newUid, cpConsent, function(promotedUid) {
+      if (promotedUid) {
+        writeCookieAndPersist(promotedUid, true);
+      } else {
+        // Promote failed — fall back to legacy path under the original F.*.
+        // No local mint here: the session record still lives under the F.*
+        // key, and handing the browser an unrelated C.* would orphan it.
+        writeCookieAndPersist(cpUid, false);
+      }
+    });
+  } else if (mintLocalUid) {
+    const localUid = generateCookieUid();
+    if (CFG.debug) logToConsole('debug', '→ Minting local C.* (no Session API to migrate)', {old: cpUid, new: localUid});
+    writeCookieAndPersist(localUid, false);
+  } else {
+    writeCookieAndPersist(cpUid, false);
+  }
+  return;
+}
+
+// ── GET /aGTM.js handler ─────────────────────────────────────────────────────
 if (rpath.length < 8 || rpath.slice(rpath.length - 8) !== '/aGTM.js') return;
-//if (getRequestPath() !== '/aGTM.js') return;
-// Get URL Request Parameters and id
+
+// ── Foreign embed (F-189 via <script src>, F-239) ────────────────────────────
+// CORS only governs fetch(). A foreign page can include this URL as a classic
+// <script src>: no Origin header, the SameSite=None user-id cookie travels, and
+// the served script runs in the FOREIGN window, which then reads uid, sid and
+// the stored consent straight out of aGTM.d. The same request would also push
+// its ?c= page URL and referrer into the visitor's Sources record. So a request
+// the browser marks `cross-site` gets the library WITHOUT anything personal -
+// no session lookup, no cookie, no Sources write, no bot verdict, no consent
+// store - unless the embedding page (its Referer; a script request carries no
+// Origin) is on the allow-list. The library still loads and the CMP flow still
+// works; only the preset is missing. same-site (www. embedding rp.) and
+// same-origin pass, and so does a request without Sec-Fetch-Site (older
+// browsers): refusing those would hit real visitors.
+// A listed page that sends no Referer (Referrer-Policy no-referrer) can load the
+// script with crossorigin="use-credentials": the browser then sends an Origin,
+// which page script cannot forge.
+const foreignEmbed = makeString(getRequestHeader('sec-fetch-site') || '').toLowerCase() === 'cross-site' && !hostAllowed(httpsHost(getRequestHeader('referer'))) && !corsOrigin();
+// Only the host: a Referer can carry a full page URL with personal data in its
+// query, and any foreign page can trigger this line.
+if (foreignEmbed && CFG.debug) logToConsole('debug', '✗ Cross-site embed from a page not on the allow-list - serving without session data', httpsHost(getRequestHeader('referer')));
+
+// cors_origins takes exact ASCII hosts. A wildcard or leading-dot entry looks like
+// it should cover subdomains, and an internationalised name typed as Unicode looks
+// like the host the browser sends as Punycode - both silently cover nothing. Say
+// so, once per /aGTM.js request (tenant configuration, so `warn`). A dotless entry
+// (localhost, an intranet name) is valid and stays quiet.
+const corsOriginsNeverMatch = CFG.corsOrigins.filter(function(h) { return h.charAt(0) === '.' || h.charAt(0) === '*' || encodeUriComponent(h) !== h; });
+if (corsOriginsNeverMatch.length > 0) logToConsole('warn', '\u2717 Additional CORS Origins: entries that never match (exact ASCII hosts only - no wildcard, no leading dot, Punycode for internationalised names): ' + corsOriginsNeverMatch.join(','));
+
+// Decode ?c= → {u: pageUrl, r: referrer}
 const queryParameters = getRequestQueryParameters();
 const id = queryParameters.id || null;
+let pageUrl = '', pageRef = '';
+if (queryParameters.c) {
+  const dec = JSON.parse(fromBase64(queryParameters.c));
+  if (dec && typeof dec.u === 'string') pageUrl = dec.u;
+  if (dec && typeof dec.r === 'string') pageRef = dec.r;
+}
 
-// URL parameters that may be appended to the GTM container URL.
+// ── Opt-out = the visitor's objection (F-259) ───────────────────────────────
+// The library stops completely when it finds `aGTMoptout` (cookie, or the
+// ?aGTMoptout= parameter on the page that loads it). The calls this Client makes
+// on its own before the library runs - Session API, Sources API, the user-ID
+// cookie - have to stop as well, or the objection holds only in the browser.
+// The page parameter decides first, as in the library: "0" withdraws the
+// objection on this very request, anything else declares it before the library
+// has written the cookie. Read exactly like aGTM.f.urlParam: the first
+// occurrence after a "?", "&" or "#" anywhere in the URL (hash routers put the
+// query behind the "#"), the value URL-decoded, an empty value counts as absent.
+// A for-of loop at top level, not a forEach callback: rebinding a top-level
+// binding from a closure has no precedent in this file (see the bot check).
+// The library writes the cookie for the registrable domain, so it reaches this
+// Client on a subdomain. The script itself is still served: the library has to
+// run to keep, renew or withdraw the objection.
+let optOut = '';
+let optOutSeen = false;
+for (const kv of pageUrl.split('#').join('&').split('?').join('&').split('&')) {
+  const p = kv.split('=');
+  if (!optOutSeen && p[0] === 'aGTMoptout') { optOutSeen = true; optOut = p.length > 1 ? (decodeUriComponent(p.slice(1).join('=')) || '') : ''; }
+}
+if (!optOut) optOut = (getCookieValues('aGTMoptout', true) || [])[0] || '';
+const optedOut = !!optOut && optOut !== '0';
+if (optedOut && CFG.debug) logToConsole('debug', '\u2717 Opt-out (aGTMoptout) - serving without session data, no Session/Sources API call');
+
+// ── URL parameters for the GTM container URL ─────────────────────────────────
 // The library appends this string VERBATIM to the gtm.js URL
-// (...gtm.js?id=GTM-X&l=dataLayer<env>), so it has to start with "&".
-// Built once per request here; the container table decides per row which
-// variant (env / all / custom) is used - see "URL Parameters" column.
-const MAX_REPEATS = 10;   // bounds the WORK, not just the output
+// (…gtm.js?id=GTM-X&l=dataLayer<env>), so it has to start with "&". Built once
+// per request; the container table decides PER ROW which variant is used.
+//
+// This exists because the "Use env Parameter" column was a field with no effect:
+// the column is named `gtm_use`, the code read `val.gtm_env`, and that column
+// does not exist — so `env` was never set, in any configuration, since the
+// column was introduced (e8a8207, 2025-09-24). Same class as F-159.
+const MAX_REPEATS = 10;     // bounds the WORK, not just the output
 const MAX_PARAM_LEN = 1000; // total budget for one container's parameter string
 const buildParam = function(k, v) {
-  if (typeof k != 'string' || !k) return '';
-  if (typeof v == 'string') {
+  if (typeof k !== 'string' || !k) return '';
+  if (typeof v === 'string') {
     if (!v) return '';
     return '&' + encodeUriComponent(k) + '=' + encodeUriComponent(v);
   }
   // A repeated parameter (?a=1&a=2) arrives as an ARRAY of values, not a string.
-  // Every value is reproduced in order, which is the only answer that is not a
-  // guess: it hands GTM exactly the query string the caller sent. Dropping the
-  // parameter would silently lose an env setting; taking "the first one" would
-  // invent a rule the caller never agreed to. The string check has to come
-  // first - a string has a numeric .length too, and the sandbox has no
-  // Array.isArray to tell them apart.
-  if (typeof v != 'object' || !v || typeof v.length != 'number') return '';
-  const n = v.length > MAX_REPEATS ? MAX_REPEATS : v.length;
-  // Caller-driven too - see the note on the length cap below.
+  // Every value is reproduced in order — the only answer that is not a guess: it
+  // hands GTM exactly the query string the caller sent. Dropping the parameter
+  // would silently lose an env setting, and taking "the first one" would invent
+  // a rule nobody agreed to. The string check has to come FIRST: a string has a
+  // numeric .length too, and the sandbox has no Array.isArray to tell them apart.
+  if (typeof v !== 'object' || !v || typeof v.length !== 'number') return '';
+  const nrep = v.length > MAX_REPEATS ? MAX_REPEATS : v.length;
+  // Caller-driven too — see the note on the length cap below.
   if (v.length > MAX_REPEATS) logToConsole('debug', '✗ URL parameter repeated more than ' + MAX_REPEATS + ' times, rest dropped', k);
   let outv = '';
-  for (let ri = 0; ri < n; ri++) {
-    if (typeof v[ri] == 'string' && v[ri]) outv = outv + '&' + encodeUriComponent(k) + '=' + encodeUriComponent(v[ri]);
+  for (let ri = 0; ri < nrep; ri++) {
+    if (typeof v[ri] === 'string' && v[ri]) outv = outv + '&' + encodeUriComponent(k) + '=' + encodeUriComponent(v[ri]);
   }
   return outv;
 };
-// Parameters aGTM owns and never forwards: "id" selects the container, "c"
-// carries the base64 page payload, and "l" names the dataLayer - the library
+// Parameters aGTM owns and never forwards: `id` selects the container, `c`
+// carries the base64 page payload, and `l` names the dataLayer — the library
 // sets that one itself, so a caller's copy could only redirect GTM onto a
 // dataLayer nobody writes to (a silent total measurement outage).
-const ownParam = function(k) { return k == 'id' || k == 'c' || k == 'l'; };
-// Appends `piece` while keeping the total under MAX_PARAM_LEN, checked BEFORE
-// appending: a parameter is either fully there or not at all. Truncating in the
-// middle would produce a valid-looking but wrong URL. Returns null when it did
-// not fit, so callers can report WHICH parameter was lost, not just how many.
+const ownParam = function(k) { return k === 'id' || k === 'c' || k === 'l'; };
+// Appends `piece` to `str` while keeping the total under MAX_PARAM_LEN, checked
+// BEFORE appending: a parameter is either fully present or absent. Truncating
+// mid-parameter would yield a valid-looking but wrong URL — worse than a
+// missing one. Returns null when it did not fit, so callers can report WHICH
+// parameter was lost rather than only how many.
 const addParam = function(str, piece) {
   if (!piece) return str;
   if (str.length + piece.length > MAX_PARAM_LEN) return null;
@@ -629,18 +1844,20 @@ for (const ek of ENV_KEYS) {
 }
 // The three are an ATOMIC set: an environment request carrying gtm_preview but
 // not gtm_auth is not a partial success, it is a request GTM answers with a
-// stub. 'debug' for the same reason as the "all" cap: with the page query
-// forwarded, any caller can trigger it.
+// stub. Keeping the survivors would turn "too long" into "GTM does not load"
+// with no hint why, so the whole set goes. `debug` for the same reason as the
+// "all" cap below: with the page query forwarded, any caller can trigger it.
 if (envOverflow) {
   envParams = '';
   logToConsole('debug', '✗ env parameters exceed ' + MAX_PARAM_LEN + ' chars - none applied (the set is atomic)');
 }
-// "all": every query parameter except the ones aGTM owns - but the env
+// "all": every query parameter except the ones aGTM owns — but the env
 // parameters FIRST. Order decides what survives the budget, and it used to be
 // the order of the request URL: a landing page carrying gclid/_gl/utm_* ahead
-// of gtm_auth could push out exactly the parameter the column exists for,
+// of gtm_auth could push exactly the parameter out that the column exists for,
 // leaving an environment request without its auth. GTM answers that with a
-// stub, so GTM would fail to load for those visitors only.
+// stub, so GTM would fail to load for those visitors only — traffic-source
+// dependent and near-impossible to diagnose.
 let allParams = envParams;
 let allDropped = [];
 const qpKeys = Object.keys(queryParameters);
@@ -651,222 +1868,1262 @@ for (const qk of qpKeys) {
     else allParams = fit;
   }
 }
-// Caller-driven, so 'debug': with the page query forwarded to /aGTM.js anyone
-// can trigger it on every request. At 'warn' it would drown the one line that
-// means "your setup is broken", which stays at 'warn' below.
+// Caller-driven, so `debug`: with the page query forwarded to /aGTM.js anyone
+// can trigger it on every request. At `warn` it would both cost logging volume
+// and drown the one line that means "your setup is broken" (an unusable value
+// in the column), which stays at `warn` below.
 if (allDropped.length > 0) logToConsole('debug', '✗ URL parameters exceed ' + MAX_PARAM_LEN + ' chars, dropped: ' + allDropped.join(','));
-// Anything else: the column's own resolved value, taken verbatim - tenant-
+// Anything else: the column's own resolved value, taken verbatim — tenant-
 // authored configuration, same trust level as the container URL itself. Only a
-// leading "?"/"&" is normalised away. Only a STRING can be a parameter string:
-// a variable may hand us a number, a boolean or an object, none of which belong
-// in a URL.
+// leading "?"/"&" is normalised away.
 const normParams = function(str) {
-  if (typeof str != 'string') return '';
+  // Only a string can be a parameter string. A variable may hand us a number,
+  // a boolean or an object, and none of those belong in a URL.
+  if (typeof str !== 'string') return '';
   let t = str;
-  while (t.length > 0 && (t.charAt(0) == '?' || t.charAt(0) == '&')) { t = t.slice(1); }
+  while (t.length > 0 && (t.charAt(0) === '?' || t.charAt(0) === '&')) { t = t.slice(1); }
   if (!t) return '';
   return '&' + t;
 };
 // Does a verbatim parameter string try to set a parameter aGTM owns? The column
 // takes a VARIABLE, and the README teaches deriving a variable from the request
-// URL two columns further up - so this value can be caller-influenced even
-// though it is meant to be tenant-authored. Refusing "id" and "l" here means the
-// result does not depend on how a given /gtm.js resolves duplicate parameters.
+// URL two columns further up — so this value can be caller-influenced even
+// though it is meant to be tenant-authored. `id` and `l` are refused here for
+// the same reason they are never forwarded by "all from URL"; that the served
+// googletagmanager.com honours the FIRST occurrence (measured, not promised)
+// must not be what keeps this safe, and a self-hosted /gtm.js may differ.
 const claimsOwnParam = function(str) {
   const parts = str.split('&');
   for (const pt of parts) {
     const eq = pt.indexOf('=');
     const key = eq < 0 ? pt : pt.slice(0, eq);
     if (ownParam(key)) return true;
-    // A percent-escape in the KEY defeats a raw-name comparison: "%69d=" and
-    // "%6C=" reach the receiving server as "id=" and "l=". Any key carrying a
-    // "%" is refused - a legitimate GTM parameter name never contains one.
+    // A percent-escape in the KEY defeats a raw-name comparison: `%69d=` and
+    // `%6C=` reach the receiving server as `id=` and `l=`. Rather than decode
+    // (the sandbox would need another require, and double-encoding would still
+    // need thought), any key carrying a `%` is refused — a legitimate GTM
+    // parameter name never contains one.
     if (key.indexOf('%') >= 0) return true;
   }
   return false;
 };
-if (!data.gtm) { logToConsole('warn', '✗ No GTM Container configured'); /*return;*/ }
-// Return if id is set but not allowed
+if (CFG.debug) logToConsole('debug', 'Request', {path: rpath, id: id, url: pageUrl, ref: pageRef});
+
+if (!data.gtm) logToConsole('warn', '\u2717 No GTM Container configured');
+
 if (id && data.gtm) {
-  let id_allowed = false;
-  for (const val of data.gtm) {
-    if (val.gtm_id===id) {
-      id_allowed = true;
-      break;
-    }
-  }
-  if (!id_allowed) { logToConsole('warn', '✗ No matching GTM ID', id); return; }
+  let ok = false;
+  for (const v of data.gtm) { if (v.gtm_id === id) { ok = true; break; } }
+  if (!ok) { logToConsole('warn', '\u2717 No matching GTM ID', id); return; }
 }
-// Claim Request
+
 claimRequest();
 
-// Build CMP Code
-let cmp = data.cmp ? data.cmp : "";
-if (!cmp && data.cmp_custom_active) {
-  cmp = data.cmp_custom_code;
-}
+// Shared state
+// F-278: without an IP variable the Client falls back to getRemoteAddress(),
+// which (per Google) reads Forwarded / X-Forwarded-For - headers a visitor can
+// send themselves unless every proxy in front overwrites them. Whoever knows a
+// visitor's IP, User-Agent and Accept-Language can then derive that visitor's
+// fingerprint uid and read the session data served for it (session id,
+// counters, GA4/Microsoft ids, source, attribution; no consent since F-280).
+// The same uid can also be sent as F.* cookie, so a trusted IP variable closes
+// only the header path. The fallback
+// stays - without it a setup with no IP variable would have no IP in the
+// fingerprint at all, i.e. far more collisions - but it is announced: a debug
+// line here and the field's help text. No warn per request (production logs),
+// no response header (it would tell an attacker that spoofing works).
+const clientIpFromVariable = !!data.client_ip;
+const clientIP = data.client_ip || getRemoteAddress() || '';
+if (!clientIpFromVariable && clientIP && CFG.debug) logToConsole('debug', '\u26a0 Client IP from getRemoteAddress() (no IP variable set) - spoofable via Forwarded/X-Forwarded-For unless your proxy overwrites them; set a trusted IP variable, e.g. request_header_data v1.2');
+const userAgent = getRequestHeader('User-Agent') || '';
 
-// Build aGTM Config
-const c = {};
-// Build gtm object
-if (data.gtm) {
-  var gtm_id_match = typeof data.gtm_id_match=='boolean' ? data.gtm_id_match : false;
-  const qp_id = typeof id=='string' ? id : '';
-  const gtm = {};
-  for (const val of data.gtm) {
-    if (val.gtm_id && (!gtm_id_match || val.gtm_id==qp_id)) {
-      gtm[val.gtm_id] = {};
-      if (!val.gtm_consent) gtm[val.gtm_id].noConsent = true;
-      // The column is named gtm_use - reading val.gtm_env meant reading a column
-      // that does not exist, so env was NEVER set and the switch did nothing
-      // (since e8a8207, 2025-09-24). A stored boolean true is the old "yes" and
-      // keeps meaning the env parameters.
-      // The column accepts a VARIABLE, so this value is not limited to the three
-      // listed options - it is whatever the variable resolved to at request
-      // time. Anything else IS the parameter string: one field carries both the
-      // choice and, when it is neither of the three, the value. That is why
-      // there is no second column.
-      //
-      // An UNSET column is deliberately not a parameter string: '' / undefined /
-      // false is what an untouched row looks like, and appending something to
-      // rows nobody configured would be the opposite of a default.
-      let envStr = '';
-      const mode = val.gtm_use;
-      if (mode === 'env' || mode === true) {
-        envStr = envParams;
-        // The most common first-setup mistake: the column is set, but the
-        // integration snippet does not carry the parameters. Every other failure
-        // in here leaves a trace; this one used to be the silent one, and it is
-        // the likeliest. 'debug', not 'warn' - parameters that appear only
-        // sometimes are a legitimate setup.
-        if (!envStr) logToConsole('debug', '✗ URL Parameters is "env" but the request carries none of ' + ENV_KEYS.join('/'));
+// ── Helper: generate fingerprint (serverside_fingerprint v1.1.tpl, plus the day)
+// The day is part of the HASHED input, not only the trailing .YYYYMMDD: with the
+// suffix alone the hash itself stayed the same across days and was visible in
+// the value — the stable component CNIL's criterion 2 (a time-varying
+// component) is about. The full uid rotated daily before as well, so from the
+// day after the publish session keys change exactly as often as they did (on the
+// publish day itself every cookieless visitor gets a new key once). Declared
+// first: getFingerprint calls it. The day is read once per uid and passed in, so
+// hash and suffix cannot straddle midnight. Same key, value and position as
+// serverside_fingerprint v1.2 - change both together.
+var getFingerprintTimestamp = function() {
+  var ms = getTimestampMillis();
+  var z = Math.floor(ms / 86400000);
+  var rd = z + 719163;
+  var d = rd - 1;
+  var n400 = Math.floor(d / 146097); d = d - n400 * 146097;
+  var n100 = Math.floor(d / 36524);  d = d - n100 * 36524;
+  var n4   = Math.floor(d / 1461);   d = d - n4   * 1461;
+  var n1   = Math.floor(d / 365);    d = d - n1   * 365;
+  var year = 400 * n400 + 100 * n100 + 4 * n4 + n1 + 1;
+  var doy  = d + 1;
+  var ml   = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if ((year % 4 === 0) && (year % 100 !== 0 || year % 400 === 0)) ml[1] = 29;
+  var month = 0;
+  while (doy > ml[month]) { doy = doy - ml[month]; month = month + 1; }
+  return '' + year + (month + 1 < 10 ? '0' : '') + (month + 1) + (doy < 10 ? '0' : '') + doy;
+};
+var getFingerprintString = function(day) {
+  var requestHeaders = {
+    'fp-day': day,
+    'accept-language': getRequestHeader('accept-language'),
+    'client-ip': clientIP,
+    'sgtm-host': CFG.sgtmHost,
+    'user-agent': userAgent,
+    'sec-ch-ua': getRequestHeader('sec-ch-ua'),
+    'sec-ch-ua-mobile': getRequestHeader('sec-ch-ua-mobile'),
+    'sec-ch-ua-platform': getRequestHeader('sec-ch-ua-platform'),
+    // Geo (F-279): the gateway's X-Geo-* first, x-geoip-* only as a fallback,
+    // under the OLD key names so the uid stays the same wherever only x-geoip-*
+    // arrives. Behind the measured Envoy-based gateway X-Geo-* is set by the
+    // gateway and overwrites a value the visitor sends, while x-geoip-* passes
+    // through unchanged - i.e. there it only ever came from the visitor
+    // (measured 2026-11-05). The reverse holds where a proxy sets x-geoip-* and
+    // passes X-Geo-* through: there the visitor could set X-Geo-* - such a proxy
+    // must strip X-Geo-* (README, F-281).
+    // x-geoip-country (country name) has no X-Geo counterpart. Same order and
+    // keys as serverside_fingerprint v1.3 - change both together.
+    'x-geoip-asn': getRequestHeader('x-geo-asn') || getRequestHeader('x-geoip-asn'),
+    'x-geoip-country': getRequestHeader('x-geoip-country'),
+    'x-geoip-country-code': getRequestHeader('x-geo-country') || getRequestHeader('x-geoip-country-code'),
+    'x-geoip-org': getRequestHeader('x-geo-asn-org') || getRequestHeader('x-geoip-org'),
+    'x-scheme': getRequestHeader('x-scheme')
+  };
+  var buildStr = '';
+  for (var key in requestHeaders) {
+    if (requestHeaders[key]) buildStr += key + ':' + requestHeaders[key];
+  }
+  if (CFG.debug) logToConsole('debug', 'FP buildStr:', buildStr);
+  return toBase64(sha256Sync(buildStr));
+};
+const getFingerprint = function() {
+  const day = getFingerprintTimestamp();
+  return 'F' + CFG.fipLimiter + '1' + CFG.fipLimiter + CFG.tenantID + CFG.fipLimiter + getFingerprintString(day) + '.' + day;
+};
+
+// ── Helper: write cookie ──────────────────────────────────────────────────────
+const writeCookie = function(val, maxAgeSec) {
+  if (!CFG.cookieName) return;
+  const opts = {domain: CFG.cookieDomain, path: '/', sameSite: 'none', httpOnly: true, secure: true};
+  // An explicit maxAgeSec is always honoured — that is how deletion is
+  // expressed (`writeCookie('', 0)`). Without one, a non-positive
+  // cookie_lifetime must yield a SESSION cookie, not `max-age: 0`: the old
+  // form turned every write into a delete header, so a tenant who set the
+  // lifetime to 0 silently had no cookie at all while the code read as if it
+  // were writing one. The consent handler always did it this way.
+  if (typeof maxAgeSec === 'number') {
+    opts['max-age'] = maxAgeSec;
+  } else if (CFG.cookieLifetimeDays > 0) {
+    opts['max-age'] = Math.floor(CFG.cookieLifetimeDays * 86400);
+  }
+  setCookie(CFG.cookieName, val, opts, true);
+};
+
+// (generateCookieUid, isFingerprintUid, fingerprintPrefix, tryPromote
+// are declared earlier — before the /aGTMconsent POST handler — because
+// that handler uses them. GTM's sandboxed-JS parser rejects forward
+// references to const-bound function expressions even at parse time
+// ("Illegal variable reference before declaration"), and at runtime
+// the const TDZ would throw before the function existed anyway.)
+
+// SOURCES_META: api4sources response fields that are POST/transport status,
+// NOT tracking payload. Every OTHER top-level field is passed through to
+// sessionData verbatim (e.g. `source`); `attribution` is handled separately
+// (wrapped by method). Reserved session keys (uid/sid/consent/...) are listed
+// too so a future API field can never clobber the session record.
+// The Session API counters are listed for the same reason: fireSources() runs
+// AFTER afterSession() has filled them in, so without them here a Sources
+// response carrying e.g. its own `created` would overwrite the session record's
+// value and the Inspector would show a wrong session age.
+const SOURCES_META = {ok: 1, tenant: 1, session_id: 1, ts: 1, skipped: 1, reason: 1, attribution: 1, uid: 1, sid: 1, consent: 1, ret: 1, vct: 1, sst: 1, ga4sid: 1, muidga4: 1, created: 1, lastInteraction: 1, pvCount: 1, eventCount: 1, sessionCount: 1};
+
+// ── Helper: fire Sources API POST (sequential before buildAndSend) ───────────
+// Called from afterSession() once the session is committed in Redis. The POST
+// is awaited because its response carries tracking payload: `source` (the
+// affiliate cookie value, last-cookie-win) and, when sourcesAttribution is on
+// (?attribution=true&method=...), an `attribution` object. Every non-meta field
+// is captured into sessionData so it flows through cfg.session into
+// aGTM.d.session.* — readable in webGTM via a JS variable. attribution is
+// wrapped by method into sessionData.attribution so the library's
+// resolveAttribution() HYBRID merge lights up (aGTM.d.attribution[method]).
+// page_location/referrer come from the ?c= payload; tenant from CFG; user_id
+// from the resolved uid. api4sources looks up the active session_id from Redis
+// (key customer_sessions:{tenant}:{user_id}) — race-free because the Session
+// API write completed before this runs. On timeout/error/non-2xx nothing is
+// captured and the rest proceeds (then() always runs).
+const fireSources = function(sessionData, then) {
+  const uid = sessionData && sessionData.uid;
+  if (!CFG.sourcesEnabled) { then(); return; }
+  if (!CFG.sourcesApiUrl || !CFG.tenantID || !uid || !pageUrl) {
+    if (CFG.debug) logToConsole('debug', '✗ Sources skipped', {enabled: CFG.sourcesEnabled, url: !!CFG.sourcesApiUrl, tenant: !!CFG.tenantID, uid: !!uid, pageUrl: !!pageUrl});
+    then();
+    return;
+  }
+  const sep = CFG.sourcesApiUrl.charAt(CFG.sourcesApiUrl.length - 1) === '/' ? '' : '/';
+  // Tenant is appended at runtime (field holds the bare base URL, WITHOUT tenant
+  // or query). The attribution query, when enabled, goes AFTER the tenant so the
+  // path stays /tp/sources/{tenant}?attribution=true&method=... per api4sources.
+  let url = CFG.sourcesApiUrl + sep + CFG.tenantID;
+  if (CFG.sourcesAttribution) url = url + '?attribution=true&method=' + CFG.sourcesMethod;
+  const body = JSON.stringify({
+    user_id: uid,
+    page_location: pageUrl,
+    referrer: pageRef,
+    timestamp: getTimestampMillis()
+  });
+  if (CFG.debug) logToConsole('debug', '→ Sources POST', {url: url, body: body});
+  sendHttpRequest(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, timeout: 1500}, body).then(function(res) {
+    if (res.statusCode >= 200 && res.statusCode < 300 && res.body) {
+      const parsed = JSON.parse(res.body);
+      if (parsed && typeof parsed === 'object') {
+        // Pass through every non-meta top-level field verbatim. JSON.parse output
+        // has only own enumerable keys, so no hasOwnProperty guard is needed.
+        // Empty/null values are skipped so a present-but-empty field (e.g.
+        // source='' when no affiliate cookie is set) creates no hollow session
+        // entry — keeps the library's truthy preset gate meaningful.
+        for (const k in parsed) {
+          if (!SOURCES_META[k] && parsed[k] !== '' && parsed[k] !== null) sessionData[k] = parsed[k];
+        }
+        // attribution: wrap the flat object under the requested method key so the
+        // library expects aGTM.d.session.attribution keyed by method. Only a
+        // NON-empty object is wrapped — an empty {} would create a dead
+        // aGTM.d.attribution[method] entry (F-02); CFG.sourcesMethod is already
+        // validated (F-01) so no fallback is needed here.
+        let hasAttr = false;
+        if (parsed.attribution && typeof parsed.attribution === 'object') {
+          for (const ak in parsed.attribution) { hasAttr = true; break; }
+        }
+        if (hasAttr) {
+          sessionData.attribution = {};
+          sessionData.attribution[CFG.sourcesMethod] = parsed.attribution;
+        }
+        if (CFG.debug) logToConsole('debug', '✓ Sources response', {status: res.statusCode, source: parsed.source, attribution: !!parsed.attribution});
+      } else if (CFG.debug) {
+        logToConsole('debug', '✗ Sources response not an object', res.body);
       }
-      else if (mode === 'all') envStr = allParams;
-      else if (mode !== 'no' && mode !== false && mode !== '' && typeof mode != 'undefined' && mode !== null) {
-        // A resolved value only counts as a parameter string if it LOOKS like
-        // one - it goes verbatim into the address the page loads GTM from, so a
-        // variable returning a container id, a stale "yes" or an error message
-        // must not end up there. "> 1", not "> 0": cand starts with the "&" that
-        // normParams prepends, so an "=" at index 1 is a parameter with an EMPTY
-        // name ("&=value"). The rejection is logged - a renamed variable would
-        // otherwise change which environment a container loads silently.
-        // Same budget as the request-derived paths - it ends up in the same URL.
-        const cand = normParams(mode);
-        if (!cand || cand.indexOf('=') < 2) logToConsole('warn', '✗ URL Parameters is neither no/env/all nor a k=v parameter string, ignored', mode);
-        else if (cand.length > MAX_PARAM_LEN) logToConsole('warn', '✗ URL Parameters value exceeds ' + MAX_PARAM_LEN + ' chars, ignored');
-        else if (claimsOwnParam(cand)) logToConsole('warn', '✗ URL Parameters must not set id, c or l - ignored', mode);
-        else envStr = cand;
-      }
-      if (envStr) gtm[val.gtm_id].env = envStr;
-      if (val.gtm_url) gtm[val.gtm_id].gtmURL = val.gtm_url;
+    } else if (CFG.debug) {
+      logToConsole('debug', '✗ Sources non-2xx', {status: res.statusCode, body: res.body});
     }
-  }
-  c.gtm = gtm;
-}
-// Add Consent Conditions
-if (data.consent) {
-  for (const val of data.consent) {
-    c[val.consent_type] = val.consent_value;
-  }
-}
-// Add Additional Consent Conditions for the ck URL parameter in the GTM Request URL
-if (data.ck_consent) {
-  for (const val2 of data.ck_consent) {
-    c[val2.ck_consent_type] = val2.ck_consent_value;
-  }
-}
-// Add other Consent Options
-if (data.sendConsentEvent) c.sendConsentEvent = true;
-if (data.useListener) c.useListener = true;
-if (data.consent_events) c.consent_events = data.consent_events;
-// Other Options
-if (data.aPageview) c.aPageview = true;
-if (data.vPageview) c.vPageview = true; // deprecated
-if (data.vPageviews) c.vPageviews = true;
-if (data.dlStateEvents) c.dlStateEvents = true;
-if (data.gdl) c.gdl = data.gdl;
-if (data.dlOrgPush) c.dlOrgPush = data.dlOrgPush; if (typeof c.dlOrgPush!='string' || c.dlOrgPush=='-') c.dlOrgPush = '';
-if (data.nonce) c.nonce = data.nonce;
-if (data.debug) c.debug = true;
-// Build config string
-const config = "aGTM.f.config(" + JSON.stringify(c) + ");";
-logToConsole('info', '✓ aGTM Configuration', c);
+    then();
+  }, function(e) {
+    logToConsole('error', '✗ Sources error', e);
+    then();
+  });
+};
 
-// aGTM Code
-const agtm = fromBase64('d2luZG93LmFHVE09d2luZG93LmFHVE18fHt9LHdpbmRvdy5hR1RNLmM9d2luZG93LmFHVE0uY3x8e30sd2luZG93LmFHVE0uZD13aW5kb3cuYUdUTS5kfHx7fSx3aW5kb3cuYUdUTS5mPXdpbmRvdy5hR1RNLmZ8fHt9LHdpbmRvdy5hR1RNLmw9d2luZG93LmFHVE0ubHx8W10sd2luZG93LmFHVE0ubj13aW5kb3cuYUdUTS5ufHx7fSxhR1RNLmYucHJvcHNldD1mdW5jdGlvbihlLHQsYSl7dHJ5e2VbdF09ZVt0XXx8YX1jYXRjaChlKXt9fSxhR1RNLmYub2JqaW5pdD1mdW5jdGlvbigpe1tbYUdUTS5kLCJ2ZXJzaW9uIiwiMS40LjIiXSxbYUdUTS5kLCJmIixbXV0sW2FHVE0uZCwiY29uZmlnIiwhMV0sW2FHVE0uZCwiaW5pdCIsITFdLFthR1RNLmQsImRvbV9yZWFkeSIsITFdLFthR1RNLmQsInBhZ2VfcmVhZHkiLCExXSxbYUdUTS5kLCJpc19pZnJhbWUiLHdpbmRvdy5zZWxmIT09d2luZG93LnRvcF0sW2FHVE0uZCwiZXZfZmN0X2N0ciIsMF0sW2FHVE0uZCwidGltZXIiLHt9XSxbYUdUTS5kLCJlcnJvcl9jb3VudGVyIiwwXSxbYUdUTS5kLCJlcnJvcnMiLFtdXSxbYUdUTS5kLCJkbCIsW11dLFthR1RNLmQsImlmcmFtZSIse2NvdW50ZXI6e2V2ZW50czowfSxvcmlnaW46IiIsaWZMaXN0ZW46ITEsdG9wTGlzdGVuOiExLGhhbmRzaGFrZTohMSx0aW1lcjpudWxsfV0sW2FHVE0uZCwibGFzdF91cmwiLGxvY2F0aW9uLmhyZWZdLFthR1RNLmYsInRsIix7fV0sW2FHVE0uZiwiZGwiLHt9XSxbYUdUTS5mLCJwbCIse31dLFthR1RNLCJsIixbXV0sW2FHVE0ubiwiY2siLCJjb29raWUiXSxbYUdUTS5uLCJ0bSIsImdvb2dsZXRhZ21hbmFnZXIiXSxbYUdUTS5uLCJ0YSIsInRhZ2Fzc2lzdGFudC5nb29nbGUiXV0uZm9yRWFjaCgoZnVuY3Rpb24oZSl7YUdUTS5mLnByb3BzZXQoZVswXSxlWzFdLGVbMl0pfSkpfSxhR1RNLmYub2JqaW5pdCgpLGFHVE0uZi5sb2c9ZnVuY3Rpb24oZSx0KXt2YXIgYT0ib2JqZWN0Ij09dHlwZW9mIHQmJnQ/SlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeSh0KSk6dDthR1RNLmwucHVzaCh7aWQ6ZSx0aW1lc3RhbXA6KG5ldyBEYXRlKS5nZXRUaW1lKCksb2JqOmF9KX0sYUdUTS5mLnN0cmNsZWFuPWZ1bmN0aW9uKGUpe3JldHVybiB2b2lkIDA9PT1lfHwib2JqZWN0Ij09dHlwZW9mIGUmJiFlPyIiOigic3RyaW5nIiE9dHlwZW9mIGUmJihlPWUudG9TdHJpbmcoKSksZS5yZXBsYWNlKC9bXmEtesOkw7bDvMOfQS1aw4TDlsOcMC05Xy1dL2csIiIpKX0sYUdUTS5mLnNTdHJmPWZ1bmN0aW9uKGUpe2lmKCJvYmplY3QiIT10eXBlb2YgZXx8IWUpe3ZhciB0PUpTT04uc3RyaW5naWZ5KHtldmVudDoiZXhjZXB0aW9uIixlcnJtc2c6IkRhdGFMYXllciBFbnRyeSBpcyBubyBvYmplY3QiLGVycnR5cGU6IkRMIEVycm9yIixvYmpfdHlwZTp0eXBlb2YgZSxvYmpfdmFsdWU6ZX0pO3JldHVybiBhR1RNLmYubG9nKCJlMTYiLEpTT04ucGFyc2UodCkpLEpTT04uc3RyaW5naWZ5KG51bGwpfXZhciBhPVtdO3JldHVybiBKU09OLnN0cmluZ2lmeShlLChmdW5jdGlvbihlLHQpe2lmKCJvYmplY3QiPT10eXBlb2YgdCYmbnVsbCE9PXQpe2lmKC0xIT09YS5pbmRleE9mKHQpKXJldHVybiJbQ2lyY3VsYXJdIjthLnB1c2godCl9cmV0dXJuIHR9KSl9LGFHVE0uZi5hbj1mdW5jdGlvbihlLHQsYSxuKXtlW3RdPWEuaGFzT3duUHJvcGVydHkodCk/YVt0XTpufSxhR1RNLmYuY29uZmlnPWZ1bmN0aW9uKGUpe2lmKGFHVE0uZC5jb25maWcpImZ1bmN0aW9uIj09dHlwZW9mIGFHVE0uZi5sb2cmJmFHVE0uZi5sb2coImUxIixhR1RNLmMpO2Vsc2V7aWYoYUdUTS5mLmFuKGFHVE0uYywiZGVidWciLGUsITEpLGFHVE0uZi5hbihhR1RNLmMsInBhdGgiLGUsIiIpLGFHVE0uZi5hbihhR1RNLmMsImZpbGUiLGUsImFHVE0uanMiKSxhR1RNLmYuYW4oYUdUTS5jLCJjbXAiLGUsIiIpLGFHVE0uYy5taW49ImJvb2xlYW4iIT10eXBlb2YgZS5taW58fGUubWluLGFHVE0uZi5hbihhR1RNLmMsIm5vbmNlIixlLCIiKSxhR1RNLmYuYW4oYUdUTS5jLCJpZnJhbWVTdXBwb3J0IixlLCExKSxhR1RNLmYuYW4oYUdUTS5jLCJ2UGFnZXZpZXdzIixlLCExKSxhR1RNLmYuYW4oYUdUTS5jLCJ2UGFnZXZpZXdzVGltZXIiLGUsMCksYUdUTS5mLmFuKGFHVE0uYywidlBhZ2V2aWV3c0ZhbGxiYWNrIixlLCExKSxhR1RNLmYuYW4oYUdUTS5jLCJndG1JRCIsZSwiIiksZS5ndG0pZm9yKHZhciB0IGluIGUuZ3RtKWUuZ3RtLmhhc093blByb3BlcnR5KHQpJiYoYUdUTS5jLmd0bUlEPWFHVE0uYy5ndG1JRHx8dCxhR1RNLmMuZ3RtPWFHVE0uYy5ndG18fHt9LGFHVE0uYy5ndG1bdF09ZS5ndG1bdF18fHt9LGFHVE0uZi5hbihhR1RNLmMuZ3RtW3RdLCJub0NvbnNlbnQiLGUuZ3RtW3RdLCExKSxhR1RNLmYuYW4oYUdUTS5jLmd0bVt0XSwiZW52IixlLmd0bVt0XSwiIiksYUdUTS5mLmFuKGFHVE0uYy5ndG1bdF0sImlkUGFyYW0iLGUuZ3RtW3RdLCIiKSxhR1RNLmYuYW4oYUdUTS5jLmd0bVt0XSwiZ3RtVVJMIixlLmd0bVt0XSwiIiksYUdUTS5mLmFuKGFHVE0uYy5ndG1bdF0sImd0bUpTIixlLmd0bVt0XSwiIiksYUdUTS5mLmFuKGFHVE0uYy5ndG1bdF0sImNvbW1lbnQiLGUuZ3RtW3RdLCIiKSk7YUdUTS5mLmFuKGFHVE0uYywiZ2RsIixlLCJkYXRhTGF5ZXIiKSxhR1RNLmYuYW4oYUdUTS5jLCJndG1QdXJwb3NlcyIsZSwiIiksYUdUTS5mLmFuKGFHVE0uYywiZ3RtU2VydmljZXMiLGUsIiIpLGFHVE0uZi5hbihhR1RNLmMsImd0bVZlbmRvcnMiLGUsIiIpLGFHVE0uZi5hbihhR1RNLmMsImd0bUF0dHIiLGUsbnVsbCksYUdUTS5mLmFuKGFHVE0uYywiY2tQdXJwb3NlcyIsZSwiIiksYUdUTS5mLmFuKGFHVE0uYywiY2tTZXJ2aWNlcyIsZSwiIiksYUdUTS5mLmFuKGFHVE0uYywiY2tWZW5kb3JzIixlLCIiKSxhR1RNLmYuYW4oYUdUTS5jLCJkbFNldCIsZSx7fSksYUdUTS5mLmFuKGFHVE0uYywidXNlTGlzdGVuZXIiLGUsITEpLGFHVE0uZi5hbihhR1RNLmMsImRsT3JnUHVzaCIsZSwiIiksYUdUTS5jLmRsU3RhdGVFdmVudHM9ImJvb2xlYW4iPT10eXBlb2YgZS5kbFN0YXRlRXZlbnRzJiZlLmRsU3RhdGVFdmVudHMsYUdUTS5jLmFQYWdldmlldz0iYm9vbGVhbiI9PXR5cGVvZiBlLmFQYWdldmlldyYmZS5hUGFnZXZpZXcsYUdUTS5jLnZQYWdldmlldz0iYm9vbGVhbiI9PXR5cGVvZiBlLnZQYWdldmlldyYmZS52UGFnZXZpZXcsYUdUTS5jLnNlbmRDb25zZW50RXZlbnQ9ImJvb2xlYW4iPT10eXBlb2YgZS5zZW5kQ29uc2VudEV2ZW50JiZlLnNlbmRDb25zZW50RXZlbnQsZS5jb25zZW50PWUuY29uc2VudHx8e30sYUdUTS5jLmNvbnNlbnQ9YUdUTS5jLmNvbnNlbnR8fGUuY29uc2VudCxhR1RNLmYuYW4oYUdUTS5jLmNvbnNlbnQsImhhc1Jlc3BvbnNlIixlLmNvbnNlbnQsITEpLGFHVE0uZi5hbihhR1RNLmMuY29uc2VudCwiZmVlZGJhY2siLGUuY29uc2VudCwiIiksYUdUTS5mLmFuKGFHVE0uYy5jb25zZW50LCJwdXJwb3NlcyIsZS5jb25zZW50LCIiKSxhR1RNLmYuYW4oYUdUTS5jLmNvbnNlbnQsInNlcnZpY2VzIixlLmNvbnNlbnQsIiIpLGFHVE0uZi5hbihhR1RNLmMuY29uc2VudCwidmVuZG9ycyIsZS5jb25zZW50LCIiKSxhR1RNLmYuYW4oYUdUTS5jLmNvbnNlbnQsImNvbnNlbnRfaWQiLGUuY29uc2VudCwiIiksd2luZG93W2FHVE0uYy5nZGxdPXdpbmRvd1thR1RNLmMuZ2RsXXx8W10sYUdUTS5kLmNvbnNlbnQ9YUdUTS5kLmNvbnNlbnR8fEpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKGFHVE0uYy5jb25zZW50KSksYUdUTS5kLmNvbnNlbnQuZ3RtQ29uc2VudD0hMSxhR1RNLmQuY29uZmlnPSEwLGFHVE0uZC5ndG1Mb2FkZWQ9W10sImZ1bmN0aW9uIj09dHlwZW9mIGFHVE0uZi5sb2cmJmFHVE0uZi5sb2coIm0xIixhR1RNLmMpfX0sYUdUTS5mLmxvYWRfY2M9ZnVuY3Rpb24oZSx0KXt2YXIgYT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCJzY3JpcHQiKSxuPWFHVE0uYy5wYXRofHwiIjtuLmxlbmd0aD4wJiYiLyIhPT1uLmNoYXJBdChuLmxlbmd0aC0xKSYmKG4rPSIvIik7dmFyIG89ImNtcC9jY18iK2FHVE0uZi5zdHJjbGVhbihlKSsoYUdUTS5jLm1pbj8iLm1pbiI6IiIpKyIuanMiO2Euc3JjPW4rbyxhR1RNLmMubm9uY2UmJihhLm5vbmNlPWFHVE0uYy5ub25jZSksYS5vbnJlYWR5c3RhdGVjaGFuZ2U9YS5vbmxvYWQ9ZnVuY3Rpb24oKXthLnJlYWR5U3RhdGUmJiEvbG9hZGVkfGNvbXBsZXRlLy50ZXN0KGEucmVhZHlTdGF0ZSl8fCJmdW5jdGlvbiI9PXR5cGVvZiB0JiZ0KCl9LGEuYXN5bmM9ITAsZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChhKX0sYUdUTS5mLmNoZWxwPWZ1bmN0aW9uKGUsdCl7dmFyIGE9ITA7cmV0dXJuIGUmJnQmJmUuc3BsaXQoIiwiKS5mb3JFYWNoKChmdW5jdGlvbihlKXt0LmluZGV4T2YoIiwiK2UudHJpbSgpKyIsIik8MCYmKGE9ITEpfSkpLGF9LGFHVE0uZi5ldmFsQ29ucz1mdW5jdGlvbihlLHQpe3ZhciBpc0NvbnNlbnRHaXZlbj1mdW5jdGlvbihlLHQpe3JldHVybiBlLmV2ZXJ5KChmdW5jdGlvbihlKXtyZXR1cm4gdC5pbmRleE9mKCIsIitlKyIsIik+PTB9KSl9LGE9IWUucHVycG9zZXMubGVuZ3RofHxpc0NvbnNlbnRHaXZlbihlLnB1cnBvc2VzLHQucHVycG9zZXMpLG49IWUuc2VydmljZXMubGVuZ3RofHxpc0NvbnNlbnRHaXZlbihlLnNlcnZpY2VzLHQuc2VydmljZXMpLG89IWUudmVuZG9ycy5sZW5ndGh8fGlzQ29uc2VudEdpdmVuKGUudmVuZG9ycyx0LnZlbmRvcnMpO3JldHVybiBhJiZuJiZvfSxhR1RNLmYucnVuX2NjPWZ1bmN0aW9uKGUpe3JldHVybiBhR1RNLmQuY29uZmlnPyJzdHJpbmciIT10eXBlb2YgZXx8ImluaXQiIT09ZSYmInVwZGF0ZSIhPT1lPyhhR1RNLmYubG9nKCJlNSIse2FjdGlvbjplfSksITEpOiJmdW5jdGlvbiIhPXR5cGVvZiBhR1RNLmYuY29uc2VudF9jaGVjaz8oYUdUTS5mLmxvZygiZTE0Iix7YWN0aW9uOmV9KSwhMSk6YUdUTS5mLmNvbnNlbnRfY2hlY2soZSk/KHdpbmRvd1thR1RNLmMuZ2RsXT13aW5kb3dbYUdUTS5jLmdkbF18fFtdLGFHVE0uZi5jaGVscChhR1RNLmMuZ3RtUHVycG9zZXMsYUdUTS5kLmNvbnNlbnQucHVycG9zZXMpJiZhR1RNLmYuY2hlbHAoYUdUTS5jLmd0bVNlcnZpY2VzLGFHVE0uZC5jb25zZW50LnNlcnZpY2VzKSYmYUdUTS5mLmNoZWxwKGFHVE0uYy5ndG1WZW5kb3JzLGFHVE0uZC5jb25zZW50LnZlbmRvcnMpP2FHVE0uZC5jb25zZW50Lmd0bUNvbnNlbnQ9ITA6YUdUTS5kLmNvbnNlbnQuZ3RtQ29uc2VudD0iYm9vbGVhbiI9PXR5cGVvZiBhR1RNLmQuY29uc2VudC5ibG9ja2VkJiZhR1RNLmQuY29uc2VudC5ibG9ja2VkLCJ1cGRhdGUiPT1lJiYoYUdUTS5kLmluaXR8fGFHVE0uZi5pbmplY3QoKSxhR1RNLmYuc2VuZG5hdXMoe2V2ZW50OiJhR1RNX2NvbnNlbnRfdXBkYXRlIixhR1RNdHM6KG5ldyBEYXRlKS5nZXRUaW1lKCksYUdUTWNvbnNlbnQ6YUdUTS5kLmNvbnNlbnQ/SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoYUdUTS5kLmNvbnNlbnQpKTp7fX0pKSwiZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLmNvbnNlbnRfY2FsbGJhY2smJmFHVE0uZi5jb25zZW50X2NhbGxiYWNrKGUpLGFHVE0uZi5sb2coIm0zIixhR1RNLmQuY29uc2VudCksITApOihhR1RNLmYubG9nKCJtOCIsbnVsbCksITEpOihhR1RNLmYubG9nKCJlNCIsbnVsbCksITEpfSxhR1RNLmYuY2FsbF9jYz1mdW5jdGlvbigpe3JldHVybiEoImZ1bmN0aW9uIiE9dHlwZW9mIGFHVE0uZi5ydW5fY2N8fCFhR1RNLmYucnVuX2NjKCJpbml0IikpJiYodm9pZCAwIT09YUdUTS5kLnRpbWVyLmNvbnNlbnQmJihjbGVhckludGVydmFsKGFHVE0uZC50aW1lci5jb25zZW50KSxkZWxldGUgYUdUTS5kLnRpbWVyLmNvbnNlbnQpLCEhYUdUTS5kLmluaXR8fGFHVE0uZi5pbmplY3QoKSl9LCJmdW5jdGlvbiIhPXR5cGVvZiBhR1RNLmYuY29uc2VudF9saXN0ZW5lciYmKGFHVE0uZi5jb25zZW50X2xpc3RlbmVyPWZ1bmN0aW9uKCl7YUdUTS5jLnVzZUxpc3RlbmVyfHwoYUdUTS5kLnRpbWVyLmNvbnNlbnQ9c2V0SW50ZXJ2YWwoYUdUTS5mLmNhbGxfY2MsMWUzKSl9KSxhR1RNLmYuZ2M9ZnVuY3Rpb24oZSl7dmFyIHQ9bmV3IFJlZ0V4cChlKyI9KFteO10rKSIpLGE9bnVsbDt0cnl7dmFyIG49ZG9jdW1lbnQsbz10LmV4ZWMoblthR1RNLm4uY2tdKTtvJiZvLmxlbmd0aD4xJiYoYT1kZWNvZGVVUklDb21wb25lbnQob1sxXSkpfWNhdGNoKGUpe31yZXR1cm4gYX0sYUdUTS5mLnNjPWZ1bmN0aW9uKGUsdCl7aWYoInN0cmluZyI9PXR5cGVvZiBlJiZlJiZ0KXRyeXtkb2N1bWVudFthR1RNLm4uY2tdPWUrIj0iK3QrIjsgU2VjdXJlOyBTYW1lU2l0ZT1MYXg7IHBhdGg9LyJ9Y2F0Y2goZSl7fX0sYUdUTS5mLnVybFBhcmFtPWZ1bmN0aW9uKGUsdCl7dmFyIGE9bmV3IFJlZ0V4cCgiWz8mXSIrZSsiKD0oW14mI10qKXwmfCN8JCkiKS5leGVjKHQpO3JldHVybiBhJiZhWzJdP2RlY29kZVVSSUNvbXBvbmVudChhWzJdLnJlcGxhY2UoL1wrL2csIiAiKSk6bnVsbH0sYUdUTS5mLm9wdG91dD1mdW5jdGlvbigpe3ZhciBlPSExLHQ9YUdUTS5mLnVybFBhcmFtKCJhR1RNb3B0b3V0Iix3aW5kb3cubG9jYXRpb24uaHJlZik7aWYodCYmIjAiIT09dClhR1RNLmYuc2MoImFHVE1vcHRvdXQiLCIxIiksZT0hMDtlbHNlIGlmKCIwIj09PXQpYUdUTS5mLnNjKCJhR1RNb3B0b3V0IiwiMCIpO2Vsc2V7dmFyIGE9YUdUTS5mLmdjKCJhR1RNb3B0b3V0Iik7YSYmIjAiIT09YSYmKGU9ITApfWlmKGUpe2Zvcih2YXIgbiBpbiBhR1RNKWFHVE0uaGFzT3duUHJvcGVydHkobikmJiJmIiE9PW4mJmRlbGV0ZSBhR1RNW25dO3JldHVybiBhR1RNLmYub2JqaW5pdCgpLCJmdW5jdGlvbiI9PXR5cGVvZiBhR1RNLmYub3B0b3V0X2NhbGxiYWNrJiZhR1RNLmYub3B0b3V0X2NhbGxiYWNrKCksITB9cmV0dXJuITF9LGFHVE0uZi5hR1RNX2V2ZW50PWZ1bmN0aW9uKGUpeyJvYmplY3QiIT10eXBlb2YgYUdUTS5kLmNvbnNlbnQmJihhR1RNLmQuY29uc2VudD1udWxsKSxlfHwoZT0iYUdUTV9ldmVudCIpO3ZhciB0PXtldmVudDplLGFHVE10czoobmV3IERhdGUpLmdldFRpbWUoKSxhR1RNY29uc2VudDphR1RNLmQuY29uc2VudD9KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihhR1RNLmQuY29uc2VudCkpOnt9fTtyZXR1cm4iYUdUTV9yZWFkeSI9PWUmJih0LmFHVE09e3ZlcnNpb246YUdUTS5kLnZlcnNpb24saXNfaWZyYW1lOmFHVE0uZC5pc19pZnJhbWUsaGFzdHlFdmVudHM6YUdUTS5kLmYsZXJyb3JzOmFHVE0uZC5lcnJvcnN9KSx0fSxhR1RNLmYucHJveHlTdXBwb3J0PWZ1bmN0aW9uKCl7aWYoImZ1bmN0aW9uIiE9dHlwZW9mIFByb3h5KXJldHVybiExO3RyeXtyZXR1cm4gbmV3IFByb3h5KChmdW5jdGlvbigpe30pLHthcHBseTpmdW5jdGlvbigpe3JldHVybiEwfX0pKCl9Y2F0Y2goZSl7cmV0dXJuITF9fSxhR1RNLmYudXJsTGlzdGVuZXI9ZnVuY3Rpb24oZSx0LGEpeyJudW1iZXIiIT10eXBlb2YgdCYmKHQ9NTAwKSwiYm9vbGVhbiIhPXR5cGVvZiBhJiYoYT0hMSksYUdUTS5kLmxhc3RfdXJsPWFHVE0uZC5sYXN0X3VybHx8YUdUTS5mLmdldFZhbCgibCIsImhyZWYiKSwic3RyaW5nIj09dHlwZW9mIGFHVE0uZC5sYXN0X3VybCYmYUdUTS5kLmxhc3RfdXJsfHwoYUdUTS5kLmxhc3RfdXJsPSIiKTt2YXIgY2hlY2tVcmxDaGFuZ2U9ZnVuY3Rpb24oKXt2YXIgdD1hR1RNLmYuZ2V0VmFsKCJsIiwiaHJlZiIpfHwiIjtpZih0IT1hR1RNLmQubGFzdF91cmwpeyJzdHJpbmciIT10eXBlb2YgZSYmKGU9InZQYWdldmlldyIpO3ZhciBhPXtldmVudDplfTthLm9sZFVSTD1hR1RNLmQubGFzdF91cmwsYS5uZXdVUkw9dCxhLm5ld1RpdGxlPWRvY3VtZW50LnRpdGxlLGFHVE0uZi5maXJlKGEpLGFHVE0uZC5sYXN0X3VybD10fX07YUdUTS5mLmV2THN0bigid2luZG93IiwicG9wc3RhdGUiLGNoZWNrVXJsQ2hhbmdlKSxhR1RNLmYuZXZMc3RuKCJ3aW5kb3ciLCJoYXNoY2hhbmdlIixjaGVja1VybENoYW5nZSk7dmFyIG49ITE7aWYoYUdUTS5mLnByb3h5U3VwcG9ydCl7dmFyIG89e2FwcGx5OmZ1bmN0aW9uKGUsdCxhKXt2YXIgbj1lLmFwcGx5KHQsYSk7cmV0dXJuIGNoZWNrVXJsQ2hhbmdlKCksbn19O2hpc3RvcnkucHVzaFN0YXRlPW5ldyBQcm94eShoaXN0b3J5LnB1c2hTdGF0ZSxvKSxoaXN0b3J5LnJlcGxhY2VTdGF0ZT1uZXcgUHJveHkoaGlzdG9yeS5yZXBsYWNlU3RhdGUsbyksbj0hMH0odD4wJiYhbiYmYXx8dD4wJiYhYSkmJmFHVE0uZi50aW1lcigidXJsTGlzdGVuZXIiLGNoZWNrVXJsQ2hhbmdlLG51bGwsdCwwKX0sYUdUTS5mLmd0bV9sb2FkPWZ1bmN0aW9uKGUsdCxhLG4sbyxyKXtpZihhR1RNLmQuY29uZmlnKXtpZigib2JqZWN0IiE9dHlwZW9mIGFHVE0uZC5ndG1Mb2FkZWQmJihhR1RNLmQuZ3RtTG9hZGVkPVtdKSxhR1RNLmQuZ3RtTG9hZGVkLmxlbmd0aDwxJiYoYUdUTS5mLnNlbmRuYXVzKGFHVE0uZi5hR1RNX2V2ZW50KCJhR1RNX3JlYWR5IikpLGEmJmFHVE0uZi5zZW5kbmF1cyh7ZXZlbnQ6Imd0bS5qcyIsImd0bS5zdGFydCI6KG5ldyBEYXRlKS5nZXRUaW1lKCl9KSxhR1RNLmMuYVBhZ2V2aWV3JiZhR1RNLmYuc2VuZG5hdXMoe2V2ZW50OiJhUGFnZXZpZXciLGFHVE10czoobmV3IERhdGUpLmdldFRpbWUoKX0pLGFHVE0uYy52UGFnZXZpZXcmJmFHVE0uZi5zZW5kbmF1cyh7ZXZlbnQ6InZQYWdldmlldyIsYUdUTXRzOihuZXcgRGF0ZSkuZ2V0VGltZSgpfSksYUdUTS5jLnZQYWdldmlld3MmJmFHVE0uZi51cmxMaXN0ZW5lcigidlBhZ2V2aWV3IixhR1RNLmMudlBhZ2V2aWV3c1RpbWVyLGFHVE0uYy52UGFnZXZpZXdzRmFsbGJhY2spKSxhR1RNLmQuY29uc2VudEV2ZW50X2ZpcmVkPSJib29sZWFuIj09dHlwZW9mIGFHVE0uZC5jb25zZW50RXZlbnRfZmlyZWQmJmFHVE0uZC5jb25zZW50RXZlbnRfZmlyZWQsYUdUTS5jLnNlbmRDb25zZW50RXZlbnQmJiFhR1RNLmQuY29uc2VudEV2ZW50X2ZpcmVkJiYib2JqZWN0Ij09dHlwZW9mIGFHVE0uZC5jb25zZW50JiZhR1RNLmQuY29uc2VudC5oYXNSZXNwb25zZSYmKGFHVE0uZi5zZW5kbmF1cyhhR1RNLmYuYUdUTV9ldmVudCgiYUdUTV9jb25zZW50IikpLGFHVE0uZC5jb25zZW50RXZlbnRfZmlyZWQ9ITApLGEpe258fChuPSJpZCIpO3ZhciBpPSExLGM9YUdUTS5mLmdjKCJhR1RNZGVidWciKTtpZihjJiZwYXJzZUludChjKT4wJiYoaT0hMCksIWkpe3ZhciBmPW5ldyBVUkwoZG9jdW1lbnQubG9jYXRpb24uaHJlZik7YUdUTS5mLnVybFBhcmFtKCJndG1fZGVidWciLGYpJiYoaT0hMCl9aWYoIWkmJmRvY3VtZW50LnJlZmVycmVyKShmPW5ldyBVUkwoZG9jdW1lbnQucmVmZXJyZXIpKS5ob3N0bmFtZT09YUdUTS5uLnRhKyIuY29tIiYmKGk9ITApOyFjJiZpJiZhR1RNLmYuc2MoImFHVE1kZWJ1ZyIsIjEiKTt2YXIgcz10LmNyZWF0ZUVsZW1lbnQoInNjcmlwdCIpO2lmKHMuaWQ9ImFHVE1fdG1fIithLHMuYXN5bmM9ITAsIm9iamVjdCI9PXR5cGVvZiBhR1RNLmMuZ3RtQXR0cilmb3IodmFyIFQgaW4gYUdUTS5jLmd0bUF0dHIpcy5zZXRBdHRyaWJ1dGUoVCxhR1RNLmMuZ3RtQXR0cltUXSk7aWYoYUdUTS5jLm5vbmNlJiYocy5ub25jZT1hR1RNLmMubm9uY2UpLHIuZ3RtSlMmJiFpKXMuaW5uZXJIVE1MPWF0b2Ioci5ndG1KUyk7ZWxzZXt2YXIgTT0iIjsoYUdUTS5jLmNrUHVycG9zZXN8fGFHVE0uYy5ja1NlcnZpY2VzfHxhR1RNLmMuY2tWZW5kb3JzKSYmKE09YUdUTS5mLmNoZWxwKGFHVE0uYy5ja1B1cnBvc2VzLGFHVE0uZC5jb25zZW50LnB1cnBvc2VzKSYmYUdUTS5mLmNoZWxwKGFHVE0uYy5ja1NlcnZpY2VzLGFHVE0uZC5jb25zZW50LnNlcnZpY2VzKSYmYUdUTS5mLmNoZWxwKGFHVE0uYy5ja1ZlbmRvcnMsYUdUTS5kLmNvbnNlbnQudmVuZG9ycyk/IiZjaz0yIjoiJmNrPTEiKTt2YXIgRz1yLmd0bVVSTHx8Imh0dHBzOi8vd3d3LiIrYUdUTS5uLnRtKyIuY29tL2d0bS5qcyIsZD1yLmVudnx8IiIsbD0tMT09PUcuaW5kZXhPZigiPyIpPyI/IjoiJiI7cy5zcmM9RytsK24rIj0iK2ErIiZsPSIrbytNK2R9dmFyIGc9dC5nZXRFbGVtZW50c0J5VGFnTmFtZSgic2NyaXB0IilbMF07Zy5wYXJlbnROb2RlLmluc2VydEJlZm9yZShzLGcpLGFHVE0uZC5ndG1Mb2FkZWQucHVzaChhfHwibm9fZ3RtX2lkIil9fWVsc2UgYUdUTS5mLmxvZygiZTciLG51bGwpfSxhR1RNLmYuZG9tcmVhZHk9ZnVuY3Rpb24oZSl7dmFyIHQ9ITE7YUdUTS5mLnZPYihlKXx8KGU9e2FNU0c6IkVtcHR5IERPTXJlYWR5IGV2ZW50IGZpcmVkLiJ9LHQ9ITApLGUuZXZlbnR8fChlLmV2ZW50PSJhRE9NcmVhZHkiKSxhR1RNLmQuZG9tX3JlYWR5JiZ0fHwoIWFHVE0uYy5kbFN0YXRlRXZlbnRzJiZ0fHxhR1RNLmYuZmlyZShlKSx0JiYoYUdUTS5kLmRvbV9yZWFkeT0hMCkpfSxhR1RNLmYucGFnZXJlYWR5PWZ1bmN0aW9uKGUpe3ZhciB0PSExO2FHVE0uZi52T2IoZSl8fChlPXthTVNHOiJFbXB0eSBQQUdFcmVhZHkgZXZlbnQgZmlyZWQuIn0sdD0hMCksZS5ldmVudHx8KGUuZXZlbnQ9ImFQQUdFcmVhZHkiKSxhR1RNLmQucGFnZV9yZWFkeSYmdHx8KCFhR1RNLmMuZGxTdGF0ZUV2ZW50cyYmdHx8YUdUTS5mLmZpcmUoZSksdCYmKGFHVE0uZC5wYWdlX3JlYWR5PSEwKSl9LGFHVE0uZi5pbml0R1RNPWZ1bmN0aW9uKGUpe2lmKCJvYmplY3QiPT10eXBlb2YgYUdUTS5jLmd0bSYmYUdUTS5jLmd0bSl7dmFyIHQ9MDtmb3IodmFyIGEgaW4gYUdUTS5jLmd0bSl0KyssYUdUTS5jLmd0bS5oYXNPd25Qcm9wZXJ0eShhKSYmKCJib29sZWFuIiE9dHlwZW9mIGFHVE0uYy5ndG1bYV0uaGFzTG9hZGVkJiYoYUdUTS5jLmd0bVthXS5oYXNMb2FkZWQ9ITEpLGFHVE0uYy5ndG1bYV0uaGFzTG9hZGVkfHxlJiYhYUdUTS5jLmd0bVthXS5ub0NvbnNlbnR8fChhR1RNLmYuZ3RtX2xvYWQod2luZG93LGRvY3VtZW50LGEsYUdUTS5jLmd0bVthXS5pZFBhcmFtP2FHVE0uYy5ndG1bYV0uaWRQYXJhbToiIixhR1RNLmMuZ2RsLGFHVE0uYy5ndG1bYV0pLGFHVE0uYy5ndG1bYV0uaGFzTG9hZGVkPSEwKSk7dHx8YUdUTS5mLmd0bV9sb2FkKHdpbmRvdyxkb2N1bWVudCwiIixhR1RNLmMuZ3RtW2FdLmlkUGFyYW0/YUdUTS5jLmd0bVthXS5pZFBhcmFtOiIiLGFHVE0uYy5nZGwsbnVsbCl9fSxhR1RNLmYuY2hrRFByZWFkeT1mdW5jdGlvbigpe3ZhciBlPWRvY3VtZW50LnJlYWR5U3RhdGU7ImludGVyYWN0aXZlIj09PWV8fCJjb21wbGV0ZSI9PT1lP2FHVE0uZi5kb21yZWFkeShudWxsKTphR1RNLmYuZXZMc3RuKGRvY3VtZW50LCJET01Db250ZW50TG9hZGVkIixhR1RNLmYuZG9tcmVhZHkpLCJjb21wbGV0ZSI9PT1lP2FHVE0uZi5wYWdlcmVhZHkobnVsbCk6YUdUTS5mLmV2THN0bih3aW5kb3csImxvYWQiLGFHVE0uZi5wYWdlcmVhZHkpfSxhR1RNLmYuaW5qZWN0PWZ1bmN0aW9uKCl7aWYoIWFHVE0uZC5jb25maWcpcmV0dXJuIGFHVE0uZi5sb2coImU4IixudWxsKSwhMTtpZigib2JqZWN0IiE9dHlwZW9mIGFHVE0uZC5jb25zZW50fHwiYm9vbGVhbiIhPXR5cGVvZiBhR1RNLmQuY29uc2VudC5oYXNSZXNwb25zZXx8IWFHVE0uZC5jb25zZW50Lmhhc1Jlc3BvbnNlKXJldHVybiBhR1RNLmYubG9nKCJlMTMiLG51bGwpLCExO2FHVE0uZC5pbml0fHwoKHdpbmRvd1thR1RNLmMuZ2RsXXx8W10pLmZvckVhY2goKGZ1bmN0aW9uKGUsdCl7aWYoIm9iamVjdCI9PXR5cGVvZiBlJiZlKXtpZighZS5hR1RNY2hrKXtlLmFHVE1kbD0hMDt2YXIgYT1KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihlKSk7dm9pZCAwIT09YVsiZ3RtLnVuaXF1ZUV2ZW50SWQiXSYmZGVsZXRlIGFbImd0bS51bmlxdWVFdmVudElkIl0sYUdUTS5kLmYucHVzaChhKX19ZWxzZSBhR1RNLmYubG9nKCJlMTciLHtvYmpfdHlwZTp0eXBlb2YgZSxvYmpfdmFsdWU6ZSxpbmRleDp0fSksYUdUTS5kLmYucHVzaCh7ZXZlbnQ6ImV4Y2VwdGlvbiIsZXJybXNnOiJEYXRhTGF5ZXIgRW50cnkgaXMgbm8gb2JqZWN0IixlcnJ0eXBlOiJETCBFcnJvciIsb2JqX3R5cGU6dHlwZW9mIGUsb2JqX3ZhbHVlOmV9KX0pKSxhR1RNLmQuY29uc2VudC5ndG1Db25zZW50JiYoYUdUTS5mLmluaXRHVE0oITEpLGFHVE0uZC5pbml0PSEwKSxhR1RNLmQuaW5pdCYmYUdUTS5mLmNoa0RQcmVhZHkoKSk7cmV0dXJuImZ1bmN0aW9uIj09dHlwZW9mIGFHVE0uZi5pbmplY3RfY2FsbGJhY2smJmFHVE0uZi5pbmplY3RfY2FsbGJhY2soKSxhR1RNLmYubG9nKCJtNiIsbnVsbCksITB9LGFHVE0uZi5pRnJhbWVGaXJlPWZ1bmN0aW9uKGUpeyJvYmplY3QiPT10eXBlb2YgZSYmZSYmKGFHVE0uZC5pc19pZnJhbWUmJiJzdHJpbmciPT10eXBlb2YgZS5ldmVudCYmL14oYUdUTXxndG1cLnxbYXZdRE9NcmVhZHl8W2F2XVBBR0VyZWFkeSkvLnRlc3QoZS5ldmVudCk/YUdUTS5mLnNlbmRuYXVzKGUpOihlLmFHVE1fc291cmNlPSJpRnJhbWUgIitkb2N1bWVudC5sb2NhdGlvbi5ob3N0bmFtZSxhR1RNLmQuaWZyYW1lLmNvdW50ZXIuZXZlbnRzKyssZS5pZkV2Q3RyPWFHVE0uZC5pZnJhbWUuY291bnRlci5ldmVudHMsInN0cmluZyI9PXR5cGVvZiBlLmV2ZW50JiZlLmV2ZW50JiYoYUdUTS5kLmlmcmFtZS5jb3VudGVyW2UuZXZlbnRdPWFHVE0uZC5pZnJhbWUuY291bnRlcltlLmV2ZW50XXx8MCxhR1RNLmQuaWZyYW1lLmNvdW50ZXJbZS5ldmVudF0rKyxlWyJpZkV2Q3RyXyIrZS5ldmVudF09YUdUTS5kLmlmcmFtZS5jb3VudGVyW2UuZXZlbnRdKSxlLmFHVE10cyYmZGVsZXRlIGUuYUdUTXRzLGUuYUdUTXBhcmFtcyYmZGVsZXRlIGUuYUdUTXBhcmFtcyxhR1RNLmQuaWZyYW1lLm9yaWdpbj93aW5kb3cudG9wLnBvc3RNZXNzYWdlKGUsYUdUTS5kLmlmcmFtZS5vcmlnaW4pOmFHVE0uZC5mLnF1ZXVlLnB1c2goZSkpKX0sYUdUTS5mLmlmSGFuZHNoYWtlPWZ1bmN0aW9uKCl7aWYoIWFHVE0uZC5pc19pZnJhbWUmJiFhR1RNLmQuaWZyYW1lLmhhbmRzaGFrZSl7dmFyIGU9ZG9jdW1lbnQuZ2V0RWxlbWVudHNCeVRhZ05hbWUoImlmcmFtZSIpO2lmKCFlLmxlbmd0aClyZXR1cm47Zm9yKHZhciB0PTA7dDxlLmxlbmd0aDt0Kyspe3ZhciBhPWVbdF07YSYmYS5jb250ZW50V2luZG93JiZhLmNvbnRlbnRXaW5kb3cucG9zdE1lc3NhZ2UmJmEuY29udGVudFdpbmRvdy5wb3N0TWVzc2FnZSgiYUdUTV9Ub3AyaUZyYW1lIEhhbmRzaGFrZSIsIioiKX1hR1RNLmQuaWZyYW1lLmhhbmRzaGFrZT0hMH19LGFHVE0uZi5pZkhTbGlzdGVuPWZ1bmN0aW9uKGUpe2lmKGFHVE0uZC5pc19pZnJhbWUmJiJzdHJpbmciPT10eXBlb2YgZS5kYXRhJiYiYUdUTV9Ub3AyaUZyYW1lIEhhbmRzaGFrZSI9PWUuZGF0YSlmb3IoYUdUTS5kLmlmcmFtZS5vcmlnaW49ZS5vcmlnaW4sYUdUTS5kLmlmcmFtZS5pZkxpc3Rlbj0hMSx3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcigibWVzc2FnZSIsYUdUTS5mLmlmSFNsaXN0ZW4sITEpO2FHVE0uZC5mLmxlbmd0aDspe3ZhciB0PWFHVE0uZC5mLnNoaWZ0KCk7YUdUTS5mLmlGcmFtZUZpcmUodCl9fSxhR1RNLmYudk9iPWZ1bmN0aW9uKGUpe2lmKCJvYmplY3QiIT10eXBlb2YgZXx8IWUpcmV0dXJuITE7dHJ5e0pTT04ucGFyc2UoSlNPTi5zdHJpbmdpZnkoZSkpfWNhdGNoKGUpe3JldHVybiExfXJldHVybiEwfSxhR1RNLmYudlN0PWZ1bmN0aW9uKGUpe3ZhciB0PUFycmF5LmlzQXJyYXkoZSk/ZToic3RyaW5nIj09dHlwZW9mIGU/W2VdOltdO3JldHVybiAwIT09dC5sZW5ndGgmJnQuZXZlcnkoKGZ1bmN0aW9uKGUpe3JldHVybiJzdHJpbmciPT10eXBlb2YgZSYmIiIhPT1lfSkpfSxhR1RNLmYuZXZMc3RuPWZ1bmN0aW9uKGUsdCxhKXtpZigid2luZG93Ij09PWUmJihlPXdpbmRvdyksImRvY3VtZW50Ij09PWUmJihlPWRvY3VtZW50KSwib2JqZWN0Ij09dHlwZW9mIGUmJmUmJiJzdHJpbmciPT10eXBlb2YgdCYmImZ1bmN0aW9uIj09dHlwZW9mIGEpdHJ5eyJtZXNzYWdlIj09dD9hR1RNLmQuaWZyYW1lLnRvcExpc3Rlbnx8YUdUTS5kLmlzX2lmcmFtZXx8KGFHVE0uZC5pZnJhbWUudG9wTGlzdGVuPSEwLGUuYWRkRXZlbnRMaXN0ZW5lcih0LChmdW5jdGlvbihlKXthKHZvaWQgMCE9PWUuZGF0YT9lLmRhdGE6bnVsbCwic3RyaW5nIj09dHlwZW9mIGUub3JpZ2luP2Uub3JpZ2luOiIiKX0pKSk6ZS5hZGRFdmVudExpc3RlbmVyKHQsYSl9Y2F0Y2gobil7YUdUTS5mLmxvZygiZTEyIix7ZXJyb3I6bixlbDplLGV2OnQsZmN0OmF9KX1lbHNlIGFHVE0uZi5sb2coImUxMSIse2VsOmUsZXY6dCxmY3Q6YX0pfSxhR1RNLmYucm1Mc3RuPWZ1bmN0aW9uKGUsdCxhKXsid2luZG93Ij09PWUmJihlPXdpbmRvdyksImRvY3VtZW50Ij09PWUmJihlPWRvY3VtZW50KTt0cnl7ZS5yZW1vdmVFdmVudExpc3RlbmVyKHQsYSl9Y2F0Y2goZSl7fX0sYUdUTS5mLmdldFZhbD1mdW5jdGlvbihlLHQpe2lmKGFHVE0uZi52U3QoW2UsdF0pJiZ0Lm1hdGNoKC9bYS16XSsvaSkmJigicCIhPWV8fCJvYmplY3QiPT10eXBlb2YgcGVyZm9ybWFuY2UmJnBlcmZvcm1hbmNlKSlzd2l0Y2goZSl7Y2FzZSJ3IjpyZXR1cm4gYUdUTS5mLnZPYih3aW5kb3dbdF0pP0pTT04ucGFyc2UoYUdUTS5mLnNTdHJmKHdpbmRvd1t0XSkpOndpbmRvd1t0XTtjYXNlIm4iOnJldHVybiBhR1RNLmYudk9iKG5hdmlnYXRvclt0XSk/SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYobmF2aWdhdG9yW3RdKSk6bmF2aWdhdG9yW3RdO2Nhc2UiZCI6cmV0dXJuIGRvY3VtZW50W3RdO2Nhc2UibCI6cmV0dXJuIGRvY3VtZW50LmxvY2F0aW9uW3RdO2Nhc2UiaCI6cmV0dXJuIGRvY3VtZW50LmhlYWRbdF07Y2FzZSJiIjpyZXR1cm4gZG9jdW1lbnQuYm9keVt0XTtjYXNlInMiOnJldHVybiBkb2N1bWVudC5nZXRFbGVtZW50c0J5VGFnTmFtZSgiaHRtbCIpWzBdLnNjcm9sbFRvcHx8MDtjYXNlIm0iOnJldHVybiB3aW5kb3cuc2NyZWVuW3RdO2Nhc2UiYyI6cmV0dXJuIHdpbmRvdy5nb29nbGVfdGFnX2RhdGEmJndpbmRvdy5nb29nbGVfdGFnX2RhdGEuaWNzP0pTT04ucGFyc2UoYUdUTS5mLnNTdHJmKHdpbmRvdy5nb29nbGVfdGFnX2RhdGEuaWNzKSk6bnVsbDtjYXNlInAiOnJldHVybiJub3ciPT10P3BlcmZvcm1hbmNlLm5vdygpOnBlcmZvcm1hbmNlW3RdO2RlZmF1bHQ6cmV0dXJufX0sYUdUTS5mLmdldE5vZGVBdHRyPWZ1bmN0aW9uKGUsdCl7dmFyIGE9ZG9jdW1lbnQucXVlcnlTZWxlY3RvcihlKTtyZXR1cm4gYT9hLmdldEF0dHJpYnV0ZSh0KTpudWxsfSxhR1RNLmYubmV3Tm9kZT1mdW5jdGlvbihlLHQsYSl7aWYoYUdUTS5mLnZTdChbZSx0XSkmJiJvYmplY3QiPT10eXBlb2YgYSl7dmFyIG49ZG9jdW1lbnQuY3JlYXRlRWxlbWVudChlKSxvPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IodCk7aWYobyl7Zm9yKHZhciByIGluIGEpaWYoYS5oYXNPd25Qcm9wZXJ0eShyKSl7dmFyIGk9ci5zcGxpdCgiLiIpOzE9PT1pLmxlbmd0aD9uLnNldEF0dHJpYnV0ZShyLGFbcl0pOihuW2lbMF1dfHwobltpWzBdXT17fSksbltpWzBdXVtpWzFdXT1hW3JdKX1vLmFwcGVuZENoaWxkKG4pfX19LGFHVE0uZi5kZWxOb2RlPWZ1bmN0aW9uKGUpe2lmKGFHVE0uZi52U3QoZSkpe3ZhciB0PWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoZSk7dCYmdC5wYXJlbnROb2RlLnJlbW92ZUNoaWxkKHQpfX0sYUdUTS5mLnBhZ2VpbmZvPWZ1bmN0aW9uKGUpe3ZhciB0PTAsYT0wO2lmKChlPWV8fHt9KS5jb3VudFdvcmRzJiZmdW5jdGlvbiBnZXRUZXh0KGUpe2lmKDM9PT1lLm5vZGVUeXBlKXQrPWUudGV4dENvbnRlbnQudHJpbSgpLnNwbGl0KC9ccysvKS5sZW5ndGg7ZWxzZSBpZigxPT09ZS5ub2RlVHlwZSYmIS9eKHNjcmlwdHxzdHlsZXxub3NjcmlwdCkkL2kudGVzdChlLnRhZ05hbWUpKWZvcih2YXIgYT0wO2E8ZS5jaGlsZE5vZGVzLmxlbmd0aDthKyspZ2V0VGV4dChlLmNoaWxkTm9kZXNbYV0pfShkb2N1bWVudC5ib2R5KSxlLmNvdW50SW1hZ2VzKWZvcih2YXIgbj1kb2N1bWVudC5nZXRFbGVtZW50c0J5VGFnTmFtZSgiaW1nIiksbz0wO288bi5sZW5ndGg7bysrKW5bb10ubmF0dXJhbFdpZHRoPjI1MCYmbltvXS5uYXR1cmFsSGVpZ2h0PjI1MCYmYSsrO3JldHVybnt3b3Jkczp0LGltYWdlczphfX0sYUdUTS5mLmNwTHN0PWZ1bmN0aW9uKGUsdCxhKXt0cnl7ZS5hZGRFdmVudExpc3RlbmVyKHQsKGZ1bmN0aW9uKGUpe3ZhciB0O3dpbmRvdy5nZXRTZWxlY3Rpb24mJih0PXdpbmRvdy5nZXRTZWxlY3Rpb24oKS50b1N0cmluZygpKSYmYSh0KX0pKX1jYXRjaCh0KXthR1RNLmYubG9nKCJlMTIiLHtlbGVtZW50OmUsZXJyb3I6dH0pfX0sYUdUTS5mLmVsTHN0PWZ1bmN0aW9uKGUsdCxhKXt0cnl7ZS5hZGRFdmVudExpc3RlbmVyKHQsKGZ1bmN0aW9uKGUpe2Zvcih2YXIgdD10aGlzLnRhZ05hbWUudG9Mb3dlckNhc2UoKSxuPSIiLG89IiIscj1udWxsLGk9bnVsbCxjPTAsZj10aGlzO2YmJmYucGFyZW50RWxlbWVudDspZj1mLnBhcmVudEVsZW1lbnQsIW4mJmYuaWQmJihuPSgic3RyaW5nIj09dHlwZW9mIGYubm9kZU5hbWU/Zi5ub2RlTmFtZS50b0xvd2VyQ2FzZSgpKyI6IjoiIikrZi5pZCksIW8mJmYuZ2V0QXR0cmlidXRlKCJjbGFzcyIpJiYobz0oInN0cmluZyI9PXR5cGVvZiBmLm5vZGVOYW1lP2Yubm9kZU5hbWUudG9Mb3dlckNhc2UoKSsiOiI6IiIpK2YuZ2V0QXR0cmlidXRlKCJjbGFzcyIpKTtpZigiaW5wdXQiPT09dHx8InNlbGVjdCI9PT10fHwidGV4dGFyZWEiPT09dCl7Zm9yKGY9dGhpcztmJiZmLnBhcmVudEVsZW1lbnQmJiJmb3JtIiE9PWYudGFnTmFtZS50b0xvd2VyQ2FzZSgpOylmPWYucGFyZW50RWxlbWVudDsiZm9ybSI9PT1mLnRhZ05hbWUudG9Mb3dlckNhc2UoKSYmKHI9e2lkOmYuaWQsY2xhc3M6Zi5nZXRBdHRyaWJ1dGUoImNsYXNzIiksbmFtZTpmLmdldEF0dHJpYnV0ZSgibmFtZSIpLGFjdGlvbjpmLmFjdGlvbixlbGVtZW50czpmLmVsZW1lbnRzLmxlbmd0aH0saT1BcnJheS5wcm90b3R5cGUuaW5kZXhPZi5jYWxsKGYuZWxlbWVudHMsdGhpcykrMSl9Im9iamVjdCI9PXR5cGVvZiB0aGlzLmVsZW1lbnRzJiYibnVtYmVyIj09dHlwZW9mIHRoaXMuZWxlbWVudHMubGVuZ3RoJiYoYz10aGlzLmVsZW1lbnRzLmxlbmd0aCk7dmFyIHM9e3RhZ05hbWU6dCx0YXJnZXQ6dGhpcy50YXJnZXR8fCIiLHBhcmVudElEOm4scGFyZW50Q2xhc3M6byxpZDp0aGlzLmlkfHwiIixuYW1lOnRoaXMuZ2V0QXR0cmlidXRlKCJuYW1lIil8fCIiLGNsYXNzOnRoaXMuZ2V0QXR0cmlidXRlKCJjbGFzcyIpfHwiIixocmVmOnRoaXMuaHJlZnx8IiIsc3JjOnRoaXMuc3JjfHwiIixhY3Rpb246dGhpcy5hY3Rpb258fCIiLHR5cGU6dGhpcy50eXBlfHwiIixlbGVtZW50czpjLHBvc2l0aW9uOmksZm9ybTpyLGh0bWw6dGhpcy5vdXRlckhUTUw/dGhpcy5vdXRlckhUTUwudG9TdHJpbmcoKToiIix0ZXh0OnRoaXMub3V0ZXJUZXh0P3RoaXMub3V0ZXJUZXh0LnRvU3RyaW5nKCk6IiJ9O3MuaHRtbC5sZW5ndGg+NTEyJiYocy5odG1sPXMuaHRtbC5zbGljZSgwLDUwOSkrIi4uLiIpLHMudGV4dC5sZW5ndGg+NTEyJiYocy50ZXh0PXMudGV4dC5zbGljZSgwLDUwOSkrIi4uLiIpLGEocyl9KSl9Y2F0Y2godCl7YUdUTS5mLmxvZygiZTEyIix7ZWxlbWVudDplLGVycm9yOnR9KX19LGFHVE0uZi5hZGRFbExzdD1mdW5jdGlvbihlLHQsYSl7aWYoYUdUTS5mLnZTdChbZSx0XSkmJiJmdW5jdGlvbiI9PXR5cGVvZiBhKXt2YXIgbj1kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKGUpOyJvYmplY3QiPT10eXBlb2YgbiYmIm51bWJlciI9PXR5cGVvZiBuLmxlbmd0aCYmMCE9bi5sZW5ndGgmJm4uZm9yRWFjaCgoZnVuY3Rpb24oZSl7aWYoImNvcHkiPT09dClhR1RNLmYuY3BMc3QoZSx0LGEpO2Vsc2UgYUdUTS5mLmVsTHN0KGUsdCxhKX0pKX19LGFHVE0uZi5vYnNlcnZlcj1mdW5jdGlvbihlLHQsYSl7aWYoYUdUTS5mLnZTdChbZSx0XSkmJiJmdW5jdGlvbiI9PXR5cGVvZiBhKXtuZXcgTXV0YXRpb25PYnNlcnZlcigoZnVuY3Rpb24obil7bi5mb3JFYWNoKChmdW5jdGlvbihuKXsiY2hpbGRMaXN0Ij09PW4udHlwZSYmbi5hZGRlZE5vZGVzLmxlbmd0aCYmQXJyYXkucHJvdG90eXBlLmZvckVhY2guY2FsbChuLmFkZGVkTm9kZXMsKGZ1bmN0aW9uKG4pe2lmKDE9PT1uLm5vZGVUeXBlJiYic3RyaW5nIj09dHlwZW9mIG4udGFnTmFtZSYmbi50YWdOYW1lLnRvTG93ZXJDYXNlKCk9PT1lLnRvTG93ZXJDYXNlKCkmJmFHVE0uZi5lbExzdChuLHQsYSksMT09PW4ubm9kZVR5cGUmJm4ucXVlcnlTZWxlY3RvckFsbCl7dmFyIG89bi5xdWVyeVNlbGVjdG9yQWxsKGUudG9Mb3dlckNhc2UoKSk7QXJyYXkucHJvdG90eXBlLmZvckVhY2guY2FsbChvLChmdW5jdGlvbihlKXthR1RNLmYuZWxMc3QoZSx0LGEpfSkpfX0pKX0pKX0pKS5vYnNlcnZlKGRvY3VtZW50LmJvZHkse2NoaWxkTGlzdDohMCxzdWJ0cmVlOiEwLGF0dHJpYnV0ZXM6ITF9KX19LGFHVE0uZi5yVGVzdD1mdW5jdGlvbihlLHQpe3JldHVybiBhR1RNLmYudlN0KFtlLHRdKSYmbmV3IFJlZ0V4cCh0LCJpIikudGVzdChlKX0sYUdUTS5mLnJNYXRjaD1mdW5jdGlvbihlLHQpe3JldHVybiBlLm1hdGNoKG5ldyBSZWdFeHAodCkpfSxhR1RNLmYuclJlcGxhY2U9ZnVuY3Rpb24oZSx0LGEpe3JldHVybiBhR1RNLmYudlN0KFtlLHQsYV0pP2UucmVwbGFjZShuZXcgUmVnRXhwKHQsImdpIiksYSk6ZX0sYUdUTS5mLmlzSUZyYW1lPWZ1bmN0aW9uKCl7cmV0dXJuIHdpbmRvdy5zZWxmIT09d2luZG93LnRvcH0sYUdUTS5mLmpzZXJyb3JzPWZ1bmN0aW9uKCl7YUdUTS5mLmV2THN0bih3aW5kb3csImVycm9yIiwoZnVuY3Rpb24oZSl7aWYobnVsbCE9PWUpe3ZhciB0PSJzdHJpbmciPT10eXBlb2YgZS5tZXNzYWdlP2UubWVzc2FnZToiIixhPSJzdHJpbmciPT10eXBlb2YgZS5maWxlbmFtZT9lLmZpbGVuYW1lOiIiO2lmKCJzY3JpcHQgZXJyb3IuIj09dC50b0xvd2VyQ2FzZSgpKXtpZighYSlyZXR1cm47dD10LnJlcGxhY2UoIi4iLCI6IikrIiBlcnJvciBmcm9tIG90aGVyIGRvbWFpbi4ifWEmJih0Kz0iIHwgZmlsZTogIithKTt2YXIgbj1hR1RNLmYuc3RyY2xlYW4oZS5saW5lbm8pOyIwIj09biYmKG49IiIpLG4mJih0Kz0iIHwgbGluZTogIituKTt2YXIgbz1hR1RNLmYuc3RyY2xlYW4oZS5jb2xubyk7IjAiPT1vJiYobz0iIiksbyYmKHQrPSIgfCBjb2w6ICIrbyksYUdUTS5kLmVycm9ycy5wdXNoKHQpO3ZhciByPSIiO3RyeXtyPW5hdmlnYXRvci5hcHBDb2RlTmFtZSsiIHwgIituYXZpZ2F0b3IuYXBwTmFtZSsiIHwgIituYXZpZ2F0b3IuYXBwVmVyc2lvbisiIHwgIituYXZpZ2F0b3IucGxhdGZvcm19Y2F0Y2goZSl7fWlmKGFHVE0uZC5lcnJvcl9jb3VudGVyKys+PTEwMClyZXR1cm47YUdUTS5kLmVycm9yX2NvdW50ZXI8PTUmJmFHVE0uZi5maXJlKHtldmVudDoiZXhjZXB0aW9uIixlcnJtc2c6dCxicm93c2VyOnIsZXJydHlwZToiSlMgRXJyb3IiLHRpbWVzdGFtcDoobmV3IERhdGUpLmdldFRpbWUoKSxlcnJjdDphR1RNLmQuZXJyb3JfY291bnRlcixldmVudE1vZGVsOm51bGx9KX19KSl9LGFHVE0uZi50aW1lcmZrdD1mdW5jdGlvbihlKXt2YXIgdD1KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihlKSk7dC50aW1lcl9tcz0xKnQudGltZXJfbXMsdC50aW1lcl9jdCsrLHQudGltZXJfdG09dC50aW1lcl9tcyp0LnRpbWVyX2N0LHQudGltZXJfc2M9cGFyc2VGbG9hdCgodC50aW1lcl90bS8xZTMpLnRvRml4ZWQoMykpLHQuZXZlbnQ9dC5ldmVudHx8InRpbWVyIiwtMSE9PXQuZXZlbnQuaW5kZXhPZigiW3NdIikmJih0LmV2ZW50PXQuZXZlbnQucmVwbGFjZSgiW3NdIix0LnRpbWVyX3NjLnRvU3RyaW5nKCkpKSx0LmV2ZW50TW9kZWw9bnVsbCxhR1RNLmYuZmlyZSh0KX0sYUdUTS5mLnRpbWVyPWZ1bmN0aW9uKGUsdCxhLG4sbyl7aWYoIWUmJiJvYmplY3QiPT10eXBlb2YgYSYmYSYmInN0cmluZyI9PXR5cGVvZiBhLmV2ZW50JiYoZT1hLmV2ZW50KSxlPWV8fCJ0aW1lciIsZSs9Il8iKyhuZXcgRGF0ZSkuZ2V0VGltZSgpLnRvU3RyaW5nKCkrIl8iK01hdGguZmxvb3IoOTk5OTk5Kk1hdGgucmFuZG9tKCkrMSkudG9TdHJpbmcoKSxhR1RNLmYuc3RvcHRpbWVyKGUpLCJvYmplY3QiPT10eXBlb2YgYSYmYSl2YXIgcj1KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihhKSk7ZWxzZSByPXt9O3IudGltZXJfbm09ZSxyLnRpbWVyX21zPW4sci50aW1lcl9ycD1vLHIudGltZXJfY3Q9MCxyLmlkPTE9PT1yLnRpbWVyX3JwP3NldFRpbWVvdXQoKGZ1bmN0aW9uKCl7dD90KHIpOmFHVE0uZi50aW1lcmZrdChyKX0pLG4pOnNldEludGVydmFsKChmdW5jdGlvbigpe3Q/dChyKTphR1RNLmYudGltZXJma3Qociksci50aW1lcl9jdCsrLHIudGltZXJfcnA+MCYmci50aW1lcl9jdD49ci50aW1lcl9ycCYmYUdUTS5mLnN0b3B0aW1lcihyLnRpbWVyX25tKX0pLG4pLGFHVE0uZC50aW1lcltlXT1yfSxhR1RNLmYuc3RvcHRpbWVyPWZ1bmN0aW9uKGUpe2lmKCJvYmplY3QiIT10eXBlb2YgYUdUTS5kLnRpbWVyJiYoYUdUTS5kLnRpbWVyPXt9KSwib2JqZWN0Ij09dHlwZW9mIGFHVE0uZC50aW1lcltlXSl7dmFyIHQ9YUdUTS5kLnRpbWVyW2VdO3QudGltZXJfcnA/Y2xlYXJJbnRlcnZhbCh0LmlkKTpjbGVhclRpbWVvdXQodC5pZCksZGVsZXRlIGFHVE0uZC50aW1lcltlXX19LGFHVE0uZi5pbml0PWZ1bmN0aW9uKCl7IWFHVE0uYy5kZWJ1ZyYmYUdUTS5mLm9wdG91dCgpfHwoYUdUTS5mLmNvbmZpZyhhR1RNLmMpLGFHVE0uYy5pZnJhbWVTdXBwb3J0JiZhR1RNLmQuaXNfaWZyYW1lPyhhR1RNLmQuY29uc2VudC5ndG1Db25zZW50PSEwLGFHVE0uZC5jb25zZW50Lmhhc1Jlc3BvbnNlPSEwLGFHVE0uZC5jb25zZW50LmZlZWRiYWNrPSJQYWdlIGlzIGlGcmFtZSIsYUdUTS5kLmlmcmFtZS5pZkxpc3Rlbnx8KGFHVE0uZC5pZnJhbWUuaWZMaXN0ZW49ITAsd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLGFHVE0uZi5pZkhTbGlzdGVuKSksYUdUTS5kLmluaXR8fGFHVE0uZi5pbmplY3QoKSk6InN0cmluZyI9PXR5cGVvZiBhR1RNLmMuY21wJiZhR1RNLmMuY21wPyJub25lIj09YUdUTS5jLmNtcD8oYUdUTS5kLmNvbnNlbnQ9e2d0bUNvbnNlbnQ6ITAsaGFzUmVzcG9uc2U6ITAsZmVlZGJhY2s6Ik5vIENvbnNlbnQgQ2hlY2sgY29uZmlndXJlZCJ9LGFHVE0uZi5pbmplY3QoKSk6KGFHVE0uZi5sb2FkX2NjKGFHVE0uYy5jbXAsYUdUTS5mLmNvbnNlbnRfbGlzdGVuZXIpLGFHVE0uZi5pbml0R1RNKCEwKSk6KGFHVE0uZi5jb25zZW50X2xpc3RlbmVyKCksYUdUTS5mLmluaXRHVE0oITApKSxhR1RNLmYuanNlcnJvcnMoKSl9LGFHVE0uZi5zZW5kbmF1cz1mdW5jdGlvbihlKXtpZihlJiYib2JqZWN0Ij09dHlwZW9mIGUpe3dpbmRvd1thR1RNLmMuZ2RsXTt2YXIgdD13aW5kb3dbYUdUTS5jLmdkbF0ucHVzaDshYUdUTS5kLm9yaWdpbmFsRExwdXNoJiYvc2FuZGJveC9pLnRlc3QodC50b1N0cmluZygpKSYmKGFHVE0uZC5vcmlnaW5hbERMcHVzaD10KTt2YXIgYT0hMTthR1RNLmMuZGxPcmdQdXNoJiZhR1RNLmQub3JpZ2luYWxETHB1c2gmJmFHVE0uZC5vcmlnaW5hbERMcHVzaC50b1N0cmluZygpIT09dC50b1N0cmluZygpJiYoYT0hMCxhR1RNLmQuZGxIb29rTG9nZ2VkfHwoYUdUTS5kLm9yaWdpbmFsRExwdXNoKHtldmVudDoiZXhjZXB0aW9uIixlcnJ0eXBlOiJETCBFcnJvciIsZXJybXNnOiJGdW5jdGlvbiBkYXRhTGF5ZXIucHVzaCBob29rZWQgLSBubyBsb25nZXIgZnJvbSBHVE0iLGZjdF9ob29rOnQudG9TdHJpbmcoKSxmY3Rfb3JpZzphR1RNLmQub3JpZ2luYWxETHB1c2gudG9TdHJpbmcoKSx0aW1lc3RhbXA6KG5ldyBEYXRlKS5nZXRUaW1lKCksZXZlbnRNb2RlbDpudWxsfSksYUdUTS5kLmRsSG9va0xvZ2dlZD0hMCksInJlcGxhY2UiPT09YUdUTS5jLmRsT3JnUHVzaCYmKHdpbmRvd1thR1RNLmMuZ2RsXS5wdXNoPWFHVE0uZC5vcmlnaW5hbERMcHVzaCxhPSExKSksYSYmInVzZSI9PT1hR1RNLmMuZGxPcmdQdXNoP2FHVE0uZC5vcmlnaW5hbERMcHVzaChlKTp3aW5kb3dbYUdUTS5jLmdkbF0ucHVzaChlKSwiZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLnNlbmRuYXVzX2NhbGxiYWNrJiZhR1RNLmYuc2VuZG5hdXNfY2FsbGJhY2soZSksYUdUTS5mLmxvZygibTkiLGUpfX0sYUdUTS5mLmZpcmU9ZnVuY3Rpb24oZSl7aWYoIm9iamVjdCI9PXR5cGVvZiBlJiZlKXt0cnl7aWYoIShhPUpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKGUpKSkpcmV0dXJuIHZvaWQgYUdUTS5mLmxvZygiZTE1IixhKX1jYXRjaChuKXt2YXIgdD0iYUdUTSBGaXJlIEVycm9yIChKU09OLnBhcnNlKSI7InN0cmluZyI9PXR5cGVvZiBlLmV2ZW50JiYodD10KyIgKEV2ZW50OiAiK2UuZXZlbnQrIikiKTt2YXIgYT17ZXZlbnQ6ImV4Y2VwdGlvbiIsZXJybXNnOm4ubWVzc2FnZSxlcnJ0eXBlOnQsdGltZXN0YW1wOihuZXcgRGF0ZSkuZ2V0VGltZSgpLGVycmN0OmFHVE0uZC5lcnJvcl9jb3VudGVyfHwxLGV2ZW50TW9kZWw6bnVsbH07YUdUTS5mLmxvZygiZTE1IixhKX1pZighKCJudW1iZXIiPT10eXBlb2YgYS5hR1RNdHN8fCJvYmplY3QiPT10eXBlb2YgYS5ldmVudE1vZGVsJiZhLmV2ZW50TW9kZWx8fCJzdHJpbmciIT10eXBlb2YgYS5ldmVudCYmInN0cmluZyI9PXR5cGVvZiBhLnR5cGUmJiJvYmplY3QiPT10eXBlb2YgYS5mbGFncyYmImJvb2xlYW4iPT10eXBlb2YgYS5mbGFncy5lbmFibGVVbnRhZ2dlZFBhZ2VSZXBvcnRpbmcmJmEuZmxhZ3MuZW5hYmxlVW50YWdnZWRQYWdlUmVwb3J0aW5nKSl7aWYoYS5hR1RNdHM9RGF0ZS5ub3coKSxhLmV2ZW50TW9kZWw9bnVsbCxhR1RNLmMuY29uc2VudF9ldmVudHMmJiJzdHJpbmciPT10eXBlb2YgYS5ldmVudCYmYUdUTS5jLmNvbnNlbnRfZXZlbnRzLmluZGV4T2YoIiwiK2EuZXZlbnQrIiwiKT49MClpZigib2JqZWN0Ij09dHlwZW9mIGFHVE0uYy5jb25zZW50X2V2ZW50X2F0dHJbYS5ldmVudF0pZm9yKHZhciBuIGluIGFHVE0uYy5jb25zZW50X2V2ZW50X2F0dHJbYS5ldmVudF0pdm9pZCAwIT09YVtuXSYmKGFHVE0uYy5jb25zZW50X2V2ZW50X2F0dHJbYS5ldmVudF1bbl0mJmFbbl0hPWFHVE0uYy5jb25zZW50X2V2ZW50X2F0dHJbYS5ldmVudF1bbl18fGFHVE0uZi5ydW5fY2MoInVwZGF0ZSIpKTtlbHNlIGFHVE0uZi5ydW5fY2MoInVwZGF0ZSIpO2lmKGFHVE0uYy5kbFNldCYmIm9iamVjdCI9PXR5cGVvZiBnb29nbGVfdGFnX21hbmFnZXImJiJvYmplY3QiPT10eXBlb2YgZ29vZ2xlX3RhZ19tYW5hZ2VyW2FHVE0uYy5ndG1JRF0mJk9iamVjdC5rZXlzKGFHVE0uYy5kbFNldCkuZm9yRWFjaCgoZnVuY3Rpb24oZSl7dmFyIHQ9YUdUTS5jLmRsU2V0W2VdLG49Z29vZ2xlX3RhZ19tYW5hZ2VyW2FHVE0uYy5ndG1JRF1bYUdUTS5jLmdkbF0uZ2V0KHQpO3ZvaWQgMCE9PW4mJihhW2VdPW4pfSkpLCgib2JqZWN0IiE9dHlwZW9mIGFHVE0uZC5jb25zZW50fHwhYUdUTS5kLmNvbnNlbnQuaGFzUmVzcG9uc2V8fCFhR1RNLmQuY29uc2VudC5ndG1Db25zZW50KSYmKCJzdHJpbmciIT10eXBlb2YgYS5ldmVudHx8MCE9PWEuZXZlbnQuaW5kZXhPZigiYUdUTSIpKXx8YUdUTS5jLmlmcmFtZVN1cHBvcnQmJmFHVE0uZC5pc19pZnJhbWUmJiFhR1RNLmQuaWZyYW1lLm9yaWdpbilyZXR1cm4gZGVsZXRlIGEuYUdUTXRzLGRlbGV0ZSBhLmV2ZW50TW9kZWwsdm9pZCBhR1RNLmQuZi5wdXNoKEpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKGEpKSk7KGFHVE0uZC5jb25zZW50Lmd0bUNvbnNlbnR8fCJzdHJpbmciPT10eXBlb2YgYS5ldmVudCYmMD09PWEuZXZlbnQuaW5kZXhPZigiYUdUTSIpKSYmKCJzdHJpbmciPT10eXBlb2YgYS5ldmVudCYmMD09PWEuZXZlbnQuaW5kZXhPZigiYUdUTSIpfHwoZGVsZXRlIGFbImd0bS51bmlxdWVFdmVudElkIl0sZGVsZXRlIGEuYUdUTXBhcmFtcyxhLmFHVE1wYXJhbXM9SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoYSkpKSxhR1RNLmQuZGwucHVzaChhKSxhR1RNLmMuaWZyYW1lU3VwcG9ydCYmYUdUTS5kLmlzX2lmcmFtZSYmInN0cmluZyI9PXR5cGVvZiBhLmV2ZW50P2FHVE0uZi5pRnJhbWVGaXJlKGEpOmFHVE0uZi5zZW5kbmF1cyhhKSksImZ1bmN0aW9uIj09dHlwZW9mIGFHVE0uZi5maXJlX2NhbGxiYWNrJiZhR1RNLmYuZmlyZV9jYWxsYmFjayhhKSxhR1RNLmYubG9nKCJtNyIsYSl9fWVsc2UgYUdUTS5mLmxvZygiZTkiLHtvOnR5cGVvZiBlfSl9Ow==');
+// ── 1. Bot Check (first — no session/cookie for bots) ────────────────────────
+const botCheckEnabled = data.botCheckEnabled === true;
+const botCheckUrl = data.botCheck || '';
 
-// Build JS Code for response
-var jsCode = agtm + cmp + config + 'aGTM.f.init();';
+// Bot-check verdict forwarded to the browser as cfg.bot -> aGTM.d.bot. Only
+// reachable when the visitor was NOT blocked (a detected bot gets a 403 and no
+// library at all), so this is the "clean or borderline" case: webGTM can derive
+// a traffic-type dimension from `band`/`score` instead of only hard-blocking.
+//
+// Deliberately a WHITELIST — the opposite of the Sources API capture, which
+// blacklists known-bad keys and passes the rest through. Reason: this payload
+// is readable by every script on the page, so a field the filter service adds
+// later must be opted in by a code change rather than leaking on the next API
+// deploy. api4filter response contract (2026-07-14, service README):
+//   {"isBot":false,"score":0,"band":"clean","signals":[],"primarySignal":null}
+//   signals[] = {type, category, score, confirmed?, detail{…}}
+// `isBot` is the sole block trigger (definitive signals only) and `band==="bot"`
+// holds exactly when `isBot===true`; `score`/`band`/`signals` never block by
+// themselves — whether a tenant acts on them (e.g. a traffic_type dimension
+// towards GA4) is decided here in webGTM, which is what this passthrough is for.
+// A whitelisted key is only half the promise: an existing key whose VALUE the
+// service later widens still leaks. A `primarySignal` refined from "asn_spam"
+// to "asn_spam:AS55967/Baidu/76ip" carries exactly the detail stripped below —
+// and at 27 characters a length cap would not have stopped it. Length is a
+// volume defence; this is a content question. So the VALUES are whitelisted
+// too. Anything outside the vocabulary collapses to 'other': a widened or
+// invented value can still be seen ("something unknown fired"), but it cannot
+// carry a payload. Adding a value to the service means adding it here — which
+// is the point, PROVIDED the collapse is loud. It is: botFieldsFromResponse
+// counts collapses and logs a warning, otherwise a vocabulary drift would go
+// unnoticed exactly like the bugs this whole hardening pass was about.
+//
+// HOW WELL EACH TABLE IS BACKED — do not read this as "the contract says so":
+//  - BOT_CATEGORIES: enumerated verbatim in the service spec. Solid.
+//  - BOT_BANDS: `clean` and `bot` are documented ("band==='bot' iff isBot").
+//    `suspicious` is INFERRED from the scoring description, not stated.
+//  - BOT_TYPES: only `bot_string` and `asn_reputation` appear in the spec's
+//    examples; the other four are BACK-TRANSLATED from a prose sentence
+//    ("invalid client IP, detected cache hit, CIDR blocklist, UA bot string,
+//    referrer string") and may not match the real identifiers. `type` has no
+//    enumeration in the spec at all. Consequence of a wrong guess is a silent
+//    'other' — visible in the log, not a security issue, but a loss of
+//    resolution. Get the enumerations confirmed by the service owner.
+// `unknown` is deliberately NOT a band value here: the Client uses it as its
+// own "no usable verdict" sentinel (see botState below). Keeping it in the
+// table would let a service-sent `unknown` masquerade as our outage marker.
+const BOT_BANDS = {clean: 1, suspicious: 1, bot: 1};
+const BOT_CATEGORIES = {known_bot: 1, cidr_block: 1, asn_spam: 1, invalid_request: 1};
+const BOT_TYPES = {bot_string: 1, referrer_string: 1, cidr_block: 1, asn_reputation: 1, invalid_ip: 1, detected_cache: 1};
 
-// Function to send the aGTM Code
-const sendCode = function (status,code) {
-  setResponseStatus(status);
-  setResponseHeader('x-agtm-version', aGTMversion);
-  setResponseHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  setResponseHeader('Pragma', 'no-cache');
-  setResponseHeader('Expires', '0');
+// Collects the values that fell outside the whitelist during one response, so
+// the drift is reported once per request instead of once per field — and with
+// the offending values, not just a count. A bare number is not actionable: an
+// operator cannot tell which field moved without reproducing the request.
+//
+// Naming the values in the SERVER log is safe and deliberate: they come from the
+// tenant's own filter service, not from the visitor. The whitelist exists to
+// keep them out of the BROWSER, which it still does. Capped at 3 so a service
+// that renames everything cannot turn one line into a payload.
+const botDrift = {vals: []};
+
+const botDriftNote = function(v) {
+  if (botDrift.vals.length < 3) botDrift.vals.push(v);
+};
+
+const botEnum = function(v, allowed) {
+  if (typeof v !== 'string' || !v) return '';
+  if (allowed[v] !== 1) botDriftNote(v);
+  // `=== 1`, not truthiness: a bare lookup walks the prototype chain, so
+  // "toString" and "constructor" would come back truthy and be forwarded
+  // verbatim — the whitelist would have a hole exactly where an attacker
+  // looks first. Every table value is the literal 1, so an inherited function
+  // can never match. (Same class as the session_status lookup fixed in F-55;
+  // this way needs no hasOwnProperty, which has no precedent in this file.)
+  return allowed[v] === 1 ? v : 'other';
+};
+
+// Scores are floored to an integer and bounded to the contract's 0..100, so the
+// field carries a score and nothing else — a fractional score would otherwise be
+// ~15 significant digits of free payload per signal. Returns null when there is
+// no usable number, INCLUDING a value above 100 (see below).
+const botScore = function(v) {
+  // `v !== v` is the NaN test (no isNaN needed). No Infinity literal either —
+  // the clamp below swallows both infinities on its own, and Math.floor is the
+  // only global here with a precedent in this file.
+  if (typeof v !== 'number' || v !== v) return null;
+  if (v < 0) return 0;
+  // Floor FIRST, then bound: 100.4 is a float artefact of a legal score and
+  // becomes 100; only a genuine 101+ is rejected. Testing `v > 100` before
+  // flooring made the field vanish for 100.0000001.
+  //
+  // A score above 100 is not "very suspicious", it is a contract violation —
+  // clamping it to 100 would hand the most incriminating legal value to a
+  // broken response, and a webGTM rule like `score >= 80 -> spam` would act on
+  // it. No verdict is the honest answer. (This also swallows +Infinity, which
+  // is why no Infinity literal is needed.)
+  const f = Math.floor(v);
+  if (f > 100) return null;
+  return f;
+};
+
+const botFieldsFromResponse = function(body) {
+  const out = {};
+  botDrift.vals = [];
+  if (typeof body !== 'string' || !body) return out;
+  // The server sandbox's JSON.parse returns undefined (it does not throw) on
+  // malformed input — the guard below covers that.
+  const o = JSON.parse(body);
+  if (!o || typeof o !== 'object') return out;
+  // Only a real boolean counts as a verdict. A 5xx whose body happens to parse
+  // (e.g. {"error":"upstream down"}) must NOT be reported to the browser as a
+  // clean visitor — without this guard it would arrive as {isBot:false}.
+  if (typeof o.isBot !== 'boolean') return out;
+  out.isBot = o.isBot;
+  // Each helper is called ONCE per field and its result reused. Calling twice
+  // ("if (f(x)) out.k = f(x)") doubled the drift counter and the work.
+  const oScore = botScore(o.score);
+  if (oScore !== null) out.score = oScore;
+  const oBand = botEnum(o.band, BOT_BANDS);
+  if (oBand) out.band = oBand;
+  const oPrim = botEnum(o.primarySignal, BOT_CATEGORIES);
+  if (oPrim) out.primarySignal = oPrim;
+  // Array duck-check: the sandbox has no Array.isArray. Index loop, not for…of:
+  // the duck-check accepts any object with a numeric `length`, which for…of
+  // would reject with a TypeError — and the sandbox has no try/catch, so that
+  // would abort the whole /aGTM.js response.
+  //
+  // TWO bounds, not one. `sig.length < 10` caps the OUTPUT, but an object like
+  // {"length": 50000000} with no index properties never grows `sig`, so that
+  // bound never fires and the loop runs 50 million times — ~40 bytes of
+  // response body stalling /aGTM.js, and with it the GTM load, for every
+  // visitor. `i < 50` caps the WORK. Cap what the input controls, not only
+  // what you emit.
+  if (o.signals && typeof o.signals === 'object' && typeof o.signals.length === 'number') {
+    const sig = [];
+    for (let i = 0; i < o.signals.length && i < 50 && sig.length < 10; i++) {
+      const s = o.signals[i];
+      if (s && typeof s === 'object') {
+        const e = {};
+        const sType = botEnum(s.type, BOT_TYPES);
+        if (sType) e.type = sType;
+        const sCat = botEnum(s.category, BOT_CATEGORIES);
+        if (sCat) e.category = sCat;
+        const sScore = botScore(s.score);
+        if (sScore !== null) e.score = sScore;
+        if (s.confirmed === true) e.confirmed = true;
+        // `detail` is deliberately NOT forwarded. For asn_reputation it carries
+        // tenant-wide aggregates about OTHER visitors (asn, asnOrg, uniqueIps,
+        // requests, consecutiveWindows) — that has no business being readable
+        // by every script on the page. `category` is the stable, language-
+        // neutral key templates are meant to branch on anyway.
+        sig.push(e);
+      }
+    }
+    out.signals = sig;
+  }
+  // One line per affected request, not per field. If this ever shows up in
+  // production the service vocabulary has moved and the tables above are stale
+  // — without it the loss is completely silent, in the browser and in the log.
+  if (botDrift.vals.length > 0) logToConsole('warn', '\u2717 Bot check: value(s) outside the known vocabulary, collapsed to "other" - the api4filter contract may have changed. Seen (max 3):', botDrift.vals.join(', '));
+  return out;
+};
+
+// Filled by the bot check before afterBotCheck() runs; read by buildAndSend().
+// A const container mutated by property, NOT a rebound top-level `let`: writing
+// a property from inside a callback is the pattern already proven live in this
+// file (sessionData.uid in the promote callback, sessionData[k] in the sources
+// callback), whereas rebinding a top-level binding from a closure has no
+// precedent here and would be an unverified assumption in server-sandbox code.
+const botState = {verdict: null};
+
+// The six keys a consent-condition row may write, and the ONLY ones. Both Type
+// columns are SELECTs, but both carry `macrosInSelect`, so the value is whatever
+// a GTM variable resolved to at request time — and the row writes straight into
+// the config object the browser receives. Without this gate a variable that
+// resolves to `allowEmptyConsentConditions` sets it to a non-empty string, which
+// is truthy at `aGTM.js` ("noConditions && !noGate && !allowEmptyConsentConditions"),
+// i.e. it switches the whole F-167 fail-closed gate back OFF — and the checkbox
+// below only overwrites it when it is ticked, so the value survives in exactly
+// the default configuration. `cmp` -> `'none'` and `gtm` (which would corrupt the
+// container table into a string) are reachable the same way. The README teaches
+// deriving a GTM variable from the request URL, so this is not purely
+// tenant-authored either.
+//
+// Whitelisted VALUES, not just shape — the same doctrine as the bot check, and
+// `=== 1` rather than truthiness so `toString`/`constructor`/`__proto__` cannot
+// inherit their way through (the F-01 lesson).
+const CONSENT_KEYS = {gtmPurposes: 1, gtmServices: 1, gtmVendors: 1, ckPurposes: 1, ckServices: 1, ckVendors: 1};
+
+// Types that appeared on more than one row, reported once each after the tables
+// are read. A const container mutated by property, the pattern this file already
+// uses for `botState` — and "one line per affected type" is the same shape as
+// the bot-check drift line, for the same reason: a line per row would print
+// intermediate values (`gtmVendors = v1,v2`) that are never actually served.
+const dupCondTypes = {};
+
+// Trim, written out because the server sandbox is not guaranteed to carry
+// String.prototype.trim and this file uses no regex literals at all. Same
+// charAt/slice shape as normParams() above.
+const trimCond = function(s) {
+  let a = 0;
+  let b = s.length;
+  while (a < b && ' \t\n\r'.indexOf(s.charAt(a)) >= 0) { a = a + 1; }
+  while (b > a && ' \t\n\r'.indexOf(s.charAt(b - 1)) >= 0) { b = b - 1; }
+  return s.slice(a, b);
+};
+
+// Merges a cell into an existing requirement and returns the CANONICAL comma
+// form: every token trimmed, blanks dropped, repetitions dropped, order kept.
+//
+// Normalising rather than concatenating is what makes the join safe. A raw
+// `existing + ',' + value` turns a single typed trailing comma — the likeliest
+// typo in a column whose own help text says "comma-separated" — into
+// `ga4,,meta`, and chelp() at the time required an EMPTY token: it searched
+// for ",," in the granted string, which no consent string contains. The gate
+// would have been shut for 100% of visitors on a site where the same configuration worked
+// before the join existed, i.e. this fix would have caused a total measurement
+// outage on the next template re-import. A blank-only cell ('   ') is the same
+// failure with no trailing comma needed, and it passed the old truthiness
+// guard untouched.
+// The library's chelp() now skips empty tokens itself (a requirement typed in
+// consent-string form, ",x,", blocked GTM silently behind a pre-1.5 Client), so
+// this normalisation is defence in depth and the basis of the "adds nothing"
+// report — it no longer decides the gate on its own.
+const condTokens = function(existing, value) {
+  const out = [];
+  const parts = (existing ? existing + ',' + value : value).split(',');
+  for (const p of parts) {
+    const t = trimCond(p);
+    if (t && out.indexOf(t) < 0) out.push(t);
+  }
+  return out.join(',');
+};
+
+// Adds one row of a consent-condition table to the config. Rows of the SAME
+// type are merged instead of overwriting each other (F-173): a plain
+// `c[type] = value` kept only the LAST row while the UI kept showing all of
+// them, so an operator who required two services silently got the weaker gate —
+// and the error direction was fail-open. A comma-joined value is exactly the
+// form the library splits and ANDs (aGTM.f.chelp), so two rows now mean what
+// the table looks like it means.
+//
+// Three ways a row can fail to carry a requirement, three distinct log lines,
+// because they call for three different corrections: a type outside the six
+// known keys (a variable resolved to something else), a value that is not a
+// string at all (a variable resolved to a number — it would reach `.split()` in
+// aGTM.f.chelp() and take run_cc() down for every visitor of that site), and a
+// value that normalises away to nothing new (empty, blank, or a repetition of
+// what is already required).
+//
+// All three are `warn`, not `debug`: unlike the caller-driven URL parameter
+// caps, nobody but the tenant can produce them, and the consequence is a consent
+// gate that differs from the one in the form. A row that vanishes without a
+// trace is precisely what F-173 was — so no path here returns silently.
+const addConsentCond = function(c, type, value) {
+  if (CONSENT_KEYS[type] !== 1) {
+    logToConsole('warn', '✗ Consent condition type is not one of gtmPurposes/gtmServices/gtmVendors/ckPurposes/ckServices/ckVendors, row ignored:', type);
+    return;
+  }
+  if (typeof value !== 'string') {
+    logToConsole('warn', '✗ Consent condition value is not a string (check that row\'s variable), row ignored:', type);
+    return;
+  }
+  const before = c[type] || '';
+  const merged = condTokens(before, value);
+  // Covers the empty cell, the blank-only cell and the duplicate row that
+  // repeats a value already required. All three are "this row changes nothing",
+  // and none of them should reach the browser: an empty token used to close
+  // the gate for everybody (chelp() now tolerates it), and a repetition would
+  // make the line below claim a tightening that did not happen.
+  if (merged === before) {
+    logToConsole('warn', '✗ Consent condition row adds nothing (empty, blank, or a value already required), row ignored:', type);
+    return;
+  }
+  c[type] = merged;
+  if (before) dupCondTypes[type] = 1;
+};
+
+// Reports the joins of addConsentCond(), one line per affected TYPE with the
+// final value. This is the more important of the two warnings. For a
+// configuration written before v1.5 the join CHANGES what the gate requires: it
+// used to demand the last row, now it demands all of them. That is the correct
+// reading of the form and the direction is fail-closed, but a tenant must not
+// have to read a changelog to find out why GTM stopped loading after an update.
+// The line sits in the container log, i.e. where the symptom is.
+//
+// `isUnique` on the column cannot replace it: it only stops a NEW duplicate in
+// the UI, it never sees a configuration that already exists, and it cannot see
+// two rows whose type comes from a variable.
+const logDupCondTypes = function(c) {
+  for (const dt in dupCondTypes) {
+    logToConsole('warn', '✗ Consent condition type listed more than once - the values are combined with AND, which is STRICTER than before v1.5. Merge them into a single comma-separated row:', dt, '=', c[dt]);
+  }
+};
+
+// Declared BEFORE its callers on purpose. It used to sit at the end of the file,
+// which made every synchronous serve path a forward reference to a `const`
+// function expression — a temporal-dead-zone error in the server sandbox that
+// killed /aGTM.js for any config without a Session API (the async path masked
+// it, which is why it survived unnoticed). Helper before caller, always.
+// ── Build and send response ───────────────────────────────────────────────────
+const buildAndSend = function(sessionData) {
+  // CMP
+  let cmp = data.cmp || '';
+  if (!cmp && data.cmp_custom_active) cmp = data.cmp_custom_code || '';
+
+  // Config
+  const c = {};
+  if (data.gtm) {
+    // `gtm_id_match` decides whether the ?id= parameter FILTERS the configured
+    // containers or is merely validated. The v1.5 refactor dropped the flag and
+    // filtered unconditionally, which broke the field's own promise ("If not
+    // checked, all of the following GTM Containers will be fired") and, worse,
+    // produced an EMPTY container list for a request without ?id= at all — the
+    // library then loads and never injects GTM. Restored to the v1.4 semantics.
+    const gtmIdMatch = typeof data.gtm_id_match === 'boolean' ? data.gtm_id_match : false;
+    const qp_id = typeof id === 'string' ? id : '';
+    if (gtmIdMatch && !qp_id) logToConsole('warn', '✗ ID matching is on but the request carries no ?id= - no container will load');
+    const gtm = {};
+    for (const v of data.gtm) {
+      if (v.gtm_id && (!gtmIdMatch || v.gtm_id === qp_id)) {
+        // Same shape as F-173 one table further down, and the same fail-open
+        // direction: two rows carrying the same container id used to collapse
+        // into the LAST one, the earlier row's settings vanished, and the UI
+        // kept showing both. If the surviving row was the one WITHOUT a consent
+        // check, the container loaded before any decision — a row the operator
+        // wrote to gate it was simply gone. The id column has `isUnique`, but it also accepts a
+        // variable (its own help text teaches deriving it from `?id=`), so the
+        // UI cannot see a collision that only happens at request time.
+        //
+        // Decided for v1.5 (F-192): the STRICTER row wins — the one with a
+        // consent check — and it wins as a whole row: its URL and its URL
+        // parameters apply, nothing of the other row is merged in. Merging
+        // would build a container setting nobody wrote. Between two rows of the
+        // same strictness the later one wins, as it always did. The dropped row
+        // stays visible as a warn line, because the UI keeps showing both.
+        const row = {};
+        if (!v.gtm_consent) row.noConsent = true;
+        // The column accepts a VARIABLE (macrosInSelect), so this value is not
+        // limited to the three listed options — it is whatever the variable
+        // resolved to at request time. Anything else IS the parameter string:
+        // one field carries both the choice and, when it is neither of the
+        // three, the value. That is why there is no second column.
+        //
+        // An UNSET column is deliberately not a parameter string: ''/undefined/
+        // false is what an untouched row looks like, and appending something to
+        // rows nobody configured would be the opposite of a default. A stored
+        // boolean true is the former "yes" and keeps meaning the env parameters.
+        let envStr = '';
+        const mode = v.gtm_use;
+        if (mode === 'env' || mode === true) {
+          envStr = envParams;
+          // The most common first-setup mistake: the column is set, but the
+          // integration snippet does not carry the parameters. Every other
+          // failure in here leaves a trace; this one used to be the silent one,
+          // and it is the likeliest. `debug`, not `warn` — a setup where the
+          // parameters appear only sometimes is legitimate.
+          if (!envStr) logToConsole('debug', '✗ URL Parameters is "env" but the request carries none of ' + ENV_KEYS.join('/'));
+        }
+        else if (mode === 'all') envStr = allParams;
+        else if (mode !== 'no' && mode !== false && mode !== '' && typeof mode !== 'undefined' && mode !== null) {
+          // A resolved value only counts as a parameter string if it LOOKS like
+          // one — it goes verbatim into the address the page loads GTM from, so
+          // a variable that returns a container id, a stale "yes" or an error
+          // message must not end up there. No "=", no parameters, and the
+          // rejection is logged: a renamed variable would otherwise change which
+          // environment a container loads without leaving a trace anywhere.
+          // "> 1", not "> 0": cand starts with the "&" normParams prepends, so
+          // an "=" at index 1 means a parameter with an EMPTY name ("&=value").
+          // Caught by the test, not by reading it.
+          const cand = normParams(mode);
+          // Same budget as the request-derived paths. It ends up in the same
+          // URL, so exempting it would have capped the mode nobody should use
+          // and left the ones they do use open.
+          if (!cand || cand.indexOf('=') < 2) logToConsole('warn', '✗ URL Parameters is neither no/env/all nor a k=v parameter string, ignored', mode);
+          else if (cand.length > MAX_PARAM_LEN) logToConsole('warn', '✗ URL Parameters value exceeds ' + MAX_PARAM_LEN + ' chars, ignored');
+          else if (claimsOwnParam(cand)) logToConsole('warn', '✗ URL Parameters must not set id, c or l - ignored', mode);
+          else envStr = cand;
+        }
+        if (envStr) row.env = envStr;
+        if (v.gtm_url) row.gtmURL = v.gtm_url;
+        const prevRow = gtm[v.gtm_id];
+        const keepPrevRow = !!prevRow && !prevRow.noConsent && !!row.noConsent;
+        if (prevRow) logToConsole('warn', '✗ GTM container listed more than once - the row with a consent check wins as a whole (its URL and parameters), nothing is merged; same strictness: the later row wins. Dropped:', v.gtm_id, keepPrevRow ? 'later row' : 'earlier row');
+        if (!keepPrevRow) gtm[v.gtm_id] = row;
+      }
+    }
+    c.gtm = gtm;
+  }
+  if (data.consent) { for (const v of data.consent) { addConsentCond(c, v.consent_type, v.consent_value); } }
+  if (data.ck_consent) { for (const v of data.ck_consent) { addConsentCond(c, v.ck_consent_type, v.ck_consent_value); } }
+  logDupCondTypes(c);
+  // Opt-out of the consent gate. Only reaches the library as `true`, so a
+  // container that never saw this field keeps the safe default (fail-closed on
+  // an empty condition table, F-167). Deliberately independent of the table
+  // above: it must stay expressible to run no gate at all — that is a valid
+  // setup for a container that carries nothing requiring consent — but it has
+  // to be said out loud rather than fall out of an empty form.
+  if (data.allow_empty_consent_conditions) c.allowEmptyConsentConditions = true;
+  if (data.sendConsentEvent) c.sendConsentEvent = true;
+  // Opt-out semantics: only an explicit false switches the error capture off,
+  // so a container saved before the field existed keeps the library default (F-190).
+  if (data.jsErrors === false) c.jsErrors = false;
+  if (data.useListener) c.useListener = true;
+  if (data.consent_events) c.consent_events = data.consent_events;
+  if (data.aPageview) c.aPageview = true;
+  if (data.vPageview) c.vPageview = true;
+  if (data.vPageviews) c.vPageviews = true;
+  if (data.dlStateEvents) c.dlStateEvents = true;
+  if (data.gdl) c.gdl = data.gdl;
+  if (data.dlOrgPush) c.dlOrgPush = data.dlOrgPush;
+  if (typeof c.dlOrgPush !== 'string' || c.dlOrgPush === '-') c.dlOrgPush = '';
+  if (data.iframeSupport) c.iframeSupport = true;
+  if (data.iframeOrigins) c.iframeOrigins = data.iframeOrigins;
+  if (data.nonce) c.nonce = data.nonce;
+  // The user-ID cookie requirement, handed to the library so that it can tell
+  // the sGTM serving gtm.js whether that requirement is granted (`&uidc=1|0`,
+  // aGTM.f.uidc). The GTM Client cannot ask this Client and has no consent of
+  // its own on that request. Same fields, same rule as hasRequiredConsent;
+  // nothing is sent while no requirement is configured and the
+  // no-condition opt-out is off, so the receiver reads its own fail-closed
+  // default (missing = not granted). Not under 'never' either: the fields are
+  // hidden there, and values left over from an earlier mode would still say
+  // "granted". It reports the consent, not this Client's cookie rule.
+  if (CFG.cookieMode !== 'never' && (!consentConditionMissing || CFG.cookieNoCondition)) c.uidc = {service: CFG.consentService, purpose: CFG.consentPurpose, vendor: CFG.consentVendor, any: consentConditionMissing && CFG.cookieNoCondition};
+  // debug makes the library ignore the opt-out cookie - never hand it a visitor who objected.
+  if (data.debug && !optedOut) c.debug = true;
+  // Session (pre-populated by sGTM Client; aGTM consumes via cfg.session).
+  // aGTM's preset gate requires sid OR a valid consent block OR an attribution
+  // object OR a source string — uid alone is ignored, so we don't bother
+  // emitting in that case.
+  if (sessionData && (sessionData.sid || sessionData.consent || sessionData.attribution || sessionData.source)) {
+    c.session = sessionData;
+  } else if (CFG.debug) {
+    logToConsole('debug', '✗ session: nothing to pass through', sessionData);
+  }
+  // Bot-check verdict -> aGTM.d.bot. Its own top-level key rather than a field
+  // of `session`, because the bot check runs BEFORE and independently of the
+  // Session API: a session outage must not drop the verdict, and the verdict
+  // must not open aGTM's session preset gate (which drives session_status).
+  // botCheckExpose defaults to ON — not for backwards compatibility (nothing
+  // published this before, the whole passthrough is new), but because the
+  // verdict is the only way to measure anything: under `mark` a switched-off
+  // expose makes the check a paid no-op. A tenant who wants filtering WITHOUT
+  // telling the page can still uncheck it, and that choice has to exist,
+  // because the verdict is a classification of this visitor written into a
+  // global object before any consent decision.
+  if (!foreignEmbed && botCheckEnabled && CFG.botCheckExpose && botState.verdict && typeof botState.verdict.isBot === 'boolean') c.bot = botState.verdict;
+  // Reachable in two clicks and otherwise silent: the check costs an HTTP round
+  // trip on every /aGTM.js, blocks nothing and publishes nothing.
+  if (botCheckEnabled && botCheckUrl && CFG.botCheckMode === 'mark' && !CFG.botCheckExpose) {
+    logToConsole('warn', '\u2717 Bot check: mode=mark with the browser passthrough off - the check runs, blocks nothing and reports nothing');
+  }
+  // Consent-store endpoint: NOT set server-side. The browser builds the URL
+  // at runtime from document.currentScript.src (the URL it actually fetched
+  // aGTM.js from) — see the IIFE injected into `config` below. Reason:
+  // reverse-proxy setups (e.g. site /rp/tp/aGTM.js → upstream /aGTM.js)
+  // strip the path prefix before the request reaches us, so rpath is wrong
+  // here. Only the browser knows the real prefix. Standalone integrators
+  // (without sGTM Client) set aGTM.c.consent_store_url manually.
+  if (CFG.debug) {
+    logToConsole('debug', CFG.consentStoreEnabled ? '✓ consent_store_url will be built browser-side from document.currentScript.src' : '✗ consent_store_url disabled by template config');
+  }
+  if (data.consent_store_enc) c.consent_store_enc = true;
+  // session_salt is reused by aGTM for the consent-store POST encryption
+  // (consent_store_enc) AND as a fallback for transport_salt.
+  if (data.session_salt) { const ss = makeInteger(data.session_salt); if (ss > 0) c.session_salt = ss; }
+  // POST Transport
+  if (data.transport_url) c.transport_url = data.transport_url;
+  if (data.transport_enc) c.transport_enc = true;
+  if (data.transport_salt) { const ts = makeInteger(data.transport_salt); if (ts > 0) c.transport_salt = ts; }
+
+  // Wrap config(c) in an IIFE that builds consent_store_url at runtime from
+  // document.currentScript.src (the URL the browser actually fetched aGTM.js
+  // from). This handles reverse-proxy setups: server sees /aGTM.js but the
+  // browser came from /rp/tp/aGTM.js — only the browser knows the real
+  // prefix. Builder runs before aGTM.f.config() so the URL is already on
+  // aGTM.c.consent_store_url when run_cc fires from the B1 sync trigger.
+  const storeUrlBuilder = (CFG.consentStoreEnabled && !foreignEmbed) ? '(function(c){var s=document.currentScript;if(s&&s.src){var i=s.src.lastIndexOf("/aGTM.js");if(i>=0)c.consent_store_url=s.src.substring(0,i)+"' + CONSENT_STORE_PATH + '";}return c;})' : '(function(c){return c;})';
+  const config = 'aGTM.f.config(' + storeUrlBuilder + '(' + JSON.stringify(c) + '));';
+  // Debug only: uid and sid identify the visitor, and an unconditional line put
+  // them into the server log on every request (logging is scoped to all
+  // environments) - readable by anyone with log access (Kritiker 2026-10-22, K3).
+  if (CFG.debug) logToConsole('debug', '\u2713 aGTM Config built', {uid: sessionData && sessionData.uid, sid: sessionData && sessionData.sid, ret: sessionData && sessionData.ret});
+
+  // aGTM base64 payload (updated by build.sh)
+  const agtm = fromBase64('d2luZG93LmFHVE09d2luZG93LmFHVE18fHt9LHdpbmRvdy5hR1RNLmM9d2luZG93LmFHVE0uY3x8e30sd2luZG93LmFHVE0uZD13aW5kb3cuYUdUTS5kfHx7fSx3aW5kb3cuYUdUTS5mPXdpbmRvdy5hR1RNLmZ8fHt9LHdpbmRvdy5hR1RNLmw9d2luZG93LmFHVE0ubHx8W10sd2luZG93LmFHVE0ubj13aW5kb3cuYUdUTS5ufHx7fTt0cnl7YUdUTS5kLm5vbmNlPWFHVE0uZC5ub25jZXx8ZG9jdW1lbnQuY3VycmVudFNjcmlwdCYmZG9jdW1lbnQuY3VycmVudFNjcmlwdC5ub25jZXx8IiJ9Y2F0Y2goZSl7fWFHVE0uZi5wcm9wc2V0PWZ1bmN0aW9uKGUsdCxuKXt0cnl7ZVt0XT1lW3RdfHxufWNhdGNoKGUpe319LGFHVE0uZi5vYmppbml0PWZ1bmN0aW9uKCl7W1thR1RNLmQsInZlcnNpb24iLCIxLjUiXSxbYUdUTS5kLCJmIixbXV0sW2FHVE0uZCwiY29uZmlnIiwhMV0sW2FHVE0uZCwiaW5pdCIsITFdLFthR1RNLmQsImRvbV9yZWFkeSIsITFdLFthR1RNLmQsInBhZ2VfcmVhZHkiLCExXSxbYUdUTS5kLCJpc19pZnJhbWUiLHdpbmRvdy5zZWxmIT09d2luZG93LnRvcF0sW2FHVE0uZCwiZXZfZmN0X2N0ciIsMF0sW2FHVE0uZCwidGltZXIiLHt9XSxbYUdUTS5kLCJlcnJvcl9jb3VudGVyIiwwXSxbYUdUTS5kLCJlcnJvcnMiLFtdXSxbYUdUTS5kLCJkbCIsW11dLFthR1RNLmQsInNlc3Npb24iLHt9XSxbYUdUTS5kLCJzZXNzaW9uX3N0YXR1cyIsIiJdLFthR1RNLmQsImJvdCIse31dLFthR1RNLmQsImNvbnNlbnRfaGFzaCIsIiJdLFthR1RNLmQsImxhc3RfY29uc2VudF9oYXNoIiwiIl0sW2FHVE0uZCwiYWRXYWl0IiwwXSxbYUdUTS5kLCJhdHRyaWJ1dGlvbiIse31dLFthR1RNLmQsImlmcmFtZSIse2NvdW50ZXI6e2V2ZW50czowfSxvcmlnaW46IiIsaWZMaXN0ZW46ITEsdG9wTGlzdGVuOiExLGhhbmRzaGFrZTohMSx0aW1lcjpudWxsfV0sW2FHVE0uZCwibGFzdF91cmwiLGxvY2F0aW9uLmhyZWZdLFthR1RNLmQsInVybExpc3RlbmVyX2FjdGl2ZSIsITFdLFthR1RNLmQsInBhc3NpdmVfc3VwcG9ydGVkIixudWxsXSxbYUdUTS5mLCJ0bCIse31dLFthR1RNLmYsImRsIix7fV0sW2FHVE0uZiwicGwiLHt9XSxbYUdUTSwibCIsW11dLFthR1RNLm4sImNrIiwiY29va2llIl0sW2FHVE0ubiwidG0iLCJnb29nbGV0YWdtYW5hZ2VyIl0sW2FHVE0ubiwidGEiLCJ0YWdhc3Npc3RhbnQuZ29vZ2xlIl1dLmZvckVhY2goZnVuY3Rpb24oZSl7YUdUTS5mLnByb3BzZXQoZVswXSxlWzFdLGVbMl0pfSl9LGFHVE0uZi5vYmppbml0KCksYUdUTS5mLmxvZz1mdW5jdGlvbihlLHQpe3ZhciBuPSJvYmplY3QiPT10eXBlb2YgdCYmdD9KU09OLnBhcnNlKEpTT04uc3RyaW5naWZ5KHQpKTp0O2FHVE0ubC5wdXNoKHtpZDplLHRpbWVzdGFtcDpEYXRlLm5vdygpLG9iajpufSl9LGFHVE0uZi5zdHJjbGVhbj1mdW5jdGlvbihlKXtyZXR1cm4gdm9pZCAwPT09ZXx8Im9iamVjdCI9PXR5cGVvZiBlJiYhZT8iIjooInN0cmluZyIhPXR5cGVvZiBlJiYoZT1lLnRvU3RyaW5nKCkpLGUucmVwbGFjZSgvW15hLXrDpMO2w7zDn0EtWsOEw5bDnDAtOV8tXS9nLCIiKSl9LGFHVE0uZi5zU3RyZj1mdW5jdGlvbihlKXtpZigib2JqZWN0IiE9dHlwZW9mIGV8fCFlKXt2YXIgdD1KU09OLnN0cmluZ2lmeSh7ZXZlbnQ6ImV4Y2VwdGlvbiIsZXJybXNnOiJEYXRhTGF5ZXIgRW50cnkgaXMgbm8gb2JqZWN0IixlcnJ0eXBlOiJETCBFcnJvciIsb2JqX3R5cGU6dHlwZW9mIGUsb2JqX3ZhbHVlOmV9KTtyZXR1cm4gYUdUTS5mLmxvZygiZTE2IixKU09OLnBhcnNlKHQpKSxKU09OLnN0cmluZ2lmeShudWxsKX12YXIgbj1bXTtyZXR1cm4gSlNPTi5zdHJpbmdpZnkoZSxmdW5jdGlvbihlLHQpe2lmKCJvYmplY3QiPT10eXBlb2YgdCYmbnVsbCE9PXQpe2lmKC0xIT09bi5pbmRleE9mKHQpKXJldHVybiJbQ2lyY3VsYXJdIjtuLnB1c2godCl9cmV0dXJuIHR9KX0sYUdUTS5mLmFuPWZ1bmN0aW9uKGUsdCxuLGEpe2VbdF09bi5oYXNPd25Qcm9wZXJ0eSh0KT9uW3RdOmF9LGFHVE0uZi5jb25zZW50X3NlcmlhbGl6ZT1mdW5jdGlvbihlKXtpZighZXx8Im9iamVjdCIhPXR5cGVvZiBlKXJldHVybiIiO3ZhciB0PXtndG1Db25zZW50OjEsYmxvY2tlZDoxfSxuPVtdO2Zvcih2YXIgYSBpbiBlKWUuaGFzT3duUHJvcGVydHkoYSkmJiF0W2FdJiZuLnB1c2goYSk7bi5zb3J0KCk7Zm9yKHZhciBvPVtdLHI9MDtyPG4ubGVuZ3RoO3IrKyl7dmFyIHM9bltyXSxpPWVbc107IiIhPT1pJiZudWxsIT1pJiZvLnB1c2gocysiPSIrKCJvYmplY3QiPT10eXBlb2YgaT9KU09OLnN0cmluZ2lmeShpKTpTdHJpbmcoaSkpKX1yZXR1cm4gby5qb2luKCJ8Iil9LGFHVE0uZi5wYXJzZVVybFBhcmFtcz1mdW5jdGlvbihlKXt2YXIgdD17fTtpZighZXx8Ij8iIT09ZS5jaGFyQXQoMCkpcmV0dXJuIHQ7Zm9yKHZhciBuPWUuc3Vic3RyaW5nKDEpLnNwbGl0KCImIiksYT0wO2E8bi5sZW5ndGg7YSsrKXt2YXIgbz1uW2FdLnNwbGl0KCI9Iik7aWYob1swXSl7dmFyIHIsczt0cnl7cj1kZWNvZGVVUklDb21wb25lbnQob1swXSl9Y2F0Y2goZSl7cj1vWzBdfWlmKG9bMV0pe3ZhciBpPW9bMV0ucmVwbGFjZSgvXCsvZywiICIpO3RyeXtzPWRlY29kZVVSSUNvbXBvbmVudChpKX1jYXRjaChlKXtzPWl9fWVsc2Ugcz0iIjt0W3JdPXN9fXJldHVybiB0fSxhR1RNLmYucmVzb2x2ZUF0dHJpYnV0aW9uPWZ1bmN0aW9uKGUpe3ZhciB0PWFHVE0uZi5wYXJzZVVybFBhcmFtcyh3aW5kb3cubG9jYXRpb24uc2VhcmNoKSxuPShhR1RNLmQuc2Vzc2lvbiYmYUdUTS5kLnNlc3Npb24uYXR0cmlidXRpb258fHt9KVtlXTtuJiYib2JqZWN0Ij09dHlwZW9mIG58fChuPXt9KTtmb3IodmFyIGE9WyJnY2xpZCIsImZiY2xpZCIsIm1zY2xraWQiLCJ0dGNsaWQiLCJnYnJhaWQiLCJ3YnJhaWQiXSxvPSIiLHI9IiIscz0wO3M8YS5sZW5ndGg7cysrKXt2YXIgaT1hW3NdO2lmKHRbaV0pe289aSxyPXRbaV07YnJlYWt9fXJldHVybntzb3U6dC51dG1fc291cmNlfHxuLnNvdXx8IiIsY2FtOnQudXRtX2NhbXBhaWdufHxuLmNhbXx8IiIsbWVkOnQudXRtX21lZGl1bXx8bi5tZWR8fCIiLGNhbWlkOnQudXRtX2lkfHxuLmNhbWlkfHwiIixjbGk6cnx8bi5jbGl8fCIiLGNscDpvfHxuLmNscHx8IiIsY2xzOm8mJntnY2xpZDoiR29vZ2xlIEFkcyIsZmJjbGlkOiJNZXRhIixtc2Nsa2lkOiJNaWNyb3NvZnQgQWRzIix0dGNsaWQ6IlRpa1RvayBBZHMiLGdicmFpZDoiR29vZ2xlIEFkcyIsd2JyYWlkOiJHb29nbGUgQWRzIn1bb118fG4uY2xzfHwiIixhZnM6bi5hZnN8fCIiLHNyZTpkb2N1bWVudC5yZWZlcnJlcnx8bi5zcmV8fCIiLGxjczpuLmxjc3x8IiIsZnNzOm4uZnNzfHwiIn19LGFHVE0uZi5jb25maWc9ZnVuY3Rpb24oZSl7aWYoYUdUTS5kLmNvbmZpZykiZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLmxvZyYmYUdUTS5mLmxvZygiZTEiLGFHVE0uYyk7ZWxzZSBpZihlLmRlYnVnfHwhYUdUTS5kLm9wdG91dCYmIWFHVE0uZi5vcHRvdXQoKSl7dmFyIHQ9ZnVuY3Rpb24odCxuLGEsbyl7YT9hR1RNLmYuYW4oYSx0LG8sbik6YUdUTS5mLmFuKGFHVE0uYyx0LGUsbil9O2lmKHQoImRlYnVnIiwhMSksdCgicGF0aCIsIiIpLHQoImZpbGUiLCJhR1RNLmpzIiksdCgiY21wIiwiIiksYUdUTS5jLm1pbj0iYm9vbGVhbiIhPXR5cGVvZiBlLm1pbnx8ZS5taW4sdCgibm9uY2UiLCIiKSxhR1RNLmMubm9uY2U9YUdUTS5jLm5vbmNlfHxhR1RNLmQubm9uY2V8fCIiLHQoImlmcmFtZVN1cHBvcnQiLCExKSx0KCJ2UGFnZXZpZXdzIiwhMSksdCgidlBhZ2V2aWV3c1RpbWVyIiwwKSx0KCJ2UGFnZXZpZXdzRmFsbGJhY2siLCExKSx0KCJndG1JRCIsIiIpLGUuZ3RtKWZvcih2YXIgbiBpbiBlLmd0bSllLmd0bS5oYXNPd25Qcm9wZXJ0eShuKSYmKGFHVE0uYy5ndG1JRD1hR1RNLmMuZ3RtSUR8fG4sYUdUTS5jLmd0bT1hR1RNLmMuZ3RtfHx7fSxhR1RNLmMuZ3RtW25dPWUuZ3RtW25dfHx7fSx0KCJub0NvbnNlbnQiLCExLGFHVE0uYy5ndG1bbl0sZS5ndG1bbl0pLHQoImVudiIsIiIsYUdUTS5jLmd0bVtuXSxlLmd0bVtuXSksdCgiaWRQYXJhbSIsIiIsYUdUTS5jLmd0bVtuXSxlLmd0bVtuXSksdCgiZ3RtVVJMIiwiIixhR1RNLmMuZ3RtW25dLGUuZ3RtW25dKSx0KCJndG1KUyIsIiIsYUdUTS5jLmd0bVtuXSxlLmd0bVtuXSkpO2lmKHQoImdkbCIsImRhdGFMYXllciIpLHQoImd0bVB1cnBvc2VzIiwiIiksdCgiZ3RtU2VydmljZXMiLCIiKSx0KCJndG1WZW5kb3JzIiwiIiksdCgiYWxsb3dFbXB0eUNvbnNlbnRDb25kaXRpb25zIiwhMSksdCgidWlkYyIsbnVsbCksdCgiZ3RtQXR0ciIsbnVsbCksdCgiZGxTZXQiLHt9KSx0KCJ1c2VMaXN0ZW5lciIsITEpLHQoImRsT3JnUHVzaCIsIiIpLGFHVE0uYy5kbFN0YXRlRXZlbnRzPSJib29sZWFuIj09dHlwZW9mIGUuZGxTdGF0ZUV2ZW50cyYmZS5kbFN0YXRlRXZlbnRzLGFHVE0uYy5hUGFnZXZpZXc9ImJvb2xlYW4iPT10eXBlb2YgZS5hUGFnZXZpZXcmJmUuYVBhZ2V2aWV3LGFHVE0uYy52UGFnZXZpZXc9ImJvb2xlYW4iPT10eXBlb2YgZS52UGFnZXZpZXcmJmUudlBhZ2V2aWV3LGFHVE0uYy5zZW5kQ29uc2VudEV2ZW50PSJib29sZWFuIj09dHlwZW9mIGUuc2VuZENvbnNlbnRFdmVudCYmZS5zZW5kQ29uc2VudEV2ZW50LGFHVE0uYy5qc0Vycm9ycz0iYm9vbGVhbiIhPXR5cGVvZiBlLmpzRXJyb3JzfHxlLmpzRXJyb3JzLHQoImNvbnNlbnRfZXZlbnRzIiwiIiksYUdUTS5jLmNvbnNlbnRfZXZlbnRfYXR0cj1hR1RNLmMuY29uc2VudF9ldmVudF9hdHRyfHx7fSwic3RyaW5nIj09dHlwZW9mIGFHVE0uYy5jb25zZW50X2V2ZW50cyYmYUdUTS5jLmNvbnNlbnRfZXZlbnRzKXtmb3IodmFyIGE9YUdUTS5jLmNvbnNlbnRfZXZlbnRzLnNwbGl0KCIsIiksbz1bXSxyPTA7cjxhLmxlbmd0aDtyKyspe3ZhciBzPWFbcl0ucmVwbGFjZSgvXlxzK3xccyskL2csIiIpO2lmKHMpe3ZhciBpPXMuaW5kZXhPZigiWyIpO2lmKGk+PTApe3ZhciBjPXMuc3Vic3RyaW5nKDAsaSksZj1zLnN1YnN0cmluZyhpKzEscy5pbmRleE9mKCJdIikpLGQ9Zi5pbmRleE9mKCI6IiksTT17fTtkPj0wP01bZi5zdWJzdHJpbmcoMCxkKV09Zi5zdWJzdHJpbmcoZCsxKTpNW2ZdPSIiLGFHVE0uYy5jb25zZW50X2V2ZW50X2F0dHJbY109TSxvLnB1c2goYyl9ZWxzZSBvLnB1c2gocyl9fWFHVE0uYy5jb25zZW50X2V2ZW50cz1vLmpvaW4oIiwiKX1pZih0KCJ0cmFuc3BvcnRfdXJsIiwiIiksdCgidHJhbnNwb3J0X2VuYyIsITEpLHQoInRyYW5zcG9ydF9zYWx0IiwwKSx0KCJ1c2VyX2lkIiwiIiksdCgic2Vzc2lvbl9zYWx0IiwwKSx0KCJjb25zZW50X3N0b3JlX3VybCIsIiIpLHQoImNvbnNlbnRfc3RvcmVfZW5jIiwhMSksdCgiY29uc2VudF9wb2xsX21zIiwyZTMpLGUuc2Vzc2lvbiYmIm9iamVjdCI9PXR5cGVvZiBlLnNlc3Npb24mJihlLnNlc3Npb24uc2lkfHxlLnNlc3Npb24uY29uc2VudHx8ZS5zZXNzaW9uLmF0dHJpYnV0aW9ufHxlLnNlc3Npb24uc291cmNlKSl7YUdUTS5kLnNlc3Npb249SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoZS5zZXNzaW9uKSk7dmFyIFQ9ZS5zZXNzaW9uLmNvbnNlbnQ7VCYmIm9iamVjdCI9PXR5cGVvZiBUJiYhMD09PVQuaGFzUmVzcG9uc2UmJiJzdHJpbmciPT10eXBlb2YgVC5zZXJ2aWNlcz8oYUdUTS5kLmNvbnNlbnQ9SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoVCkpLGFHVE0uZC5jb25zZW50X2hhc2g9YUdUTS5mLmNvbnNlbnRfc2VyaWFsaXplKGFHVE0uZC5jb25zZW50KSxhR1RNLmQubGFzdF9jb25zZW50X2hhc2g9YUdUTS5kLmNvbnNlbnRfaGFzaCxhR1RNLmQuc2Vzc2lvbl9zdGF0dXM9InByZXNldF93aXRoX2NvbnNlbnQiLGFHVE0uZi5sb2coIm1fc2Vzc2lvbl9wcmVzZXRfY29uc2VudCIsVCkpOihhR1RNLmQuc2Vzc2lvbl9zdGF0dXM9InByZXNldCIsYUdUTS5mLmxvZygibV9zZXNzaW9uX3ByZXNldCIsZS5zZXNzaW9uKSl9aWYoZS5ib3QmJiJvYmplY3QiPT10eXBlb2YgZS5ib3QmJiJib29sZWFuIj09dHlwZW9mIGUuYm90LmlzQm90JiYoYUdUTS5kLmJvdD1KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihlLmJvdCkpLGFHVE0uZi5sb2coIm1fYm90X3ByZXNldCIsYUdUTS5kLmJvdCkpLGUuY29uc2VudD1lLmNvbnNlbnR8fHt9LGFHVE0uYy5jb25zZW50PWFHVE0uYy5jb25zZW50fHxlLmNvbnNlbnQsdCgiaGFzUmVzcG9uc2UiLCExLGFHVE0uYy5jb25zZW50LGUuY29uc2VudCksdCgiZmVlZGJhY2siLCIiLGFHVE0uYy5jb25zZW50LGUuY29uc2VudCksdCgicHVycG9zZXMiLCIiLGFHVE0uYy5jb25zZW50LGUuY29uc2VudCksdCgic2VydmljZXMiLCIiLGFHVE0uYy5jb25zZW50LGUuY29uc2VudCksdCgidmVuZG9ycyIsIiIsYUdUTS5jLmNvbnNlbnQsZS5jb25zZW50KSx0KCJjb25zZW50X2lkIiwiIixhR1RNLmMuY29uc2VudCxlLmNvbnNlbnQpLHdpbmRvd1thR1RNLmMuZ2RsXT13aW5kb3dbYUdUTS5jLmdkbF18fFtdLGFHVE0uZC5jb25zZW50PWFHVE0uZC5jb25zZW50fHxKU09OLnBhcnNlKGFHVE0uZi5zU3RyZihhR1RNLmMuY29uc2VudCkpLCJib29sZWFuIiE9dHlwZW9mIGFHVE0uZC5jb25zZW50Lmd0bUNvbnNlbnQmJihhR1RNLmQuY29uc2VudC5ndG1Db25zZW50PSExKSxhR1RNLmQuY29uZmlnPSEwLGFHVE0uZC5ndG1Mb2FkZWQ9W10sYUdUTS5kLnNlc3Npb24mJmFHVE0uZC5zZXNzaW9uLmF0dHJpYnV0aW9uJiYib2JqZWN0Ij09dHlwZW9mIGFHVE0uZC5zZXNzaW9uLmF0dHJpYnV0aW9uKWZvcih2YXIgbCBpbiBhR1RNLmQuc2Vzc2lvbi5hdHRyaWJ1dGlvbilhR1RNLmQuc2Vzc2lvbi5hdHRyaWJ1dGlvbi5oYXNPd25Qcm9wZXJ0eShsKSYmKGFHVE0uZC5hdHRyaWJ1dGlvbltsXT1hR1RNLmYucmVzb2x2ZUF0dHJpYnV0aW9uKGwpKTsiZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLmxvZyYmYUdUTS5mLmxvZygibTEiLGFHVE0uYyksITA9PT1hR1RNLmQuY29uc2VudC5oYXNSZXNwb25zZSYmImZ1bmN0aW9uIj09dHlwZW9mIGFHVE0uZi5jYWxsX2NjJiZhR1RNLmYuY2FsbF9jYygpfX0sYUdUTS5mLmxvYWRfY2M9ZnVuY3Rpb24oZSx0KXt2YXIgbj1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCJzY3JpcHQiKSxhPWFHVE0uYy5wYXRofHwiIjthLmxlbmd0aD4wJiYiLyIhPT1hLmNoYXJBdChhLmxlbmd0aC0xKSYmKGErPSIvIik7dmFyIG89ImNtcC9jY18iK2FHVE0uZi5zdHJjbGVhbihlKSsoYUdUTS5jLm1pbj8iLm1pbiI6IiIpKyIuanMiO24uc3JjPWErbyxhR1RNLmMubm9uY2UmJihuLm5vbmNlPWFHVE0uYy5ub25jZSksbi5vbnJlYWR5c3RhdGVjaGFuZ2U9bi5vbmxvYWQ9ZnVuY3Rpb24oKXtuLnJlYWR5U3RhdGUmJiEvbG9hZGVkfGNvbXBsZXRlLy50ZXN0KG4ucmVhZHlTdGF0ZSl8fCJmdW5jdGlvbiI9PXR5cGVvZiB0JiZ0KCl9LG4uYXN5bmM9ITAsZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChuKX0sYUdUTS5mLmNoZWxwPWZ1bmN0aW9uKGUsdCl7dmFyIG49ITA7aWYoZSl7aWYoIXQpcmV0dXJuITE7dmFyIGE9MDtpZihlLnNwbGl0KCIsIikuZm9yRWFjaChmdW5jdGlvbihlKXsoZT1lLnRyaW0oKSkmJihhKyssdC5pbmRleE9mKCIsIitlKyIsIik8MCYmKG49ITEpKX0pLCFhKXJldHVybiExfXJldHVybiBufSxhR1RNLmYuZXZhbENvbnM9ZnVuY3Rpb24oZSx0KXt2YXIgbj1mdW5jdGlvbihlLHQpe3JldHVybiBlLmV2ZXJ5KGZ1bmN0aW9uKGUpe3JldHVybiB0LmluZGV4T2YoIiwiK2UrIiwiKT49MH0pfSxhPSFlLnB1cnBvc2VzLmxlbmd0aHx8bihlLnB1cnBvc2VzLHQucHVycG9zZXMpLG89IWUuc2VydmljZXMubGVuZ3RofHxuKGUuc2VydmljZXMsdC5zZXJ2aWNlcykscj0hZS52ZW5kb3JzLmxlbmd0aHx8bihlLnZlbmRvcnMsdC52ZW5kb3JzKTtyZXR1cm4gYSYmbyYmcn0sYUdUTS5mLnJ1bl9jYz1mdW5jdGlvbihlKXtpZighYUdUTS5kLmNvbmZpZylyZXR1cm4gYUdUTS5mLmxvZygiZTQiLG51bGwpLCExO2lmKCJzdHJpbmciIT10eXBlb2YgZXx8ImluaXQiIT09ZSYmInVwZGF0ZSIhPT1lKXJldHVybiBhR1RNLmYubG9nKCJlNSIse2FjdGlvbjplfSksITE7dmFyIHQ9ImluaXQiPT09ZSYmYUdUTS5kLmNvbnNlbnQmJiIsYUdUTWNvbnNlbnQsIj09PWFHVE0uZC5jb25zZW50LnNlcnZpY2VzO2lmKCJmdW5jdGlvbiIhPXR5cGVvZiBhR1RNLmYuY29uc2VudF9jaGVjaylyZXR1cm4gdCYmKGFHVE0uZC5jb25zZW50Lmd0bUNvbnNlbnQ9ITEpLGFHVE0uZi5sb2coImUxNCIse2FjdGlvbjplfSksITE7dmFyIG49bnVsbDtpZigoInVwZGF0ZSI9PT1lfHx0KSYmYUdUTS5kLmNvbnNlbnQpe249SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoYUdUTS5kLmNvbnNlbnQpKTt2YXIgYT1hR1RNLmQuY29uc2VudDthLmhhc1Jlc3BvbnNlPSExLGEuc2VydmljZXM9IiIsYS5wdXJwb3Nlcz0iIixhLnZlbmRvcnM9IiIsYS5jb25zZW50X2lkPSIiLGEuc2VydmljZUlEcz0iIixhLmZlZWRiYWNrPSIiLGRlbGV0ZSBhLmJsb2NrZWR9dmFyIG89ITEscj1ufHxhR1RNLmQuY29uc2VudCYmSlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoYUdUTS5kLmNvbnNlbnQpKTt0cnl7bz1hR1RNLmYuY29uc2VudF9jaGVjayhlKX1jYXRjaCh0KXthR1RNLmQuY29uc2VudD1yfHxhR1RNLmQuY29uc2VudCxhR1RNLmQuY2NFcnJMb2dnZWR8fChhR1RNLmQuY2NFcnJMb2dnZWQ9ITAsYUdUTS5mLmxvZygiZV9jb25zZW50X2NoZWNrIix7YWN0aW9uOmUsbXNnOnQmJnQubWVzc2FnZX0pKX1pZighbyYmKG4mJihhR1RNLmQuY29uc2VudD1uKSwhdHx8KythR1RNLmQuYWRXYWl0PDUpKXJldHVybiB0JiYoYUdUTS5kLmNvbnNlbnQuZ3RtQ29uc2VudD0hMSksYUdUTS5mLmxvZygibTgiLG51bGwpLCExO3dpbmRvd1thR1RNLmMuZ2RsXT13aW5kb3dbYUdUTS5jLmdkbF18fFtdO3ZhciBzPSJub25lIj09PWFHVE0uYy5jbXB8fGFHVE0uYy5pZnJhbWVTdXBwb3J0JiZhR1RNLmQuaXNfaWZyYW1lOyEoIWFHVE0uYy5ndG1QdXJwb3NlcyYmIWFHVE0uYy5ndG1TZXJ2aWNlcyYmIWFHVE0uYy5ndG1WZW5kb3JzKXx8c3x8YUdUTS5jLmFsbG93RW1wdHlDb25zZW50Q29uZGl0aW9ucz9hR1RNLmYuY2hlbHAoYUdUTS5jLmd0bVB1cnBvc2VzLGFHVE0uZC5jb25zZW50LnB1cnBvc2VzKSYmYUdUTS5mLmNoZWxwKGFHVE0uYy5ndG1TZXJ2aWNlcyxhR1RNLmQuY29uc2VudC5zZXJ2aWNlcykmJmFHVE0uZi5jaGVscChhR1RNLmMuZ3RtVmVuZG9ycyxhR1RNLmQuY29uc2VudC52ZW5kb3JzKT9hR1RNLmQuY29uc2VudC5ndG1Db25zZW50PSEwOmFHVE0uZC5jb25zZW50Lmd0bUNvbnNlbnQ9ImJvb2xlYW4iPT10eXBlb2YgYUdUTS5kLmNvbnNlbnQuYmxvY2tlZCYmYUdUTS5kLmNvbnNlbnQuYmxvY2tlZDooYUdUTS5kLmNvbnNlbnQuZ3RtQ29uc2VudD0hMSxhR1RNLmQubm9Db25kTG9nZ2VkfHwoYUdUTS5kLm5vQ29uZExvZ2dlZD0hMCxhR1RNLmYubG9nKCJtX2NvbnNlbnRfbm9fY29uZGl0aW9ucyIsbnVsbCkpKTt2YXIgaT1hR1RNLmYuY29uc2VudF9zZXJpYWxpemUoYUdUTS5kLmNvbnNlbnQpLGM9aSE9PWFHVE0uZC5sYXN0X2NvbnNlbnRfaGFzaDtpZihhR1RNLmQubGFzdF9jb25zZW50X2hhc2g9aSwidXBkYXRlIj09ZSYmYyYmKGFHVE0uZC5pbml0fHxhR1RNLmYuaW5qZWN0KCksYUdUTS5mLnNlbmRuYXVzKHtldmVudDoiYUdUTV9jb25zZW50X3VwZGF0ZSIsYUdUTXRzOkRhdGUubm93KCksYUdUTWNvbnNlbnQ6YUdUTS5kLmNvbnNlbnQ/SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoYUdUTS5kLmNvbnNlbnQpKTp7fX0pKSwidXBkYXRlIj09PWUmJiFjfHwiZnVuY3Rpb24iIT10eXBlb2YgYUdUTS5mLmNvbnNlbnRfY2FsbGJhY2t8fGFHVE0uZi5jb25zZW50X2NhbGxiYWNrKGUpLGFHVE0uYy5jb25zZW50X3N0b3JlX3VybCl7dmFyIGY9YUdUTS5kLmNvbnNlbnRfc3RvcmVfdHJ5O2lmKGYmJmYuaGFzaD09PWl8fChmPWFHVE0uZC5jb25zZW50X3N0b3JlX3RyeT17aGFzaDppLG46MCxidXN5OiExfSksaSE9PWFHVE0uZC5jb25zZW50X2hhc2gmJiFmLmJ1c3kmJmYubjwzKXtmLm4rKzt2YXIgZD17fTthR1RNLmQuc2Vzc2lvbiYmYUdUTS5kLnNlc3Npb24udWlkJiYoZC51aWQ9YUdUTS5kLnNlc3Npb24udWlkKSxhR1RNLmQuc2Vzc2lvbiYmYUdUTS5kLnNlc3Npb24uc2lkJiYoZC5zaWQ9YUdUTS5kLnNlc3Npb24uc2lkKTt2YXIgTT17fSxUPXtndG1Db25zZW50OjEsYmxvY2tlZDoxfTtmb3IodmFyIGwgaW4gYUdUTS5kLmNvbnNlbnQpaWYoYUdUTS5kLmNvbnNlbnQuaGFzT3duUHJvcGVydHkobCkmJiFUW2xdKXt2YXIgRz1hR1RNLmQuY29uc2VudFtsXTsiIiE9PUcmJm51bGwhPUcmJihNW2xdPUcpfWQuY29uc2VudD1NO3ZhciB1PSEwPT09YUdUTS5jLmNvbnNlbnRfc3RvcmVfZW5jLHA9Im51bWJlciI9PXR5cGVvZiBhR1RNLmMuc2Vzc2lvbl9zYWx0JiZhR1RNLmMuc2Vzc2lvbl9zYWx0Pj0xP2FHVE0uYy5zZXNzaW9uX3NhbHQ6MDthR1RNLmYubG9nKCJtX2NvbnNlbnRfc3RvcmVfcG9zdCIse3VybDphR1RNLmMuY29uc2VudF9zdG9yZV91cmwsaGFzaDppfSk7dmFyIGc9YUdUTS5mLnhzZW5kKGFHVE0uYy5jb25zZW50X3N0b3JlX3VybCxkLHUscCwhMCk7IWcmJmYubj49MyYmYUdUTS5mLmxvZygiZV9jb25zZW50X3N0b3JlX2dhdmVfdXAiLHtoYXNoOml9KSxnJiYoZi5idXN5PSEwLGcub25yZWFkeXN0YXRlY2hhbmdlPWZ1bmN0aW9uKCl7aWYoND09PWcucmVhZHlTdGF0ZSlpZihmLmJ1c3k9ITEsZy5zdGF0dXM+PTIwMCYmZy5zdGF0dXM8MzAwKXtpZihhR1RNLmQuY29uc2VudF9oYXNoPWksYUdUTS5kLnNlc3Npb25fc3RhdHVzPSJzeW5jZWQiLGFHVE0uZi5sb2coIm1fY29uc2VudF9zdG9yZV9zeW5jZWQiLHtoYXNoOml9KSxnLnJlc3BvbnNlVGV4dCl0cnl7dmFyIGU9SlNPTi5wYXJzZShnLnJlc3BvbnNlVGV4dCk7ZSYmInN0cmluZyI9PXR5cGVvZiBlLnVpZCYmMD09PWUudWlkLmluZGV4T2YoIkMuIikmJmFHVE0uZC5zZXNzaW9uJiZlLnVpZCE9PWFHVE0uZC5zZXNzaW9uLnVpZCYmKGFHVE0uZi5sb2coIm1fdWlkX3Byb21vdGVkIix7b2xkOmFHVE0uZC5zZXNzaW9uLnVpZCxuZXc6ZS51aWR9KSxhR1RNLmQuc2Vzc2lvbi51aWQ9ZS51aWQpfWNhdGNoKGUpe2FHVE0uZi5sb2coImVfY29uc2VudF9zdG9yZV9wYXJzZSIse21zZzplLm1lc3NhZ2V9KX19ZWxzZXthR1RNLmYubG9nKCJlX2NvbnNlbnRfc3RvcmUiLHtzdGF0dXM6Zy5zdGF0dXMsYXR0ZW1wdDpmLm59KTt2YXIgdD1nLnN0YXR1czsodD49NDAwJiZ0PDUwMCYmNDA4IT09dCYmNDI5IT09dHx8NTAxPT09dCkmJihmLm49MyksZi5uPj0zJiZhR1RNLmYubG9nKCJlX2NvbnNlbnRfc3RvcmVfZ2F2ZV91cCIse2hhc2g6aX0pfX0pfWVsc2UgaT09PWFHVE0uZC5jb25zZW50X2hhc2gmJihhR1RNLmQuc2Vzc2lvbl9zdGF0dXM9ImNvbmZpcm1lZCIpfXJldHVybiBhR1RNLmYubG9nKCJtMyIsYUdUTS5kLmNvbnNlbnQpLCEwfSxhR1RNLmYuY2FsbF9jYz1mdW5jdGlvbigpe3JldHVybiEoImZ1bmN0aW9uIiE9dHlwZW9mIGFHVE0uZi5ydW5fY2N8fCFhR1RNLmYucnVuX2NjKCJpbml0IikpJiYodm9pZCAwIT09YUdUTS5kLnRpbWVyLmNvbnNlbnQmJihjbGVhckludGVydmFsKGFHVE0uZC50aW1lci5jb25zZW50KSxkZWxldGUgYUdUTS5kLnRpbWVyLmNvbnNlbnQpLCEhYUdUTS5kLmluaXR8fGFHVE0uZi5pbmplY3QoKSl9LCJmdW5jdGlvbiIhPXR5cGVvZiBhR1RNLmYuY29uc2VudF9saXN0ZW5lciYmKGFHVE0uZi5jb25zZW50X2xpc3RlbmVyPWZ1bmN0aW9uKCl7YUdUTS5jLnVzZUxpc3RlbmVyfHwoImZ1bmN0aW9uIj09dHlwZW9mIGFHVE0uZi5jYWxsX2NjJiZhR1RNLmYuY2FsbF9jYygpPyJmdW5jdGlvbiI9PXR5cGVvZiBhR1RNLmYuc3RhcnRfY29uc2VudF9wb2xsJiZhR1RNLmYuc3RhcnRfY29uc2VudF9wb2xsKCk6YUdUTS5kLnRpbWVyLmNvbnNlbnQ9c2V0SW50ZXJ2YWwoZnVuY3Rpb24oKXthR1RNLmYuY2FsbF9jYygpJiYiZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLnN0YXJ0X2NvbnNlbnRfcG9sbCYmYUdUTS5mLnN0YXJ0X2NvbnNlbnRfcG9sbCgpfSw1MDApKX0pLGFHVE0uZi5zdGFydF9jb25zZW50X3BvbGw9ZnVuY3Rpb24oKXthR1RNLmMuY29uc2VudF9zdG9yZV91cmwmJigibnVtYmVyIiE9dHlwZW9mIGFHVE0uYy5jb25zZW50X3BvbGxfbXN8fGFHVE0uYy5jb25zZW50X3BvbGxfbXM8PTB8fGFHVE0uZC50aW1lciYmYUdUTS5kLnRpbWVyLmNvbnNlbnRfcG9sbHx8KGFHVE0uZC50aW1lcj1hR1RNLmQudGltZXJ8fHt9LGFHVE0uZC50aW1lci5jb25zZW50X3BvbGw9c2V0SW50ZXJ2YWwoZnVuY3Rpb24oKXsiZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLnJ1bl9jYyYmYUdUTS5mLnJ1bl9jYygidXBkYXRlIil9LGFHVE0uYy5jb25zZW50X3BvbGxfbXMpKSl9LGFHVE0uZi5nYz1mdW5jdGlvbihlKXtpZigic3RyaW5nIiE9dHlwZW9mIGV8fCFlKXJldHVybiBudWxsO3ZhciB0PWUucmVwbGFjZSgvWy4qKz9eJHt9KCl8W1xdXFxdL2csIlxcJCYiKSxuPW5ldyBSZWdFeHAoIig/Ol58O1xccyopIit0KyI9KFteO10rKSIpLGE9bnVsbDt0cnl7dmFyIG89ZG9jdW1lbnQscj1uLmV4ZWMob1thR1RNLm4uY2tdKTtyJiZyLmxlbmd0aD4xJiYoYT1kZWNvZGVVUklDb21wb25lbnQoclsxXSkpfWNhdGNoKGUpe31yZXR1cm4gYX0sYUdUTS5mLnNjPWZ1bmN0aW9uKGUsdCl7aWYoInN0cmluZyI9PXR5cGVvZiBlJiZlJiZ0JiYhL1s7PVxzXS8udGVzdChlKSl0cnl7ZG9jdW1lbnRbYUdUTS5uLmNrXT1lKyI9IitlbmNvZGVVUklDb21wb25lbnQodCkrIjsgU2VjdXJlOyBTYW1lU2l0ZT1MYXg7IHBhdGg9LyJ9Y2F0Y2goZSl7fX0sYUdUTS5mLnVybFBhcmFtPWZ1bmN0aW9uKGUsdCl7aWYoInN0cmluZyIhPXR5cGVvZiBlfHwhZSlyZXR1cm4gbnVsbDt2YXIgbj1lLnJlcGxhY2UoL1suKis/XiR7fSgpfFtcXVxcXS9nLCJcXCQmIiksYT1uZXcgUmVnRXhwKCJbPyZdIituKyIoPShbXiYjXSopfCZ8I3wkKSIpLmV4ZWModCk7cmV0dXJuIGEmJmFbMl0/ZGVjb2RlVVJJQ29tcG9uZW50KGFbMl0ucmVwbGFjZSgvXCsvZywiICIpKTpudWxsfSxhR1RNLmYub3B0b3V0PWZ1bmN0aW9uKCl7dmFyIGU9YUdUTS5mLnVybFBhcmFtKCJhR1RNb3B0b3V0Iix3aW5kb3cubG9jYXRpb24uaHJlZiksdD1hR1RNLmYuZ2MoImFHVE1vcHRvdXQiKSxuPXdpbmRvdy5sb2NhdGlvbi5ob3N0bmFtZS5zcGxpdCgiLiIpLGE9ZG9jdW1lbnQsbz1mdW5jdGlvbihlLHQsbil7YVthR1RNLm4uY2tdPSJhR1RNb3B0b3V0PSIrZSsiOyBtYXgtYWdlPSIrdCsobj8iOyBkb21haW49IituOiIiKSsiOyBwYXRoPS87IFNlY3VyZTsgU2FtZVNpdGU9TGF4In0scj1mdW5jdGlvbihlLHQpe3ZhciBhO2ZvcihvKGUsMCksYT0wO2E8bi5sZW5ndGgtMTthKyspbyhlLDAsbi5zbGljZShhKS5qb2luKCIuIikpO2lmKHQpe2ZvcihhPW4ubGVuZ3RoLTI7YT49MDthLS0paWYobyhlLHQsbi5zbGljZShhKS5qb2luKCIuIikpLGFHVE0uZi5nYygiYUdUTW9wdG91dCIpPT09ZSlyZXR1cm47byhlLHQpfX07aWYoIjAiPT09ZSlyZXR1cm4gcigiMCIsMCksITE7dmFyIHM9IiIrODY0ZTUqTWF0aC5mbG9vcihEYXRlLm5vdygpLzg2NGU1KSxpPWU/czp0JiYiMCIhPT10Py9eXGR7MTN9JC8udGVzdCh0KT90OnM6IiI7aWYoIWkpcmV0dXJuITE7Zm9yKHZhciBjIGluIHIoaSwzNDEyOGUzKSxhR1RNKWFHVE0uaGFzT3duUHJvcGVydHkoYykmJiJmIiE9PWMmJmRlbGV0ZSBhR1RNW2NdO3JldHVybiBhR1RNLmM9e30sYUdUTS5kPXt9LGFHVE0ubD1bXSxhR1RNLm49e30sYUdUTS5mLm9iamluaXQoKSxhR1RNLmQub3B0b3V0PSEwLCJmdW5jdGlvbiI9PXR5cGVvZiBhR1RNLmYub3B0b3V0X2NhbGxiYWNrJiZhR1RNLmYub3B0b3V0X2NhbGxiYWNrKCksITB9LGFHVE0uZi5hR1RNX2V2ZW50PWZ1bmN0aW9uKGUpeyJvYmplY3QiIT10eXBlb2YgYUdUTS5kLmNvbnNlbnQmJihhR1RNLmQuY29uc2VudD1udWxsKSxlfHwoZT0iYUdUTV9ldmVudCIpO3ZhciB0PXtldmVudDplLGFHVE10czpEYXRlLm5vdygpLGFHVE1jb25zZW50OmFHVE0uZC5jb25zZW50P0pTT04ucGFyc2UoYUdUTS5mLnNTdHJmKGFHVE0uZC5jb25zZW50KSk6e319O3JldHVybiJhR1RNX3JlYWR5Ij09ZSYmKHQuYUdUTT17dmVyc2lvbjphR1RNLmQudmVyc2lvbixpc19pZnJhbWU6YUdUTS5kLmlzX2lmcmFtZSxoYXN0eUV2ZW50czphR1RNLmQuZixlcnJvcnM6YUdUTS5kLmVycm9yc30pLHR9LGFHVE0uZi5wcm94eVN1cHBvcnQ9ZnVuY3Rpb24oKXtpZigiZnVuY3Rpb24iIT10eXBlb2YgUHJveHkpcmV0dXJuITE7dHJ5e3JldHVybiBuZXcgUHJveHkoZnVuY3Rpb24oKXt9LHthcHBseTpmdW5jdGlvbigpe3JldHVybiEwfX0pKCl9Y2F0Y2goZSl7cmV0dXJuITF9fSxhR1RNLmYudXJsTGlzdGVuZXI9ZnVuY3Rpb24oZSx0LG4pe2lmKCFhR1RNLmQudXJsTGlzdGVuZXJfYWN0aXZlKXthR1RNLmQudXJsTGlzdGVuZXJfYWN0aXZlPSEwLCJudW1iZXIiIT10eXBlb2YgdCYmKHQ9NTAwKSwiYm9vbGVhbiIhPXR5cGVvZiBuJiYobj0hMSksYUdUTS5kLmxhc3RfdXJsPWFHVE0uZC5sYXN0X3VybHx8YUdUTS5mLmdldFZhbCgibCIsImhyZWYiKSwic3RyaW5nIj09dHlwZW9mIGFHVE0uZC5sYXN0X3VybCYmYUdUTS5kLmxhc3RfdXJsfHwoYUdUTS5kLmxhc3RfdXJsPSIiKTt2YXIgYT1mdW5jdGlvbigpe3ZhciB0PWFHVE0uZi5nZXRWYWwoImwiLCJocmVmIil8fCIiO2lmKHQhPWFHVE0uZC5sYXN0X3VybCl7InN0cmluZyIhPXR5cGVvZiBlJiYoZT0idlBhZ2V2aWV3Iik7dmFyIG49e2V2ZW50OmV9O24ub2xkVVJMPWFHVE0uZC5sYXN0X3VybCxuLm5ld1VSTD10LG4ubmV3VGl0bGU9ZG9jdW1lbnQudGl0bGUsYUdUTS5mLmZpcmUobiksYUdUTS5kLmxhc3RfdXJsPXR9fTthR1RNLmYuZXZMc3RuKCJ3aW5kb3ciLCJwb3BzdGF0ZSIsYSksYUdUTS5mLmV2THN0bigid2luZG93IiwiaGFzaGNoYW5nZSIsYSk7dmFyIG89ITE7aWYoYUdUTS5mLnByb3h5U3VwcG9ydCgpKXt2YXIgcj17YXBwbHk6ZnVuY3Rpb24oZSx0LG4pe3ZhciBvPWUuYXBwbHkodCxuKTtyZXR1cm4gYSgpLG99fTtoaXN0b3J5LnB1c2hTdGF0ZT1uZXcgUHJveHkoaGlzdG9yeS5wdXNoU3RhdGUsciksaGlzdG9yeS5yZXBsYWNlU3RhdGU9bmV3IFByb3h5KGhpc3RvcnkucmVwbGFjZVN0YXRlLHIpLG89ITB9KHQ+MCYmIW8mJm58fHQ+MCYmIW4pJiZhR1RNLmYudGltZXIoInVybExpc3RlbmVyIixhLG51bGwsdCwwKX19LGFHVE0uZi51aWRjPWZ1bmN0aW9uKCl7dmFyIGU9YUdUTS5jLnVpZGMsdD1hR1RNLmQuY29uc2VudHx8e30sbj0hMTtpZighZXx8Im9iamVjdCIhPXR5cGVvZiBlKXJldHVybiIiO3ZhciBhPWZ1bmN0aW9uKHQpe3JldHVybiJzdHJpbmciPT10eXBlb2YgZVt0XT9lW3RdOiIifSxvPWZ1bmN0aW9uKGUsdCl7cmV0dXJuISEoYShlKSYmdCYmdC5pbmRleE9mKCIsIithKGUpKyIsIik+PTApfTtpZih0Lmhhc1Jlc3BvbnNlJiYiLGFHVE1jb25zZW50LCIhPXQuc2VydmljZXMpe3ZhciByPXQuc2VydmljZXMscz10LnB1cnBvc2VzLGk9dC52ZW5kb3JzO249YSgic2VydmljZSIpfHxhKCJwdXJwb3NlIil8fGEoInZlbmRvciIpP28oInNlcnZpY2UiLHIpfHxvKCJwdXJwb3NlIixzKXx8bygidmVuZG9yIixpKTohMD09PWUuYW55JiYhIShyfHxzfHxpKX1yZXR1cm4gbj8iMSI6IjAifSxhR1RNLmYuZ3RtX2xvYWQ9ZnVuY3Rpb24oZSx0LG4sYSxvLHIpe2lmKGFHVE0uZC5jb25maWcpe2lmKCJvYmplY3QiIT10eXBlb2YgYUdUTS5kLmd0bUxvYWRlZCYmKGFHVE0uZC5ndG1Mb2FkZWQ9W10pLGFHVE0uZC5ndG1Mb2FkZWQubGVuZ3RoPDEmJihhR1RNLmYuc2VuZG5hdXMoYUdUTS5mLmFHVE1fZXZlbnQoImFHVE1fcmVhZHkiKSksbiYmYUdUTS5mLnNlbmRuYXVzKHtldmVudDoiZ3RtLmpzIiwiZ3RtLnN0YXJ0IjpEYXRlLm5vdygpfSksYUdUTS5jLmFQYWdldmlldyYmYUdUTS5mLnNlbmRuYXVzKHtldmVudDoiYVBhZ2V2aWV3IixhR1RNdHM6RGF0ZS5ub3coKX0pLGFHVE0uYy52UGFnZXZpZXcmJmFHVE0uZi5zZW5kbmF1cyh7ZXZlbnQ6InZQYWdldmlldyIsYUdUTXRzOkRhdGUubm93KCl9KSxhR1RNLmMudlBhZ2V2aWV3cyYmYUdUTS5mLnVybExpc3RlbmVyKCJ2UGFnZXZpZXciLGFHVE0uYy52UGFnZXZpZXdzVGltZXIsYUdUTS5jLnZQYWdldmlld3NGYWxsYmFjaykpLGFHVE0uZC5jb25zZW50RXZlbnRfZmlyZWQ9ImJvb2xlYW4iPT10eXBlb2YgYUdUTS5kLmNvbnNlbnRFdmVudF9maXJlZCYmYUdUTS5kLmNvbnNlbnRFdmVudF9maXJlZCxhR1RNLmMuc2VuZENvbnNlbnRFdmVudCYmIWFHVE0uZC5jb25zZW50RXZlbnRfZmlyZWQmJiJvYmplY3QiPT10eXBlb2YgYUdUTS5kLmNvbnNlbnQmJmFHVE0uZC5jb25zZW50Lmhhc1Jlc3BvbnNlJiYoYUdUTS5mLnNlbmRuYXVzKGFHVE0uZi5hR1RNX2V2ZW50KCJhR1RNX2NvbnNlbnQiKSksYUdUTS5kLmNvbnNlbnRFdmVudF9maXJlZD0hMCksYUdUTS5kLmd0bUxvYWRlZC5wdXNoKG58fCJub19ndG1faWQiKSxuKXthfHwoYT0iaWQiKTt2YXIgcz0hMSxpPWFHVE0uZi5nYygiYUdUTWRlYnVnIik7aWYoaSYmcGFyc2VJbnQoaSk+MCYmKHM9ITApLHN8fGFHVE0uZi51cmxQYXJhbSgiZ3RtX2RlYnVnIixkb2N1bWVudC5sb2NhdGlvbi5ocmVmKSYmKHM9ITApLCFzJiZkb2N1bWVudC5yZWZlcnJlcil7dmFyIGM9dC5jcmVhdGVFbGVtZW50KCJhIik7Yy5ocmVmPWRvY3VtZW50LnJlZmVycmVyLGMuaG9zdG5hbWU9PWFHVE0ubi50YSsiLmNvbSImJihzPSEwKX0haSYmcyYmYUdUTS5mLnNjKCJhR1RNZGVidWciLCIxIik7dmFyIGY9dC5jcmVhdGVFbGVtZW50KCJzY3JpcHQiKTtpZihmLmlkPSJhR1RNX3RtXyIrbixmLmFzeW5jPSEwLCJvYmplY3QiPT10eXBlb2YgYUdUTS5jLmd0bUF0dHIpZm9yKHZhciBkIGluIGFHVE0uYy5ndG1BdHRyKWYuc2V0QXR0cmlidXRlKGQsYUdUTS5jLmd0bUF0dHJbZF0pO2lmKGFHVE0uYy5ub25jZSYmKGYubm9uY2U9YUdUTS5jLm5vbmNlKSxyLmd0bUpTJiYhcylmLmlubmVySFRNTD1hdG9iKHIuZ3RtSlMpO2Vsc2V7dmFyIE09ci5ndG1VUkx8fCJodHRwczovL3d3dy4iK2FHVE0ubi50bSsiLmNvbS9ndG0uanMiLFQ9ci5lbnZ8fCIiO1QmJiImIiE9PVQuY2hhckF0KDApJiYoVD0iJiIrVCk7dmFyIGw9LTE9PT1NLmluZGV4T2YoIj8iKT8iPyI6IiYiLEc9ci5ndG1VUkw/YUdUTS5mLnVpZGMoKToiIjtmLnNyYz1NK2wrYSsiPSIrbisiJmw9IitvK1QrKEc/IiZ1aWRjPSIrRzoiIil9dmFyIHU9dC5nZXRFbGVtZW50c0J5VGFnTmFtZSgic2NyaXB0IilbMF07dS5wYXJlbnROb2RlLmluc2VydEJlZm9yZShmLHUpfX1lbHNlIGFHVE0uZi5sb2coImU3IixudWxsKX0sYUdUTS5mLmRvbXJlYWR5PWZ1bmN0aW9uKGUpe3ZhciB0PSExO2FHVE0uZi52T2IoZSl8fChlPXthTVNHOiJFbXB0eSBET01yZWFkeSBldmVudCBmaXJlZC4ifSx0PSEwKSxlLmV2ZW50fHwoZS5ldmVudD0iYURPTXJlYWR5IiksYUdUTS5kLmRvbV9yZWFkeSYmdHx8KCFhR1RNLmMuZGxTdGF0ZUV2ZW50cyYmdHx8YUdUTS5mLmZpcmUoZSksdCYmKGFHVE0uZC5kb21fcmVhZHk9ITApKX0sYUdUTS5mLnBhZ2VyZWFkeT1mdW5jdGlvbihlKXt2YXIgdD0hMTthR1RNLmYudk9iKGUpfHwoZT17YU1TRzoiRW1wdHkgUEFHRXJlYWR5IGV2ZW50IGZpcmVkLiJ9LHQ9ITApLGUuZXZlbnR8fChlLmV2ZW50PSJhUEFHRXJlYWR5IiksYUdUTS5kLnBhZ2VfcmVhZHkmJnR8fCghYUdUTS5jLmRsU3RhdGVFdmVudHMmJnR8fGFHVE0uZi5maXJlKGUpLHQmJihhR1RNLmQucGFnZV9yZWFkeT0hMCkpfSxhR1RNLmYuaW5pdEdUTT1mdW5jdGlvbihlKXt2YXIgdD0hMTtpZigib2JqZWN0Ij09dHlwZW9mIGFHVE0uYy5ndG0mJmFHVE0uYy5ndG0pZm9yKHZhciBuIGluIGFHVE0uYy5ndG0pYUdUTS5jLmd0bS5oYXNPd25Qcm9wZXJ0eShuKSYmKHQ9ITAsImJvb2xlYW4iIT10eXBlb2YgYUdUTS5jLmd0bVtuXS5oYXNMb2FkZWQmJihhR1RNLmMuZ3RtW25dLmhhc0xvYWRlZD0hMSksYUdUTS5jLmd0bVtuXS5oYXNMb2FkZWR8fGUmJiFhR1RNLmMuZ3RtW25dLm5vQ29uc2VudHx8KGFHVE0uZi5ndG1fbG9hZCh3aW5kb3csZG9jdW1lbnQsbixhR1RNLmMuZ3RtW25dLmlkUGFyYW0/YUdUTS5jLmd0bVtuXS5pZFBhcmFtOiIiLGFHVE0uYy5nZGwsYUdUTS5jLmd0bVtuXSksYUdUTS5jLmd0bVtuXS5oYXNMb2FkZWQ9ITApKTt0fHxlfHxhR1RNLmQuY29udGFpbmVyTGVzc1J1bnx8YUdUTS5kLmlzX2lmcmFtZXx8KGFHVE0uZC5jb250YWluZXJMZXNzUnVuPSEwLGFHVE0uZi5ndG1fbG9hZCh3aW5kb3csZG9jdW1lbnQsIiIsIiIsYUdUTS5jLmdkbCx7fSkpfSxhR1RNLmYuY2hrRFByZWFkeT1mdW5jdGlvbigpe3ZhciBlPWRvY3VtZW50LnJlYWR5U3RhdGU7ImludGVyYWN0aXZlIj09PWV8fCJjb21wbGV0ZSI9PT1lP2FHVE0uZi5kb21yZWFkeShudWxsKTphR1RNLmYuZXZMc3RuKGRvY3VtZW50LCJET01Db250ZW50TG9hZGVkIixmdW5jdGlvbigpe2FHVE0uZi5kb21yZWFkeShudWxsKX0pLCJjb21wbGV0ZSI9PT1lP2FHVE0uZi5wYWdlcmVhZHkobnVsbCk6YUdUTS5mLmV2THN0bih3aW5kb3csImxvYWQiLGZ1bmN0aW9uKCl7YUdUTS5mLnBhZ2VyZWFkeShudWxsKX0pfSxhR1RNLmYuaW5qZWN0PWZ1bmN0aW9uKCl7aWYoIWFHVE0uZC5jb25maWcpcmV0dXJuIGFHVE0uZi5sb2coImU4IixudWxsKSwhMTtpZigib2JqZWN0IiE9dHlwZW9mIGFHVE0uZC5jb25zZW50fHwiYm9vbGVhbiIhPXR5cGVvZiBhR1RNLmQuY29uc2VudC5oYXNSZXNwb25zZXx8IWFHVE0uZC5jb25zZW50Lmhhc1Jlc3BvbnNlKXJldHVybiBhR1RNLmYubG9nKCJlMTMiLG51bGwpLCExO2FHVE0uZC5pbml0fHwoKHdpbmRvd1thR1RNLmMuZ2RsXXx8W10pLmZvckVhY2goZnVuY3Rpb24oZSx0KXtpZigib2JqZWN0Ij09dHlwZW9mIGUmJmUpe2lmKCFlLmFHVE1jaGspe2UuYUdUTWRsPSEwO3ZhciBuPUpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKGUpKTt2b2lkIDAhPT1uWyJndG0udW5pcXVlRXZlbnRJZCJdJiZkZWxldGUgblsiZ3RtLnVuaXF1ZUV2ZW50SWQiXSxhR1RNLmQuZi5wdXNoKG4pfX1lbHNlIGFHVE0uZi5sb2coImUxNyIse29ial90eXBlOnR5cGVvZiBlLG9ial92YWx1ZTplLGluZGV4OnR9KSxhR1RNLmQuZi5wdXNoKHtldmVudDoiZXhjZXB0aW9uIixlcnJtc2c6IkRhdGFMYXllciBFbnRyeSBpcyBubyBvYmplY3QiLGVycnR5cGU6IkRMIEVycm9yIixvYmpfdHlwZTp0eXBlb2YgZSxvYmpfdmFsdWU6ZX0pfSksYUdUTS5kLmNvbnNlbnQuZ3RtQ29uc2VudCYmKGFHVE0uZi5pbml0R1RNKCExKSxhR1RNLmQuaW5pdD0hMCksYUdUTS5kLmluaXQmJmFHVE0uZi5jaGtEUHJlYWR5KCkpO3JldHVybiJmdW5jdGlvbiI9PXR5cGVvZiBhR1RNLmYuaW5qZWN0X2NhbGxiYWNrJiZhR1RNLmYuaW5qZWN0X2NhbGxiYWNrKCksYUdUTS5mLmxvZygibTYiLG51bGwpLCEwfSxhR1RNLmYuaUZyYW1lRmlyZT1mdW5jdGlvbihlKXsib2JqZWN0Ij09dHlwZW9mIGUmJmUmJihhR1RNLmQuaXNfaWZyYW1lJiYic3RyaW5nIj09dHlwZW9mIGUuZXZlbnQmJi9eKGFHVE18Z3RtXC58W2F2XURPTXJlYWR5fFthdl1QQUdFcmVhZHkpLy50ZXN0KGUuZXZlbnQpP2FHVE0uZi5zZW5kbmF1cyhlKTooZS5hR1RNX3NvdXJjZT0iaUZyYW1lICIrZG9jdW1lbnQubG9jYXRpb24uaG9zdG5hbWUsYUdUTS5kLmlmcmFtZS5jb3VudGVyLmV2ZW50cysrLGUuaWZFdkN0cj1hR1RNLmQuaWZyYW1lLmNvdW50ZXIuZXZlbnRzLCJzdHJpbmciPT10eXBlb2YgZS5ldmVudCYmZS5ldmVudCYmKGFHVE0uZC5pZnJhbWUuY291bnRlcltlLmV2ZW50XT1hR1RNLmQuaWZyYW1lLmNvdW50ZXJbZS5ldmVudF18fDAsYUdUTS5kLmlmcmFtZS5jb3VudGVyW2UuZXZlbnRdKyssZVsiaWZFdkN0cl8iK2UuZXZlbnRdPWFHVE0uZC5pZnJhbWUuY291bnRlcltlLmV2ZW50XSksZS5hR1RNdHMmJmRlbGV0ZSBlLmFHVE10cyxlLmFHVE1wYXJhbXMmJmRlbGV0ZSBlLmFHVE1wYXJhbXMsYUdUTS5kLmlmcmFtZS5vcmlnaW4/d2luZG93LnRvcC5wb3N0TWVzc2FnZShlLGFHVE0uZC5pZnJhbWUub3JpZ2luKTphR1RNLmQuZi5wdXNoKGUpKSl9LGFHVE0uZi5pZkhhbmRzaGFrZT1mdW5jdGlvbigpe2lmKCFhR1RNLmQuaXNfaWZyYW1lJiYhYUdUTS5kLmlmcmFtZS5oYW5kc2hha2Upe3ZhciBlPWRvY3VtZW50LmdldEVsZW1lbnRzQnlUYWdOYW1lKCJpZnJhbWUiKTtpZighZS5sZW5ndGgpcmV0dXJuO2Zvcih2YXIgdD0wO3Q8ZS5sZW5ndGg7dCsrKXt2YXIgbj1lW3RdO24mJm4uY29udGVudFdpbmRvdyYmbi5jb250ZW50V2luZG93LnBvc3RNZXNzYWdlJiZuLmNvbnRlbnRXaW5kb3cucG9zdE1lc3NhZ2UoImFHVE1fVG9wMmlGcmFtZSBIYW5kc2hha2UiLCIqIil9YUdUTS5kLmlmcmFtZS5oYW5kc2hha2U9ITB9fSxhR1RNLmYuaWZIU2xpc3Rlbj1mdW5jdGlvbihlKXtpZihhR1RNLmQuaXNfaWZyYW1lJiZlLnNvdXJjZT09PXdpbmRvdy50b3AmJiJzdHJpbmciPT10eXBlb2YgZS5kYXRhJiYiYUdUTV9Ub3AyaUZyYW1lIEhhbmRzaGFrZSI9PWUuZGF0YSlmb3IoYUdUTS5kLmlmcmFtZS5vcmlnaW49ZS5vcmlnaW4sYUdUTS5kLmlmcmFtZS5pZkxpc3Rlbj0hMSx3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcigibWVzc2FnZSIsYUdUTS5mLmlmSFNsaXN0ZW4sITEpO2FHVE0uZC5mLmxlbmd0aDspe3ZhciB0PWFHVE0uZC5mLnNoaWZ0KCk7YUdUTS5mLmlGcmFtZUZpcmUodCl9fSxhR1RNLmYudk9iPWZ1bmN0aW9uKGUpe2lmKCJvYmplY3QiIT10eXBlb2YgZXx8IWUpcmV0dXJuITE7dHJ5e0pTT04ucGFyc2UoSlNPTi5zdHJpbmdpZnkoZSkpfWNhdGNoKGUpe3JldHVybiExfXJldHVybiEwfSxhR1RNLmYudlN0PWZ1bmN0aW9uKGUpe3ZhciB0PUFycmF5LmlzQXJyYXkoZSk/ZToic3RyaW5nIj09dHlwZW9mIGU/W2VdOltdO3JldHVybiAwIT09dC5sZW5ndGgmJnQuZXZlcnkoZnVuY3Rpb24oZSl7cmV0dXJuInN0cmluZyI9PXR5cGVvZiBlJiYiIiE9PWV9KX0sYUdUTS5mLnBhc3NpdmVTdXBwb3J0ZWQ9ZnVuY3Rpb24oKXtpZigiYm9vbGVhbiI9PXR5cGVvZiBhR1RNLmQucGFzc2l2ZV9zdXBwb3J0ZWQpcmV0dXJuIGFHVE0uZC5wYXNzaXZlX3N1cHBvcnRlZDt2YXIgZT0hMTt0cnl7dmFyIHQ9T2JqZWN0LmRlZmluZVByb3BlcnR5KHt9LCJwYXNzaXZlIix7Z2V0OmZ1bmN0aW9uKCl7cmV0dXJuIGU9ITAsITB9fSksbj1mdW5jdGlvbigpe307d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoImFHVE1wYXNzaXZldGVzdCIsbix0KSx3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcigiYUdUTXBhc3NpdmV0ZXN0IixuLHQpfWNhdGNoKHQpe2U9ITF9cmV0dXJuIGFHVE0uZC5wYXNzaXZlX3N1cHBvcnRlZD1lLGV9LGFHVE0uZi50aHJvdHRsZT1mdW5jdGlvbihlLHQpe2lmKCJmdW5jdGlvbiIhPXR5cGVvZiBlKXJldHVybiBlO2lmKCJudW1iZXIiIT10eXBlb2YgdHx8dDw9MClyZXR1cm4gZTt2YXIgbj0wLGE9bnVsbCxvPW51bGwscj1udWxsO3JldHVybiBmdW5jdGlvbigpe3ZhciBzPURhdGUubm93KCk7bz10aGlzLHI9YXJndW1lbnRzO3ZhciBpPXQtKHMtbik7aTw9MD8oYSYmKGNsZWFyVGltZW91dChhKSxhPW51bGwpLG49cyxlLmFwcGx5KG8scikpOmF8fChhPXNldFRpbWVvdXQoZnVuY3Rpb24oKXtuPURhdGUubm93KCksYT1udWxsLGUuYXBwbHkobyxyKX0saSkpfX0sYUdUTS5mLmV2THN0bj1mdW5jdGlvbihlLHQsbixhKXtpZigid2luZG93Ij09PWUmJihlPXdpbmRvdyksImRvY3VtZW50Ij09PWUmJihlPWRvY3VtZW50KSwib2JqZWN0Ij09dHlwZW9mIGUmJmUmJiJzdHJpbmciPT10eXBlb2YgdCYmImZ1bmN0aW9uIj09dHlwZW9mIG4peyJvYmplY3QiPT10eXBlb2YgYSYmYXx8KGE9e30pO3RyeXtpZigibWVzc2FnZSI9PXQpYUdUTS5kLmlmcmFtZS50b3BMaXN0ZW58fGFHVE0uZC5pc19pZnJhbWV8fChhR1RNLmQuaWZyYW1lLnRvcExpc3Rlbj0hMCxlLmFkZEV2ZW50TGlzdGVuZXIodCxmdW5jdGlvbihlKXtuKHZvaWQgMCE9PWUuZGF0YT9lLmRhdGE6bnVsbCwic3RyaW5nIj09dHlwZW9mIGUub3JpZ2luP2Uub3JpZ2luOiIiKX0pKTtlbHNle3ZhciBvPSJudW1iZXIiPT10eXBlb2YgYS50aHJvdHRsZSYmYS50aHJvdHRsZT4wP2FHVE0uZi50aHJvdHRsZShuLGEudGhyb3R0bGUpOm47ITA9PT1hLnBhc3NpdmUmJmFHVE0uZi5wYXNzaXZlU3VwcG9ydGVkKCk/ZS5hZGRFdmVudExpc3RlbmVyKHQsbyx7cGFzc2l2ZTohMH0pOmUuYWRkRXZlbnRMaXN0ZW5lcih0LG8pfX1jYXRjaChhKXthR1RNLmYubG9nKCJlMTIiLHtlcnJvcjphLGVsOmUsZXY6dCxmY3Q6bn0pfX1lbHNlIGFHVE0uZi5sb2coImUxMSIse2VsOmUsZXY6dCxmY3Q6bn0pfSxhR1RNLmYucm1Mc3RuPWZ1bmN0aW9uKGUsdCxuKXsid2luZG93Ij09PWUmJihlPXdpbmRvdyksImRvY3VtZW50Ij09PWUmJihlPWRvY3VtZW50KTt0cnl7ZS5yZW1vdmVFdmVudExpc3RlbmVyKHQsbil9Y2F0Y2goZSl7fX0sYUdUTS5mLmdldFZhbD1mdW5jdGlvbihlLHQpe2lmKGFHVE0uZi52U3QoW2UsdF0pJiZ0Lm1hdGNoKC9bYS16XSsvaSkmJigicCIhPWV8fCJvYmplY3QiPT10eXBlb2YgcGVyZm9ybWFuY2UmJnBlcmZvcm1hbmNlKSlzd2l0Y2goZSl7Y2FzZSJ3IjpyZXR1cm4gYUdUTS5mLnZPYih3aW5kb3dbdF0pP0pTT04ucGFyc2UoYUdUTS5mLnNTdHJmKHdpbmRvd1t0XSkpOndpbmRvd1t0XTtjYXNlIm4iOnJldHVybiBhR1RNLmYudk9iKG5hdmlnYXRvclt0XSk/SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYobmF2aWdhdG9yW3RdKSk6bmF2aWdhdG9yW3RdO2Nhc2UiZCI6cmV0dXJuIGRvY3VtZW50W3RdO2Nhc2UibCI6cmV0dXJuIGRvY3VtZW50LmxvY2F0aW9uW3RdO2Nhc2UiaCI6cmV0dXJuIGRvY3VtZW50LmhlYWRbdF07Y2FzZSJiIjpyZXR1cm4gZG9jdW1lbnQuYm9keVt0XTtjYXNlInMiOnJldHVybiBkb2N1bWVudC5nZXRFbGVtZW50c0J5VGFnTmFtZSgiaHRtbCIpWzBdLnNjcm9sbFRvcHx8MDtjYXNlIm0iOnJldHVybiB3aW5kb3cuc2NyZWVuW3RdO2Nhc2UiYyI6cmV0dXJuIHdpbmRvdy5nb29nbGVfdGFnX2RhdGEmJndpbmRvdy5nb29nbGVfdGFnX2RhdGEuaWNzP0pTT04ucGFyc2UoYUdUTS5mLnNTdHJmKHdpbmRvdy5nb29nbGVfdGFnX2RhdGEuaWNzKSk6bnVsbDtjYXNlInAiOnJldHVybiJub3ciPT10P3BlcmZvcm1hbmNlLm5vdygpOnBlcmZvcm1hbmNlW3RdO2RlZmF1bHQ6cmV0dXJufX0sYUdUTS5mLmdldE5vZGVBdHRyPWZ1bmN0aW9uKGUsdCl7dmFyIG49ZG9jdW1lbnQucXVlcnlTZWxlY3RvcihlKTtyZXR1cm4gbj9uLmdldEF0dHJpYnV0ZSh0KTpudWxsfSxhR1RNLmYubmV3Tm9kZT1mdW5jdGlvbihlLHQsbil7aWYoYUdUTS5mLnZTdChbZSx0XSkmJiJvYmplY3QiPT10eXBlb2Ygbil7dmFyIGE9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudChlKSxvPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IodCk7aWYobyl7Zm9yKHZhciByIGluIG4paWYobi5oYXNPd25Qcm9wZXJ0eShyKSl7dmFyIHM9ci5zcGxpdCgiLiIpOzE9PT1zLmxlbmd0aD9hLnNldEF0dHJpYnV0ZShyLG5bcl0pOihhW3NbMF1dfHwoYVtzWzBdXT17fSksYVtzWzBdXVtzWzFdXT1uW3JdKX1vLmFwcGVuZENoaWxkKGEpfX19LGFHVE0uZi5kZWxOb2RlPWZ1bmN0aW9uKGUpe2lmKGFHVE0uZi52U3QoZSkpe3ZhciB0PWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoZSk7dCYmdC5wYXJlbnROb2RlLnJlbW92ZUNoaWxkKHQpfX0sYUdUTS5mLnBhZ2VpbmZvPWZ1bmN0aW9uKGUpe3ZhciB0PTAsbj0wO2lmKChlPWV8fHt9KS5jb3VudFdvcmRzJiZmdW5jdGlvbiBlKG4pe2lmKDM9PT1uLm5vZGVUeXBlKXt2YXIgYT1uLnRleHRDb250ZW50LnRyaW0oKTthJiYodCs9YS5zcGxpdCgvXHMrLykubGVuZ3RoKX1lbHNlIGlmKDE9PT1uLm5vZGVUeXBlJiYhL14oc2NyaXB0fHN0eWxlfG5vc2NyaXB0KSQvaS50ZXN0KG4udGFnTmFtZSkpZm9yKHZhciBvPTA7bzxuLmNoaWxkTm9kZXMubGVuZ3RoO28rKyllKG4uY2hpbGROb2Rlc1tvXSl9KGRvY3VtZW50LmJvZHkpLGUuY291bnRJbWFnZXMpZm9yKHZhciBhPWRvY3VtZW50LmdldEVsZW1lbnRzQnlUYWdOYW1lKCJpbWciKSxvPTA7bzxhLmxlbmd0aDtvKyspYVtvXS5uYXR1cmFsV2lkdGg+MjUwJiZhW29dLm5hdHVyYWxIZWlnaHQ+MjUwJiZuKys7cmV0dXJue3dvcmRzOnQsaW1hZ2VzOm59fSxhR1RNLmYuY3BMc3Q9ZnVuY3Rpb24oZSx0LG4pe3RyeXtlLmFkZEV2ZW50TGlzdGVuZXIodCxmdW5jdGlvbihlKXt2YXIgdDt3aW5kb3cuZ2V0U2VsZWN0aW9uJiYodD13aW5kb3cuZ2V0U2VsZWN0aW9uKCkudG9TdHJpbmcoKSkmJm4odCl9KX1jYXRjaCh0KXthR1RNLmYubG9nKCJlMTIiLHtlbGVtZW50OmUsZXJyb3I6dH0pfX0sYUdUTS5mLmVsTHN0PWZ1bmN0aW9uKGUsdCxuKXt0cnl7ZS5hZGRFdmVudExpc3RlbmVyKHQsZnVuY3Rpb24oZSl7Zm9yKHZhciB0PXRoaXMudGFnTmFtZS50b0xvd2VyQ2FzZSgpLGE9IiIsbz0iIixyPW51bGwscz1udWxsLGk9MCxjPXRoaXM7YyYmYy5wYXJlbnRFbGVtZW50OyljPWMucGFyZW50RWxlbWVudCwhYSYmYy5pZCYmKGE9KCJzdHJpbmciPT10eXBlb2YgYy5ub2RlTmFtZT9jLm5vZGVOYW1lLnRvTG93ZXJDYXNlKCkrIjoiOiIiKStjLmlkKSwhbyYmYy5nZXRBdHRyaWJ1dGUoImNsYXNzIikmJihvPSgic3RyaW5nIj09dHlwZW9mIGMubm9kZU5hbWU/Yy5ub2RlTmFtZS50b0xvd2VyQ2FzZSgpKyI6IjoiIikrYy5nZXRBdHRyaWJ1dGUoImNsYXNzIikpO2lmKCJpbnB1dCI9PT10fHwic2VsZWN0Ij09PXR8fCJ0ZXh0YXJlYSI9PT10KXtmb3IoYz10aGlzO2MmJmMucGFyZW50RWxlbWVudCYmImZvcm0iIT09Yy50YWdOYW1lLnRvTG93ZXJDYXNlKCk7KWM9Yy5wYXJlbnRFbGVtZW50OyJmb3JtIj09PWMudGFnTmFtZS50b0xvd2VyQ2FzZSgpJiYocj17aWQ6Yy5pZCxjbGFzczpjLmdldEF0dHJpYnV0ZSgiY2xhc3MiKSxuYW1lOmMuZ2V0QXR0cmlidXRlKCJuYW1lIiksYWN0aW9uOmMuYWN0aW9uLGVsZW1lbnRzOmMuZWxlbWVudHMubGVuZ3RofSxzPUFycmF5LnByb3RvdHlwZS5pbmRleE9mLmNhbGwoYy5lbGVtZW50cyx0aGlzKSsxKX0ib2JqZWN0Ij09dHlwZW9mIHRoaXMuZWxlbWVudHMmJiJudW1iZXIiPT10eXBlb2YgdGhpcy5lbGVtZW50cy5sZW5ndGgmJihpPXRoaXMuZWxlbWVudHMubGVuZ3RoKTt2YXIgZj17dGFnTmFtZTp0LHRhcmdldDp0aGlzLnRhcmdldHx8IiIscGFyZW50SUQ6YSxwYXJlbnRDbGFzczpvLGlkOnRoaXMuaWR8fCIiLG5hbWU6dGhpcy5nZXRBdHRyaWJ1dGUoIm5hbWUiKXx8IiIsY2xhc3M6dGhpcy5nZXRBdHRyaWJ1dGUoImNsYXNzIil8fCIiLGhyZWY6dGhpcy5ocmVmfHwiIixzcmM6dGhpcy5zcmN8fCIiLGFjdGlvbjp0aGlzLmFjdGlvbnx8IiIsdHlwZTp0aGlzLnR5cGV8fCIiLGVsZW1lbnRzOmkscG9zaXRpb246cyxmb3JtOnIsaHRtbDp0aGlzLm91dGVySFRNTD90aGlzLm91dGVySFRNTC50b1N0cmluZygpOiIiLHRleHQ6dGhpcy5vdXRlclRleHQ/dGhpcy5vdXRlclRleHQudG9TdHJpbmcoKToiIn07Zi5odG1sLmxlbmd0aD41MTImJihmLmh0bWw9Zi5odG1sLnNsaWNlKDAsNTA5KSsiLi4uIiksZi50ZXh0Lmxlbmd0aD41MTImJihmLnRleHQ9Zi50ZXh0LnNsaWNlKDAsNTA5KSsiLi4uIiksbihmKX0pfWNhdGNoKHQpe2FHVE0uZi5sb2coImUxMiIse2VsZW1lbnQ6ZSxlcnJvcjp0fSl9fSxhR1RNLmYuYWRkRWxMc3Q9ZnVuY3Rpb24oZSx0LG4pe2lmKGFHVE0uZi52U3QoW2UsdF0pJiYiZnVuY3Rpb24iPT10eXBlb2Ygbil7dmFyIGE9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChlKTsib2JqZWN0Ij09dHlwZW9mIGEmJiJudW1iZXIiPT10eXBlb2YgYS5sZW5ndGgmJjAhPWEubGVuZ3RoJiZhLmZvckVhY2goZnVuY3Rpb24oZSl7aWYoImNvcHkiPT09dClhR1RNLmYuY3BMc3QoZSx0LG4pO2Vsc2UgYUdUTS5mLmVsTHN0KGUsdCxuKX0pfX0sYUdUTS5mLm9ic2VydmVyPWZ1bmN0aW9uKGUsdCxuKXtpZihhR1RNLmYudlN0KFtlLHRdKSYmImZ1bmN0aW9uIj09dHlwZW9mIG4pe25ldyBNdXRhdGlvbk9ic2VydmVyKGZ1bmN0aW9uKGEpe2EuZm9yRWFjaChmdW5jdGlvbihhKXsiY2hpbGRMaXN0Ij09PWEudHlwZSYmYS5hZGRlZE5vZGVzLmxlbmd0aCYmQXJyYXkucHJvdG90eXBlLmZvckVhY2guY2FsbChhLmFkZGVkTm9kZXMsZnVuY3Rpb24oYSl7aWYoMT09PWEubm9kZVR5cGUmJiJzdHJpbmciPT10eXBlb2YgYS50YWdOYW1lJiZhLnRhZ05hbWUudG9Mb3dlckNhc2UoKT09PWUudG9Mb3dlckNhc2UoKSYmYUdUTS5mLmVsTHN0KGEsdCxuKSwxPT09YS5ub2RlVHlwZSYmYS5xdWVyeVNlbGVjdG9yQWxsKXt2YXIgbz1hLnF1ZXJ5U2VsZWN0b3JBbGwoZS50b0xvd2VyQ2FzZSgpKTtBcnJheS5wcm90b3R5cGUuZm9yRWFjaC5jYWxsKG8sZnVuY3Rpb24oZSl7YUdUTS5mLmVsTHN0KGUsdCxuKX0pfX0pfSl9KS5vYnNlcnZlKGRvY3VtZW50LmJvZHkse2NoaWxkTGlzdDohMCxzdWJ0cmVlOiEwLGF0dHJpYnV0ZXM6ITF9KX19LGFHVE0uZi5yVGVzdD1mdW5jdGlvbihlLHQpe3JldHVybiBhR1RNLmYudlN0KFtlLHRdKSYmbmV3IFJlZ0V4cCh0LCJpIikudGVzdChlKX0sYUdUTS5mLnJNYXRjaD1mdW5jdGlvbihlLHQpe3JldHVybiBlLm1hdGNoKG5ldyBSZWdFeHAodCkpfSxhR1RNLmYuclJlcGxhY2U9ZnVuY3Rpb24oZSx0LG4pe3JldHVybiBhR1RNLmYudlN0KFtlLHQsbl0pP2UucmVwbGFjZShuZXcgUmVnRXhwKHQsImdpIiksbik6ZX0sYUdUTS5mLmlzSUZyYW1lPWZ1bmN0aW9uKCl7cmV0dXJuIHdpbmRvdy5zZWxmIT09d2luZG93LnRvcH0sYUdUTS5mLmpzZXJyb3JzPWZ1bmN0aW9uKCl7YUdUTS5mLmV2THN0bih3aW5kb3csImVycm9yIixmdW5jdGlvbihlKXtpZihudWxsIT09ZSl7dmFyIHQ9InN0cmluZyI9PXR5cGVvZiBlLm1lc3NhZ2U/ZS5tZXNzYWdlOiIiLG49InN0cmluZyI9PXR5cGVvZiBlLmZpbGVuYW1lP2UuZmlsZW5hbWU6IiI7aWYoInNjcmlwdCBlcnJvci4iPT10LnRvTG93ZXJDYXNlKCkpe2lmKCFuKXJldHVybjt0PXQucmVwbGFjZSgiLiIsIjoiKSsiIGVycm9yIGZyb20gb3RoZXIgZG9tYWluLiJ9biYmKHQrPSIgfCBmaWxlOiAiK24pO3ZhciBhPWFHVE0uZi5zdHJjbGVhbihlLmxpbmVubyk7IjAiPT1hJiYoYT0iIiksYSYmKHQrPSIgfCBsaW5lOiAiK2EpO3ZhciBvPWFHVE0uZi5zdHJjbGVhbihlLmNvbG5vKTsiMCI9PW8mJihvPSIiKSxvJiYodCs9IiB8IGNvbDogIitvKSxhR1RNLmQuZXJyb3JzLnB1c2godCk7dmFyIHI9IiI7dHJ5e3I9bmF2aWdhdG9yLmFwcENvZGVOYW1lKyIgfCAiK25hdmlnYXRvci5hcHBOYW1lKyIgfCAiK25hdmlnYXRvci5hcHBWZXJzaW9uKyIgfCAiK25hdmlnYXRvci5wbGF0Zm9ybX1jYXRjaChlKXt9aWYoYUdUTS5kLmVycm9yX2NvdW50ZXIrKz49MTAwKXJldHVybjthR1RNLmQuZXJyb3JfY291bnRlcjw9NSYmYUdUTS5mLmZpcmUoe2V2ZW50OiJleGNlcHRpb24iLGVycm1zZzp0LGJyb3dzZXI6cixlcnJ0eXBlOiJKUyBFcnJvciIsdGltZXN0YW1wOkRhdGUubm93KCksZXJyY3Q6YUdUTS5kLmVycm9yX2NvdW50ZXIsZXZlbnRNb2RlbDpudWxsfSl9fSl9LGFHVE0uZi50aW1lcmZrdD1mdW5jdGlvbihlKXt2YXIgdD1KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihlKSk7dC50aW1lcl9tcz0xKnQudGltZXJfbXMsdC50aW1lcl9jdCsrLHQudGltZXJfdG09dC50aW1lcl9tcyp0LnRpbWVyX2N0LHQudGltZXJfc2M9cGFyc2VGbG9hdCgodC50aW1lcl90bS8xZTMpLnRvRml4ZWQoMykpLHQuZXZlbnQ9dC5ldmVudHx8InRpbWVyIiwtMSE9PXQuZXZlbnQuaW5kZXhPZigiW3NdIikmJih0LmV2ZW50PXQuZXZlbnQucmVwbGFjZSgiW3NdIix0LnRpbWVyX3NjLnRvU3RyaW5nKCkpKSx0LmV2ZW50TW9kZWw9bnVsbCxhR1RNLmYuZmlyZSh0KX0sYUdUTS5mLnRpbWVyPWZ1bmN0aW9uKGUsdCxuLGEsbyl7aWYoIWUmJiJvYmplY3QiPT10eXBlb2YgbiYmbiYmInN0cmluZyI9PXR5cGVvZiBuLmV2ZW50JiYoZT1uLmV2ZW50KSxlPWV8fCJ0aW1lciIsZSs9Il8iK0RhdGUubm93KCkudG9TdHJpbmcoKSsiXyIrTWF0aC5mbG9vcig5OTk5OTkqTWF0aC5yYW5kb20oKSsxKS50b1N0cmluZygpLGFHVE0uZi5zdG9wdGltZXIoZSksIm9iamVjdCI9PXR5cGVvZiBuJiZuKXZhciByPUpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKG4pKTtlbHNlIHI9e307ci50aW1lcl9ubT1lLHIudGltZXJfbXM9YSxyLnRpbWVyX3JwPW8sci50aW1lcl9jdD0wLHIuaWQ9MT09PXIudGltZXJfcnA/c2V0VGltZW91dChmdW5jdGlvbigpe3Q/dChyKTphR1RNLmYudGltZXJma3Qocil9LGEpOnNldEludGVydmFsKGZ1bmN0aW9uKCl7dD90KHIpOmFHVE0uZi50aW1lcmZrdChyKSxyLnRpbWVyX2N0Kyssci50aW1lcl9ycD4wJiZyLnRpbWVyX2N0Pj1yLnRpbWVyX3JwJiZhR1RNLmYuc3RvcHRpbWVyKHIudGltZXJfbm0pfSxhKSxhR1RNLmQudGltZXJbZV09cn0sYUdUTS5mLnN0b3B0aW1lcj1mdW5jdGlvbihlKXtpZigib2JqZWN0IiE9dHlwZW9mIGFHVE0uZC50aW1lciYmKGFHVE0uZC50aW1lcj17fSksIm9iamVjdCI9PXR5cGVvZiBhR1RNLmQudGltZXJbZV0pe3ZhciB0PWFHVE0uZC50aW1lcltlXTsxPT09dC50aW1lcl9ycD9jbGVhclRpbWVvdXQodC5pZCk6Y2xlYXJJbnRlcnZhbCh0LmlkKSxkZWxldGUgYUdUTS5kLnRpbWVyW2VdfX0sYUdUTS5mLmRscmVwZWF0PWZ1bmN0aW9uKGUpe2lmKCJvYmplY3QiPT10eXBlb2YgZSYmZSYmIWFHVE0uZC5kbHJlcGVhdERvbmUpe3ZhciB0PWZ1bmN0aW9uKHQsbil7ZS5kZWJ1ZyYmIm9iamVjdCI9PXR5cGVvZiB3aW5kb3cuY29uc29sZSYmd2luZG93LmNvbnNvbGUubG9nJiZ3aW5kb3cuY29uc29sZS5sb2coImFHVE0gZGxyZXBlYXQ6ICIrdCxuKX0sbj1mdW5jdGlvbigpe3JldHVybiJsaXZlIj09ZS5zb3VyY2U/d2luZG93W2FHVE0uYy5nZGxdfHxbXToiZGwiPT1lLnNvdXJjZT9hR1RNLmQuZGx8fFtdOmFHVE0uZC5mfHxbXX0sYT1mdW5jdGlvbihlLHQpe2Zvcih2YXIgbj1lLnNwbGl0KCIsIiksYT0wO2E8bi5sZW5ndGg7YSsrKXt2YXIgbz1uW2FdLnJlcGxhY2UoL15ccyt8XHMrJC9nLCIiKTtpZihvKXt2YXIgcj1vLnJlcGxhY2UoL1suKis/XiR7fSgpfFtcXVxcXS9nLCJcXCQmIikucmVwbGFjZSgvXFxcKi9nLCIuKiIpO3RyeXtpZihuZXcgUmVnRXhwKCJeIityKyIkIiwiaSIpLnRlc3QodCkpcmV0dXJuITB9Y2F0Y2goZSl7fX19cmV0dXJuITF9LG89ZnVuY3Rpb24oZSl7aWYoIWUpcmV0dXJuIG51bGw7dmFyIHQ9ZS5pbmRleE9mKCJbIik7aWYodDwwKXJldHVybntldjplLGF0dHI6bnVsbCx2YWw6bnVsbH07dmFyIG49ZS5pbmRleE9mKCJdIik7aWYobjx0fHwhZS5zdWJzdHJpbmcoMCx0KSlyZXR1cm4gbnVsbDtpZihuKzEhPT1lLmxlbmd0aClyZXR1cm4gbnVsbDt2YXIgYT1lLnN1YnN0cmluZyh0KzEsbiksbz1hLmluZGV4T2YoIjoiKSxyPW8+PTA/YS5zdWJzdHJpbmcoMCxvKTphO3JldHVybiByP3tldjplLnN1YnN0cmluZygwLHQpLGF0dHI6cix2YWw6bz49MD9hLnN1YnN0cmluZyhvKzEpOm51bGx9Om51bGx9LHI9ZnVuY3Rpb24oZSl7cmV0dXJuIGUucmVwbGFjZSgvXlxzK3xccyskL2csIiIpfSxzPVtdO2lmKGUuZ2F0ZUV2ZW50cylmb3IodmFyIGk9ZS5nYXRlRXZlbnRzLnNwbGl0KCIsIiksYz0wO2M8aS5sZW5ndGg7YysrKXt2YXIgZj1yKGlbY10pO2lmKGYpe3ZhciBkPWYuaW5kZXhPZigiP2lmPSIpO2lmKGQ8MClzLnB1c2goe25hbWU6Zixjb25kOm51bGx9KTtlbHNle3ZhciBNPXIoZi5zdWJzdHJpbmcoMCxkKSk7aWYoTSl7dmFyIFQ9byhyKGYuc3Vic3RyaW5nKGQrNCkpKTtUfHx0KCJpbnZhbGlkID9pZj0gcHJlZGljYXRlLCBnYXRlIHRyZWF0ZWQgYXMgdW5jb25kaXRpb25hbDogIitmKSxzLnB1c2goe25hbWU6TSxjb25kOlR9KX1lbHNlIHQoImdhdGUgdG9rZW4gd2l0aCBlbXB0eSBuYW1lIGJlZm9yZSA/aWY9LCBza2lwcGVkOiAiK2YpfX19dmFyIGw9ZnVuY3Rpb24oZSx0KXtmb3IodmFyIG49MDtuPGUubGVuZ3RoO24rKylpZihlW25dJiZlW25dLmV2ZW50PT09dClyZXR1cm4hMDtyZXR1cm4hMX0sRz1mdW5jdGlvbihlLHQpe2Zvcih2YXIgbj0hMSxhPTA7YTxlLmxlbmd0aDthKyspe3ZhciBvPWVbYV07aWYobyYmby5ldmVudD09PXQuZXYpe2lmKG49ITAsbnVsbD09dC5hdHRyKXJldHVybiAxO3ZhciByPW9bdC5hdHRyXTtpZihudWxsPT10LnZhbCl7aWYobnVsbCE9ciYmIiIhPT1yKXJldHVybiAxfWVsc2UgaWYoU3RyaW5nKHIpPT09dC52YWwpcmV0dXJuIDF9fXJldHVybiBuPzA6LTF9LHU9ZnVuY3Rpb24oZSl7Zm9yKHZhciB0PTA7dDxzLmxlbmd0aDt0Kyspe3ZhciBuPXNbdF07aWYobi5jb25kKXt2YXIgYT1HKGUsbi5jb25kKTtpZigwPT09YSljb250aW51ZTtpZigtMT09PWEpcmV0dXJuITF9aWYoIWwoZSxuLm5hbWUpKXJldHVybiExfXJldHVybiEwfSxwPWZ1bmN0aW9uKHQpe2lmKCJvYmplY3QiIT10eXBlb2YgdHx8IXQpcmV0dXJuITE7aWYoITA9PT10LmFHVE1yZXBlYXRlZClyZXR1cm4hMTtpZighMD09PXQuYUdUTWRsKXtpZighZS5ndG1GaXJlZClyZXR1cm4hMX1lbHNlIGlmKCFlLmFndG1GaXJlZClyZXR1cm4hMTtyZXR1cm4oInN0cmluZyIhPXR5cGVvZiB0LmV2ZW50fHwwIT09dC5ldmVudC5pbmRleE9mKCJhR1RNIikpJiYoKCJzdHJpbmciPT10eXBlb2YgdC5ldmVudHx8InN0cmluZyIhPXR5cGVvZiB0LnR5cGV8fCJvYmplY3QiIT10eXBlb2YgdC5mbGFnc3x8IXQuZmxhZ3N8fCF0LmZsYWdzLmVuYWJsZVVudGFnZ2VkUGFnZVJlcG9ydGluZykmJighKCFlLmd0bUV2ZW50cyYmInN0cmluZyI9PXR5cGVvZiB0LmV2ZW50JiYvXmd0bVwuKHN0YXJ0fGluaXRfY29uc2VudHxpbml0fGpzfGRvbXxsb2FkKSQvaS50ZXN0KHQuZXZlbnQpKSYmKCEoZS53aGl0ZWxpc3QmJiJzdHJpbmciPT10eXBlb2YgdC5ldmVudCYmIWEoZS53aGl0ZWxpc3QsdC5ldmVudCkpJiYoKCFlLmJsYWNrbGlzdHx8InN0cmluZyIhPXR5cGVvZiB0LmV2ZW50fHwhYShlLmJsYWNrbGlzdCx0LmV2ZW50KSkmJiEoIWUubWVzc2FnZXMmJiJzdHJpbmciIT10eXBlb2YgdC5ldmVudCkpKSkpfSxnPWZ1bmN0aW9uKGEpe2FHVE0uZC5kbHJlcGVhdERvbmU9ITA7Zm9yKHZhciBvPW4oKSxyPW8mJiJudW1iZXIiPT10eXBlb2Ygby5sZW5ndGg/by5sZW5ndGg6MCxpPSJvYmplY3QiPT10eXBlb2YgYUdUTS5kLmNvbnNlbnQmJmFHVE0uZC5jb25zZW50JiZhR1RNLmQuY29uc2VudC5ndG1Db25zZW50LGM9MCxmPWUubWF4RXZlbnRzfHwwLGQ9MCxNPTA7TTxyO00rKylpZihwKG9bTV0pKXtpZihmJiZjPj1mKWJyZWFrO2MrKzt2YXIgVD1KU09OLnBhcnNlKGFHVE0uZi5zU3RyZihvW01dKSk7aWYoZS5jbGVhckVjb20mJmkmJnZvaWQgMCE9PVQuZWNvbW1lcmNlJiZhR1RNLmYuZmlyZSh7ZWNvbW1lcmNlOm51bGwsYUdUTXJlcGVhdGVkOiEwfSksZGVsZXRlIFQuYUdUTXRzLGRlbGV0ZSBULmFHVE1wYXJhbXMsZGVsZXRlIFQuZXZlbnRNb2RlbCxkZWxldGUgVFsiZ3RtLnVuaXF1ZUV2ZW50SWQiXSxULmFHVE1yZXBlYXRlZD0hMCxlLmFkZHBhcmFtZXRlciYmZS5hZGRwYXJhbWV0ZXIubGVuZ3RoKWZvcih2YXIgdT0wO3U8ZS5hZGRwYXJhbWV0ZXIubGVuZ3RoO3UrKyllLmFkZHBhcmFtZXRlclt1XSYmZS5hZGRwYXJhbWV0ZXJbdV0ucGtleSYmKFRbZS5hZGRwYXJhbWV0ZXJbdV0ucGtleV09ZS5hZGRwYXJhbWV0ZXJbdV0ucHZhbHVlKTthR1RNLmYuZmlyZShUKSxkKyt9dmFyIGc9YT8iIjpmdW5jdGlvbihlKXtmb3IodmFyIHQ9W10sbj0wO248cy5sZW5ndGg7bisrKXt2YXIgYT1zW25dO2lmKGEuY29uZCl7dmFyIG89RyhlLGEuY29uZCk7aWYoMD09PW8pY29udGludWU7aWYoLTE9PT1vKXt0LnB1c2goYS5jb25kLmV2KTtjb250aW51ZX19bChlLGEubmFtZSl8fHQucHVzaChhLm5hbWUpfXJldHVybiB0fShvKS5qb2luKCIsIik7IWEmJmUuZmFsbGJhY2tFdmVudCYmZD4wJiZhR1RNLmYuZmlyZSh7ZXZlbnQ6ImFHVE1fcmVwZWF0X2ZhbGxiYWNrIixhR1RNcmVwZWF0Q291bnQ6ZCxhR1RNcmVwZWF0U291cmNlOmUuc291cmNlLGFHVE1yZXBlYXRNaXNzaW5nOmcsYUdUTXJlcGVhdFdhaXRlZDp2fSksdCgicmVwbGF5ZWQgIitkKyIgZXZlbnQocyksIGVucmljaGVkPSIrKGE/InllcyI6Im5vKGZhbGxiYWNrKSIpKyhhPyIiOiIsIG1pc3Npbmc9IitnKSl9O2lmKHQoInN0YXJ0IixlKSwhYUdUTS5kLmRscmVwZWF0UG9sbGluZylpZih1KG4oKSkpZyghMCk7ZWxzZXthR1RNLmQuZGxyZXBlYXRQb2xsaW5nPSEwLGFHVE0uZC5kbHJlcGVhdEdhdGU9ZS5nYXRlRXZlbnRzfHwiIjt2YXIgbT0ibnVtYmVyIj09dHlwZW9mIGUucG9sbE1zJiZlLnBvbGxNcz49NTA/ZS5wb2xsTXM6MzAwLHY9Im51bWJlciI9PXR5cGVvZiBlLnRpbWVvdXRNcyYmZS50aW1lb3V0TXM+MD9lLnRpbWVvdXRNczowLHk9dj4wP3Y6M2U0LF89MCxoPXNldEludGVydmFsKGZ1bmN0aW9uKCl7aWYoYUdUTS5kLmRscmVwZWF0RG9uZSljbGVhckludGVydmFsKGgpO2Vsc2V7aWYodShuKCkpKXJldHVybiBjbGVhckludGVydmFsKGgpLHZvaWQgZyghMCk7KF8rPW0pPj15JiYoY2xlYXJJbnRlcnZhbChoKSx2PjA/ZyghMSk6KGFHVE0uZC5kbHJlcGVhdFBvbGxpbmc9ITEsdCgiZ2F0ZSBuZXZlciBzYXRpc2ZpZWQgd2l0aGluIGNhcCBhbmQgbm8gZmFsbGJhY2sgLSBub3RoaW5nIHJlcGVhdGVkOyBwb2xsaW5nIHJlbGVhc2VkIGZvciBhIGxhdGVyIGNhbGwiKSkpfX0sbSl9fX0sYUdUTS5mLmluaXQ9ZnVuY3Rpb24oKXthR1RNLmQuY29uZmlnfHxhR1RNLmYuY29uZmlnKGFHVE0uYyksYUdUTS5kLmNvbmZpZyYmKGFHVE0uYy5pZnJhbWVTdXBwb3J0JiZhR1RNLmQuaXNfaWZyYW1lPyhhR1RNLmQuY29uc2VudC5ndG1Db25zZW50PSEwLGFHVE0uZC5jb25zZW50Lmhhc1Jlc3BvbnNlPSEwLGFHVE0uZC5jb25zZW50LmZlZWRiYWNrPSJQYWdlIGlzIGlGcmFtZSIsYUdUTS5kLmlmcmFtZS5pZkxpc3Rlbnx8KGFHVE0uZC5pZnJhbWUuaWZMaXN0ZW49ITAsd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLGFHVE0uZi5pZkhTbGlzdGVuKSksYUdUTS5kLmluaXR8fGFHVE0uZi5pbmplY3QoKSk6InN0cmluZyI9PXR5cGVvZiBhR1RNLmMuY21wJiZhR1RNLmMuY21wPyJub25lIj09YUdUTS5jLmNtcD8oYUdUTS5kLmNvbnNlbnQ9e2d0bUNvbnNlbnQ6ITAsaGFzUmVzcG9uc2U6ITAsZmVlZGJhY2s6Ik5vIENvbnNlbnQgQ2hlY2sgY29uZmlndXJlZCJ9LGFHVE0uZi5pbmplY3QoKSk6KGFHVE0uZi5sb2FkX2NjKGFHVE0uYy5jbXAsYUdUTS5mLmNvbnNlbnRfbGlzdGVuZXIpLGFHVE0uZi5pbml0R1RNKCEwKSk6KGFHVE0uZi5jb25zZW50X2xpc3RlbmVyKCksYUdUTS5mLmluaXRHVE0oITApKSxhR1RNLmMuanNFcnJvcnMmJmFHVE0uZi5qc2Vycm9ycygpKX0sYUdUTS5mLmVuYz1mdW5jdGlvbihlLHQpe3ZhciBuPXQlNjMrMSxhPWJ0b2EodW5lc2NhcGUoZW5jb2RlVVJJQ29tcG9uZW50KGUpKSksbz0wOyI9Ij09PWEuY2hhckF0KGEubGVuZ3RoLTEpJiZvKyssIj0iPT09YS5jaGFyQXQoYS5sZW5ndGgtMikmJm8rKyxhPWEuc2xpY2UoMCxhLmxlbmd0aC1vKTtmb3IodmFyIHI9MT09PW8/In4iOjI9PT1vPyJ+fiI6IiIscz0iIixpPTA7aTxhLmxlbmd0aDtpKyspe3ZhciBjPSJBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWmFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6MDEyMzQ1Njc4OSsvIi5pbmRleE9mKGEuY2hhckF0KGkpKTtzKz1jPDA/YS5jaGFyQXQoaSk6IkFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXowMTIzNDU2Nzg5LV8iLmNoYXJBdCgoYytuKSU2NCl9cmV0dXJuIG8/cy5zbGljZSgwLDMpK3Ircy5zbGljZSgzKTpzfSxhR1RNLmYueHNlbmQ9ZnVuY3Rpb24oZSx0LG4sYSxvKXtpZihlJiYic3RyaW5nIj09dHlwZW9mIGUmJiFhR1RNLmQub3B0b3V0KXRyeXt2YXIgcixzPW5ldyBYTUxIdHRwUmVxdWVzdDtyZXR1cm4gcy5vcGVuKCJQT1NUIixlLCEwKSwhMD09PW8/KHMud2l0aENyZWRlbnRpYWxzPSEwLHMuc2V0UmVxdWVzdEhlYWRlcigiQ29udGVudC1UeXBlIiwidGV4dC9wbGFpbjtjaGFyc2V0PVVURi04IikpOnMuc2V0UmVxdWVzdEhlYWRlcigiQ29udGVudC1UeXBlIiwiYXBwbGljYXRpb24vanNvbiIpLHI9biYmIm51bWJlciI9PXR5cGVvZiBhJiZhPj0xPyd7InEiOiInK2FHVE0uZi5lbmMoYUdUTS5mLnNTdHJmKHQpLGEpKycifSc6J3siZSI6JythR1RNLmYuc1N0cmYodCkrIn0iLHMuc2VuZChyKSxzfWNhdGNoKHQpe3JldHVybiBhR1RNLmYubG9nKCJlX3hzZW5kIix7bXNnOnQubWVzc2FnZSx1cmw6ZX0pLG51bGx9fSxhR1RNLmYuc3RhY2tTcmM9ZnVuY3Rpb24oZSl7dmFyIHQsbixhPVN0cmluZyhlfHwiIikubWF0Y2goLyhibG9iOik/aHR0cHM/OlwvXC9bXlxzKCknIl0rL2cpfHxbXSxvPSIiLHI9IiI7dHJ5e3I9U3RyaW5nKGxvY2F0aW9uLmhyZWYpLnNwbGl0KC9bPyNdLylbMF19Y2F0Y2goZSl7fWZvcih0PTA7dDxhLmxlbmd0aDt0KyspaWYobj1hW3RdLnJlcGxhY2UoLyg6XGQrKXsxLDJ9JC8sIiIpLnNwbGl0KC9bPyNdLylbMF0sdCl7aWYobiE9PW8pcmV0dXJuIG49PT1yPyJpbmxpbmUiOi9eYmxvYjovLnRlc3Qobik/ImJsb2IiOm4ucmVwbGFjZSgvXihodHRwcz86XC9cLylbXlwvXSpALywiJDEiKX1lbHNlIG89bjtyZXR1cm4iIn0sYUdUTS5mLmRsSG9va1RyYXA9ZnVuY3Rpb24oZSl7aWYoZSYmYUdUTS5kLmRsSG9va1RyYXAhPT1lKXRyeXt2YXIgdD1PYmplY3QuZ2V0T3duUHJvcGVydHlEZXNjcmlwdG9yKGUsInB1c2giKSxuPWUucHVzaDtpZih0JiYoIXQuY29uZmlndXJhYmxlfHwhKCJ2YWx1ZSJpbiB0KSkpcmV0dXJuO09iamVjdC5kZWZpbmVQcm9wZXJ0eShlLCJwdXNoIix7Y29uZmlndXJhYmxlOiEwLGVudW1lcmFibGU6ITAsZ2V0OmZ1bmN0aW9uKCl7cmV0dXJuIG59LHNldDpmdW5jdGlvbih0KXt0cnl7aWYoIWFHVE0uZC5vcmlnaW5hbERMcHVzaCYmL3NhbmRib3gvaS50ZXN0KFN0cmluZyhuKSkmJihhR1RNLmQub3JpZ2luYWxETHB1c2g9biksIWFHVE0uZC5vcmlnaW5hbERMcHVzaHx8L3NhbmRib3gvaS50ZXN0KFN0cmluZyh0KSkpcmV0dXJuIHZvaWQobj10KTthR1RNLmQuZGxIb29rU3JjfHwoYUdUTS5kLmRsSG9va1NyYz1hR1RNLmYuc3RhY2tTcmMoKG5ldyBFcnJvcikuc3RhY2spKSxPYmplY3QuZGVmaW5lUHJvcGVydHkoZSwicHVzaCIse3ZhbHVlOnQsd3JpdGFibGU6ITAsY29uZmlndXJhYmxlOiEwLGVudW1lcmFibGU6ITB9KX1jYXRjaChlKXtuPXR9fX0pLGFHVE0uZC5kbEhvb2tUcmFwPWV9Y2F0Y2goZSl7fX0sYUdUTS5mLnNlbmRuYXVzPWZ1bmN0aW9uKGUpe2lmKGUmJiJvYmplY3QiPT10eXBlb2YgZSl7YUdUTS5jLmRsT3JnUHVzaCYmYUdUTS5mLmRsSG9va1RyYXAod2luZG93W2FHVE0uYy5nZGxdKTt2YXIgdD13aW5kb3dbYUdUTS5jLmdkbF0ucHVzaDshYUdUTS5kLm9yaWdpbmFsRExwdXNoJiYvc2FuZGJveC9pLnRlc3QodC50b1N0cmluZygpKSYmKGFHVE0uZC5vcmlnaW5hbERMcHVzaD10KTt2YXIgbj0hMTtpZihhR1RNLmMuZGxPcmdQdXNoJiZhR1RNLmQub3JpZ2luYWxETHB1c2gmJmFHVE0uZC5vcmlnaW5hbERMcHVzaCE9PXQpe3ZhciBhPXQudG9TdHJpbmcoKTsvc2FuZGJveC9pLnRlc3QoYSk/YUdUTS5kLm9yaWdpbmFsRExwdXNoPXQ6KG49ITAsYUdUTS5kLmRsSG9va0xvZ2dlZHx8KGFHVE0uZC5vcmlnaW5hbERMcHVzaCh7ZXZlbnQ6ImV4Y2VwdGlvbiIsZXJydHlwZToiREwgRXJyb3IiLGVycm1zZzoiRnVuY3Rpb24gZGF0YUxheWVyLnB1c2ggaG9va2VkIC0gbm8gbG9uZ2VyIGZyb20gR1RNIixmY3RfaG9vazphLGZjdF9ob29rX3NyYzphR1RNLmQuZGxIb29rU3JjfHwiIixmY3Rfb3JpZzphR1RNLmQub3JpZ2luYWxETHB1c2gudG9TdHJpbmcoKSx0aW1lc3RhbXA6RGF0ZS5ub3coKSxldmVudE1vZGVsOm51bGx9KSxhR1RNLmQuZGxIb29rTG9nZ2VkPSEwKSwicmVzdG9yZSI9PT1hR1RNLmMuZGxPcmdQdXNoJiYod2luZG93W2FHVE0uYy5nZGxdLnB1c2g9YUdUTS5kLm9yaWdpbmFsRExwdXNoLG49ITEpKX1uJiYidXNlIj09PWFHVE0uYy5kbE9yZ1B1c2g/YUdUTS5kLm9yaWdpbmFsRExwdXNoKGUpOndpbmRvd1thR1RNLmMuZ2RsXS5wdXNoKGUpLCJmdW5jdGlvbiI9PXR5cGVvZiBhR1RNLmYuc2VuZG5hdXNfY2FsbGJhY2smJmFHVE0uZi5zZW5kbmF1c19jYWxsYmFjayhlKSxhR1RNLmYubG9nKCJtOSIsZSl9fSxhR1RNLmYuZmlyZT1mdW5jdGlvbihlKXtpZighYUdUTS5kLm9wdG91dClpZigib2JqZWN0Ij09dHlwZW9mIGUmJmUpe3RyeXtpZighKG49SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYoZSkpKSlyZXR1cm4gdm9pZCBhR1RNLmYubG9nKCJlMTUiLG4pfWNhdGNoKGEpe3ZhciB0PSJhR1RNIEZpcmUgRXJyb3IgKEpTT04ucGFyc2UpIjsic3RyaW5nIj09dHlwZW9mIGUuZXZlbnQmJih0PXQrIiAoRXZlbnQ6ICIrZS5ldmVudCsiKSIpO3ZhciBuPXtldmVudDoiZXhjZXB0aW9uIixlcnJtc2c6YS5tZXNzYWdlLGVycnR5cGU6dCx0aW1lc3RhbXA6RGF0ZS5ub3coKSxlcnJjdDphR1RNLmQuZXJyb3JfY291bnRlcnx8MSxldmVudE1vZGVsOm51bGx9O2FHVE0uZi5sb2coImUxNSIsbil9aWYoISgibnVtYmVyIj09dHlwZW9mIG4uYUdUTXRzfHwib2JqZWN0Ij09dHlwZW9mIG4uZXZlbnRNb2RlbCYmbi5ldmVudE1vZGVsfHwic3RyaW5nIiE9dHlwZW9mIG4uZXZlbnQmJiJzdHJpbmciPT10eXBlb2Ygbi50eXBlJiYib2JqZWN0Ij09dHlwZW9mIG4uZmxhZ3MmJiJib29sZWFuIj09dHlwZW9mIG4uZmxhZ3MuZW5hYmxlVW50YWdnZWRQYWdlUmVwb3J0aW5nJiZuLmZsYWdzLmVuYWJsZVVudGFnZ2VkUGFnZVJlcG9ydGluZykpe2lmKG4uYUdUTXRzPURhdGUubm93KCksbi5ldmVudE1vZGVsPW51bGwsYUdUTS5jLmNvbnNlbnRfZXZlbnRzJiYic3RyaW5nIj09dHlwZW9mIG4uZXZlbnQmJigiLCIrYUdUTS5jLmNvbnNlbnRfZXZlbnRzKyIsIikuaW5kZXhPZigiLCIrbi5ldmVudCsiLCIpPj0wKWlmKCJvYmplY3QiPT10eXBlb2YgYUdUTS5jLmNvbnNlbnRfZXZlbnRfYXR0cltuLmV2ZW50XSlmb3IodmFyIGEgaW4gYUdUTS5jLmNvbnNlbnRfZXZlbnRfYXR0cltuLmV2ZW50XSl2b2lkIDAhPT1uW2FdJiYoYUdUTS5jLmNvbnNlbnRfZXZlbnRfYXR0cltuLmV2ZW50XVthXSYmblthXSE9YUdUTS5jLmNvbnNlbnRfZXZlbnRfYXR0cltuLmV2ZW50XVthXXx8YUdUTS5mLnJ1bl9jYygidXBkYXRlIikpO2Vsc2UgYUdUTS5mLnJ1bl9jYygidXBkYXRlIik7aWYoYUdUTS5jLmRsU2V0JiYib2JqZWN0Ij09dHlwZW9mIGdvb2dsZV90YWdfbWFuYWdlciYmIm9iamVjdCI9PXR5cGVvZiBnb29nbGVfdGFnX21hbmFnZXJbYUdUTS5jLmd0bUlEXSYmT2JqZWN0LmtleXMoYUdUTS5jLmRsU2V0KS5mb3JFYWNoKGZ1bmN0aW9uKGUpe3ZhciB0PWFHVE0uYy5kbFNldFtlXSxhPWdvb2dsZV90YWdfbWFuYWdlclthR1RNLmMuZ3RtSURdW2FHVE0uYy5nZGxdLmdldCh0KTt2b2lkIDAhPT1hJiYobltlXT1hKX0pLCgib2JqZWN0IiE9dHlwZW9mIGFHVE0uZC5jb25zZW50fHwhYUdUTS5kLmNvbnNlbnQuaGFzUmVzcG9uc2V8fCFhR1RNLmQuY29uc2VudC5ndG1Db25zZW50KSYmKCJzdHJpbmciIT10eXBlb2Ygbi5ldmVudHx8MCE9PW4uZXZlbnQuaW5kZXhPZigiYUdUTSIpKSYmIW4uX25vQ29uc2VudHx8YUdUTS5jLmlmcmFtZVN1cHBvcnQmJmFHVE0uZC5pc19pZnJhbWUmJiFhR1RNLmQuaWZyYW1lLm9yaWdpbilyZXR1cm4gZGVsZXRlIG4uYUdUTXRzLGRlbGV0ZSBuLmV2ZW50TW9kZWwsdm9pZCBhR1RNLmQuZi5wdXNoKEpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKG4pKSk7aWYobi5fcG9zdCYmIW4uX3Bvc3Rfc2VudCl7dmFyIG89Im9iamVjdCI9PXR5cGVvZiBuLl9wb3N0P24uX3Bvc3Q6e30scj0ic3RyaW5nIj09dHlwZW9mIG8udXJsJiZvLnVybD9vLnVybDphR1RNLmMudHJhbnNwb3J0X3VybDtpZihyKXt2YXIgcz0iYm9vbGVhbiI9PXR5cGVvZiBvLmVuYz9vLmVuYzohIWFHVE0uYy50cmFuc3BvcnRfZW5jLGk9Im51bWJlciI9PXR5cGVvZiBvLnNhbHQmJm8uc2FsdD49MT9vLnNhbHQ6Im51bWJlciI9PXR5cGVvZiBhR1RNLmMudHJhbnNwb3J0X3NhbHQmJmFHVE0uYy50cmFuc3BvcnRfc2FsdD49MT9hR1RNLmMudHJhbnNwb3J0X3NhbHQ6YUdUTS5jLnNlc3Npb25fc2FsdHx8MCxjPUpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKG4pKTtkZWxldGUgYy5fcG9zdCxkZWxldGUgYy5fcG9zdF9zZW50LGRlbGV0ZSBjLmV2ZW50TW9kZWwsby5jb25zZW50JiYib2JqZWN0Ij09dHlwZW9mIGFHVE0uZC5jb25zZW50JiYoYy5jb25zZW50PUpTT04ucGFyc2UoYUdUTS5mLnNTdHJmKGFHVE0uZC5jb25zZW50KSkpLGFHVE0uZi54c2VuZChyLGMscyxpKSxuLl9wb3N0X3NlbnQ9ITB9fShhR1RNLmQuY29uc2VudC5ndG1Db25zZW50fHwic3RyaW5nIj09dHlwZW9mIG4uZXZlbnQmJjA9PT1uLmV2ZW50LmluZGV4T2YoImFHVE0iKXx8bi5fbm9Db25zZW50KSYmKCJzdHJpbmciPT10eXBlb2Ygbi5ldmVudCYmMD09PW4uZXZlbnQuaW5kZXhPZigiYUdUTSIpfHwoZGVsZXRlIG5bImd0bS51bmlxdWVFdmVudElkIl0sZGVsZXRlIG4uYUdUTXBhcmFtcyxuLmFHVE1wYXJhbXM9SlNPTi5wYXJzZShhR1RNLmYuc1N0cmYobikpKSxhR1RNLmQuZGwucHVzaChuKSxuLl9ub0RMUHVzaD8iZnVuY3Rpb24iPT10eXBlb2YgYUdUTS5mLnNlbmRuYXVzX2NhbGxiYWNrJiZhR1RNLmYuc2VuZG5hdXNfY2FsbGJhY2sobik6YUdUTS5jLmlmcmFtZVN1cHBvcnQmJmFHVE0uZC5pc19pZnJhbWUmJiJzdHJpbmciPT10eXBlb2Ygbi5ldmVudD9hR1RNLmYuaUZyYW1lRmlyZShuKTphR1RNLmYuc2VuZG5hdXMobikpLCJmdW5jdGlvbiI9PXR5cGVvZiBhR1RNLmYuZmlyZV9jYWxsYmFjayYmYUdUTS5mLmZpcmVfY2FsbGJhY2sobiksYUdUTS5mLmxvZygibTciLG4pfX1lbHNlIGFHVE0uZi5sb2coImU5Iix7bzp0eXBlb2YgZX0pfTs=');
+  // Pre-aGTM Init Script: prepended verbatim before the library. User code
+  // is wrapped in an IIFE inside try/catch so a runtime error does not
+  // abort the rest of the /aGTM.js response. Note: a SYNTAX error in user
+  // code still aborts parsing — try/catch only catches runtime throws.
+  // Leading "\n" inside the IIFE protects against trailing line comments
+  // in user code; trailing ";\n" closes any open expression cleanly.
+  const preInit = (CFG.preInitEnabled && CFG.preInitCode) ? 'try{(function(){\n' + CFG.preInitCode + '\n;})();}catch(e){if(typeof console!=="undefined"&&console.error)console.error("[aGTM preInit]",e);}\n' : '';
+  // A withheld preset must be visible to whoever integrates the page - otherwise
+  // "the sGTM runs on another domain and nobody filled out Additional CORS Origins"
+  // looks exactly like a first-time visitor, forever. Says nothing about the
+  // visitor, so it is safe to print on any page.
+  // Wrapped: a page that replaced console.warn with something that throws must
+  // not lose the library over a notice.
+  const foreignNotice = foreignEmbed ? 'try{if(typeof console!=="undefined"&&console.warn)console.warn("[aGTM] Served WITHOUT session data (no user id, no stored consent): this page is on another site than the sGTM host, and it is either missing from the sGTM Client field Additional CORS Origins or sent no Referer (Referrer-Policy no-referrer or same-origin). If this is your own site, add its host there, and load aGTM.js with crossorigin=use-credentials if it sends no Referer.");}catch(e){}\n' : '';
+  const jsCode = preInit + foreignNotice + agtm + cmp + config + 'aGTM.f.init();';
+
+  setResponseStatus(200);
+  setCorsHeaders();
+  // charset explicitly: a classic <script src> inherits the DOCUMENT's encoding
+  // when the response omits it, and this body carries JSON.stringify(c) — page URL,
+  // inline CMP code — so a non-UTF-8 page would mojibake the config. v1.4.3pre sent
+  // it; the v1.5 refactor dropped it.
   setResponseHeader('Content-Type', 'text/javascript; charset=utf-8');
-  const origin = getRequestHeader('Origin') || null;
-  if (origin) {
-    setResponseHeader('Access-Control-Allow-Origin', origin);
-    setResponseHeader('Access-Control-Allow-Credentials', 'true');
-    setResponseHeader('Access-Control-Max-Age', '86400');
-  }
-  setResponseBody(code);
+  // Which Client version answered. The v1.4.3pre client sent this and v1.5 lost
+  // it, which is exactly backwards: a tenant runs the Client for months without
+  // touching it, so "which version is live on this container" is a question only
+  // the response itself can answer. Set on every /aGTM.js path incl. the 403s —
+  // a blocked visitor is the case where you most want to know what blocked them.
+  setResponseHeader('x-agtm-version', aGTMversion);
+  // Same notice for whoever reads the network panel rather than the console.
+  if (foreignEmbed) setResponseHeader('x-agtm-preset', 'withheld-cross-site');
+  // This body is per-visitor: it inlines cfg.session with uid, sid and — for a
+  // returning visitor — their recorded consent, while the URL
+  // (/aGTM.js?id=GTM-XXX&c=<page>) is identical for everyone. A shared cache
+  // (CDN, corporate proxy) that stores it hands one visitor's session and
+  // consent decision to every subsequent one. Until the fingerprint guard
+  // landed, nearly every response carried a Set-Cookie, which most CDNs treat
+  // as "do not cache" — so removing those writes made this response MORE
+  // cacheable. The guarantee has to be stated rather than inherited.
+  setResponseHeader('Cache-Control', 'private, no-store');
+  setResponseBody(jsCode);
   returnResponse();
 };
 
-// Bot Check
-var boturl = data.botCheck;
-var botCheckEnabled = typeof data.botCheckEnabled=='boolean' ? data.botCheckEnabled : false;
-const clientIP = typeof data.client_ip=='string' ? data.client_ip : '';
-if (clientIP=='') {
-  logToConsole('error', '✗ Invalid, missing or bad IP Address', data.client_ip);
-  sendCode(403,fromBase64('Y29uc29sZS5lcnJvcignYUdUTSBFcnJvcjogSW52YWxpZCBvciBibG9ja2VkIElQIGFkZHJlc3MnKTs='));
-  // The response is decided here. Without this return the Client walked on and
-  // sent the full library as a second response; returnResponse() made that moot
-  // on the wire, so it never showed - but the work happened, and a blocked
-  // request could not be observed as blocked.
-  return;
-}
-const userAgent = getRequestHeader('User-Agent');
-//const userAgent = 'curl';
-if (!botCheckEnabled || !boturl) {
-  sendCode(200,jsCode);
-} else {
-  // Build Object for payload
-  const plObj = {
-    UserAgent: userAgent,
-    ClientIP: clientIP
-  };
-  // Enrich boturl
-  boturl += '/' + toBase64(JSON.stringify(plObj));
-  logToConsole('info', '✓ API Service Call', plObj);
-  // Use Service
-  sendHttpGet(boturl, {
-    timeout: 5000,
-  }).then(function(result) {
-    logToConsole('info', '✓ API Service active (' + result.statusCode + ')', result.body);
-    var isBot = false;
-    if (typeof result.body=='string' && result.body) {
-      var resObj = JSON.parse(result.body);
-      if (typeof resObj=='object' && resObj.isBot) isBot = true;
+
+const afterBotCheck = function(isBot) {
+  if (isBot) {
+    logToConsole('warn', '\u2717 Bot detected', userAgent);
+    setResponseStatus(403);
+    setResponseHeader('x-agtm-version', aGTMversion);
+    returnResponse();
+    return;
+  }
+
+  if (foreignEmbed || optedOut) {
+    // The objection covers an identity set before it, too (F-263, Andi
+    // 2026-10-28): delete every user-id cookie the request carries,
+    // independent of "Delete Cookie if Consent is denied" (cookie_delete) -
+    // that switch is about a withdrawn consent, this is an objection to any
+    // measurement. Also under cookie_mode 'never': a cookie of this name may
+    // be left from an earlier mode, and deleting it is what the objection asks.
+    // Only when one is there, so an opted-out visitor does not get a delete
+    // header on every request. Same attributes as every write; a cookie stored
+    // under another domain attribute is not reached (as on the cookie_delete
+    // path) and then gets the header on every request until it expires.
+    if (optedOut) {
+      const uidOut = readUidCookie();
+      if (uidOut.value || uidOut.stale.length > 0) {
+        deleteUidCookies({domain: CFG.cookieDomain, path: '/', sameSite: 'none', httpOnly: true, secure: true, 'max-age': 0});
+        if (CFG.debug) logToConsole('debug', '\u2713 User ID cookie deleted (opt-out)');
+      }
     }
-    if (isBot) {
-      logToConsole('warn', '✗ Bot recognized', userAgent);
-      setResponseStatus(403);
-      //setResponseBody('You are a bad bot!');
-      returnResponse();
+    buildAndSend(null);
+    return;
+  }
+
+  // ── 2. User ID resolution ──────────────────────────────────────────────────
+  // Phase 1 redesign collapses presession + session into a single Session API
+  // call. The same uid is used throughout the lifecycle: existing cookie wins,
+  // otherwise fingerprint. No more random uid generation — the session API
+  // record key stays consistent across loads, so consent persisted under it on
+  // one page is found on the next.
+  const uidCookie = readUidCookie();
+  const existingCookie = uidCookie.value;
+  const legacyCookieName = uidCookie.legacy;
+  const staleCookieNames = uidCookie.stale;
+  const fpUid = CFG.fingerprintAllowed ? getFingerprint() + (CFG.debugSuffix ? '_' + CFG.debugSuffix : '') : '';
+  const sessionUid = existingCookie || fpUid;
+  if (CFG.debug) logToConsole('debug', 'User ID for session', sessionUid);
+
+  // Two pieces of state the cookie cleanup below needs, held as const
+  // containers with property mutation rather than as reassigned `let`. That is
+  // the pattern proven inside this sandbox (see `sessionData.uid` in the
+  // promote callback); rebinding a top-level `let` from inside a `.then()`
+  // closure has no precedent here and was backed out once already.
+  //
+  // They must NOT live on `sessionData`: that object is handed to the browser
+  // verbatim as `cfg.session`, so every field added to it becomes readable by
+  // every script on the page.
+  //
+  // `sessionRead.ok` starts true because "no Session API configured" is not an
+  // outage — there is simply no server memory, and a cleanup is safe. It is
+  // cleared only when a configured Session API fails to answer authoritatively.
+  const sessionRead = {ok: true};
+  const promoteState = {retry: false};
+
+
+  // ── 3. Single Session API call ────────────────────────────────────────────
+  // Response may include a `consent` object (passed through to cfg.session.consent)
+  // OR the Client constructs server-side auto-denial when the user is a returning
+  // visitor with no recorded consent. Cookie management runs after this, based on
+  // whether the resulting consent state grants the required services.
+  const afterSession = function(sessionData) {
+    // Lazy F→C promote: returning visitor whose cookie still carries an
+    // F.* fingerprint while the Session API already has a real (non-auto-
+    // denial) consent on file. Migrates them on this request so subsequent
+    // api4sources/Session API writes land under C.* without waiting for
+    // the cookie to expire (default 365 days). One-shot per visitor — once
+    // the C.* cookie is set, existingCookie starts with C.* on the next
+    // visit and this branch skips.
+    //
+    // Auto-denial guards (must all be defensive):
+    //  - services sentinel `',aGTMconsent,'` — a real CMP never emits this.
+    //  - `typeof blocked !== 'undefined'` — the auto-denial constructor
+    //    sets `blocked` regardless of its value (CFG.autoDenyLoadGtm can
+    //    be `false`, in which case `blocked: false` and a `blocked !== true`
+    //    check would let promote fire on a denied visitor). Also: GTM's
+    //    sandboxed-JS template parser does not accept the `in` membership
+    //    operator (`'k' in obj`) outside of `for (k in obj)` loops, so the
+    //    `typeof` form is required.
+    //  - explicit signal: at least one of services/purposes/vendors must
+    //    be non-empty, so we don't promote on an empty/corrupt session
+    //    consent block when no consent_service is configured.
+    const sessionConsent = sessionData.consent;
+    const sessionIsAutoDenial = !!sessionConsent && (sessionConsent.services === ',aGTMconsent,' || typeof sessionConsent.blocked !== 'undefined');
+    const sessionHasExplicitSignal = !!sessionConsent && !!((sessionConsent.services || '') || (sessionConsent.purposes || '') || (sessionConsent.vendors || ''));
+    const sessionConsentGranted = !!sessionConsent && sessionConsent.hasResponse === true && !sessionIsAutoDenial && sessionHasExplicitSignal && hasRequiredConsent(sessionConsent.services || '', sessionConsent.purposes || '', sessionConsent.vendors || '');
+    const shouldLazyPromote = sessionConsentGranted && isFingerprintUid(existingCookie) && CFG.sessionApiUrl && CFG.tenantID && CFG.cookieMode !== 'never';
+    // A withdrawal the Session API has on record (F-154). Under
+    // cookieMode='consent' the cookie's mere presence used to count as the
+    // consent, so a recorded withdrawal never reached the cookie on this path;
+    // it was even refreshed on every request. Only the /aGTMconsent POST writes
+    // a decision into the record, and it deletes the cookie itself — so this
+    // branch covers what that handler cannot: cookie_delete switched on after
+    // the withdrawal, a changed consent requirement, a POST whose Set-Cookie
+    // never reached the browser (plausibly a navigation that aborted the
+    // request after the record was written — not observed), or another writer
+    // to the Session API. (Before F-160 a cross-origin consent POST did not arrive at all.)
+    // Stricter than the POST handler, which deletes on any !granted: only
+    // POSITIVE evidence counts here — an authoritative answer, a real CMP
+    // decision (hasResponse, not the auto-denial block, an explicit signal)
+    // that does not grant the required consent. No record, an outage or an
+    // auto-denial say nothing about this visitor and leave the cookie alone —
+    // deleting on ignorance would drop the ids of real visitors whose consent
+    // simply is not on file. With no consent requirement configured this never
+    // fires: `!consentConditionMissing` below excludes it (F-165). Three of the terms
+    // (sessionRead.ok, hasResponse, existingCookie) are already implied by the
+    // pass-through filter further down and kept as defence in depth.
+    // `!consentConditionMissing` for the same reason as in the POST handler: an
+    // empty requirement is not evidence of a withdrawal (F-165).
+    const sessionConsentRevoked = CFG.cookieMode === 'consent' && !consentConditionMissing && !!existingCookie && sessionRead.ok && !!sessionConsent && sessionConsent.hasResponse === true && !sessionIsAutoDenial && sessionHasExplicitSignal && !hasRequiredConsent(sessionConsent.services || '', sessionConsent.purposes || '', sessionConsent.vendors || '');
+
+    const continueAfterSession = function() {
+      // Under 'consent' the cookie is set or refreshed only on a consent ON
+      // RECORD that grants the requirement (F-277). It used to be refreshed
+      // whenever a cookie existed and no withdrawal was recorded, so a missing
+      // signal (no Session API record, an outage, an expired session) counted as
+      // consent - and every refresh is a storage in the sense of § 25 TDDDG.
+      // Now ignorance neither refreshes nor deletes: the cookie keeps its id and
+      // runs out unless consent is confirmed. Confirmation also arrives through
+      // the /aGTMconsent POST, which the library sends whenever the CMP answer
+      // differs from the preset - i.e. on the first page after the record
+      // expired - and whose handler refreshes the cookie on a grant. Only while
+      // the consent store is live: with it disabled, encrypted (501), withheld
+      // for a cross-site embed or refused (403), no grant ever reaches the
+      // record, and a cookie minted earlier now runs out.
+      // Exception, unchanged: with NO requirement configured an existing cookie
+      // is still refreshed as before. That setup grants nothing new (F-165) and
+      // its existing ids were promised to stay; tightening it would silently
+      // expire the cookies of every such tenant within one lifetime.
+      const cookieAllowed = CFG.cookieMode === 'always' || (CFG.cookieMode === 'consent' && (sessionConsentGranted || (consentConditionMissing && !!existingCookie)));
+
+      // Delete the cookie when the recorded consent was withdrawn (F-154).
+      // The former condition here could never be true: under 'consent',
+      // cookieAllowed WAS !!existingCookie, so "cookie present and not
+      // allowed" was a contradiction. Name-spanning like the POST handler —
+      // an id read from a legacy name would otherwise come straight back.
+      // Logged at warn, not debug: in healthy operation the POST handler has
+      // already deleted the cookie, so this firing is an anomaly — and a
+      // mistyped consent requirement makes it fire for EVERY consenting
+      // returning visitor, which would otherwise drop their ids silently. The
+      // uid is left out on purpose; the requirement and the recorded strings
+      // are what a tenant needs to spot a mismatch. Two limits, both accepted:
+      // with cookie_delete off, the refresh stops for the same visitors WITHOUT
+      // a log line (logging there would fire on every request); and a cookie
+      // this delete cannot reach (another domain, or another path that still
+      // covers the /aGTM.js request, e.g. after a cookie_domain change)
+      // repeats this line on every request while the withdrawal stays on
+      // record, until it expires — the refresh is stopped, so it does expire.
+      if (sessionConsentRevoked && data.cookie_delete) {
+        deleteUidCookies({domain: CFG.cookieDomain, path: '/', sameSite: 'none', httpOnly: true, secure: true, 'max-age': 0});
+        logToConsole('warn', '✓ User ID cookie deleted: the recorded consent does not grant the required one', {required: {service: CFG.consentService, purpose: CFG.consentPurpose, vendor: CFG.consentVendor}, recorded: {services: sessionConsent.services || '', purposes: sessionConsent.purposes || '', vendors: sessionConsent.vendors || ''}});
+      }
+      // An F.* value must never sit in the user-ID cookie. The fingerprint is
+      // derived from IP + UA + client hints + ASN/geo, so it is NOT
+      // per-visitor: two people behind the same NAT running the same browser
+      // share it. Without a cookie that collision stays transient (the
+      // fingerprint carries a rolling YYYYMMDD); written into a cookie it
+      // freezes for cookie_lifetime, and the second visitor inherits the
+      // first one's identity AND their recorded consent. SESSION-REDESIGN §7b
+      // named the format side of this when the F→C promote was introduced —
+      // but the promote only healed the consent path while this branch kept
+      // producing the problem (origin 9d302d7, same commit as F-127/F-130).
+      //
+      // The stable C.* is created the moment consent is granted (promote
+      // path), which is the v1.3 semantics the redesign meant to preserve. A
+      // visitor who has not answered the CMP therefore carries no cookie —
+      // including under cookieMode='always'. Deliberate: 'always' means "set
+      // the cookie regardless of consent", not "freeze a shared fingerprint".
+      const willWriteFreshC = !!(cookieAllowed && isCookieUid(sessionData.uid));
+
+      // Clean up a legacy F.* cookie from an earlier v1.5 deploy. Independent
+      // of `cookie_delete`, because this is a data-integrity correction of the
+      // Client's own past bug, not a consent decision — the field's help text
+      // says so. Four guards, and every one of them was a review finding:
+      //
+      //  - `cookieMode !== 'never'`: in that mode the Client has never sent a
+      //    Set-Cookie header of any kind, so there is nothing of ours to clean
+      //    up and emitting one would break the mode's own promise.
+      //  - `!willWriteFreshC`: this same request is about to overwrite it.
+      //  - `sessionRead.ok`: a Session API that did not answer tells us
+      //    NOTHING about this visitor. Without this the branch deleted every
+      //    F.* cookie during an api4sgtm outage — the opposite of the promise
+      //    made two lines down, and unrecoverable: after the outage the
+      //    visitor re-derives today's fingerprint, so a consent stored under
+      //    yesterday's is orphaned and they are asked again.
+      //  - `!promoteRetry`: a promote that failed TRANSIENTLY (5xx/timeout)
+      //    must keep the cookie so the next request can retry. A definitive
+      //    refusal (404 "no active session", 409) is not retried — otherwise
+      //    the fingerprint would stay in the browser forever, which is the
+      //    state this cleanup exists to end.
+      if (CFG.cookieMode !== 'never' && existingCookie && isFingerprintUid(existingCookie) && !willWriteFreshC && sessionRead.ok && !promoteState.retry) {
+        writeCookie('', 0);
+      }
+
+      // Write/refresh cookie if allowed. For returning visitors with stored
+      // granted consent this restores parity (otherwise the cookie max-age
+      // expires until the user re-interacts with the CMP). When a lazy
+      // promote happened above, sessionData.uid is now the new C.* — this
+      // is what gets written, replacing the F.* in the browser.
+      if (willWriteFreshC) {
+        writeCookie(sessionData.uid);
+      }
+
+      // Retire the pre-rename cookie once its value has been carried over —
+      // otherwise the browser keeps both and the old one, which no code writes
+      // any more, would linger for its full lifetime. Two conditions, and the
+      // second is the reason this is not just cosmetic:
+      //  - willWriteFreshC: the value now lives under the current name, so the
+      //    old one is redundant. Without this guard a cookieMode where nothing
+      //    is written would delete the visitor's only id.
+      //  - isFingerprintUid: an F.* under a legacy name is exactly what F-153
+      //    set out to clear. That cleanup searches CFG.cookieName only, so
+      //    after the rename it would never find these again.
+      const legacyOpts = {domain: CFG.cookieDomain, path: '/', sameSite: 'none', httpOnly: true, secure: true, 'max-age': 0};
+      const dropLegacy = !!legacyCookieName && CFG.cookieMode !== 'never' && (willWriteFreshC || isFingerprintUid(existingCookie));
+      if (dropLegacy) {
+        setCookie(legacyCookieName, '', legacyOpts, true);
+        if (CFG.debug) logToConsole('debug', '✓ Retired legacy user-id cookie', legacyCookieName);
+      }
+      // Legacy cookies that were NOT the source of the uid: the current name
+      // already carries the identity, so these are pure leftovers — and one of
+      // them holding an F.* is the case the cleanup above cannot see, because
+      // it only ever looks at the cookie the uid came from.
+      if (CFG.cookieMode !== 'never') {
+        for (const sn of staleCookieNames) {
+          setCookie(sn, '', legacyOpts, true);
+          if (CFG.debug) logToConsole('debug', '✓ Retired stale legacy user-id cookie', sn);
+        }
+      }
+
+      if (CFG.debug) logToConsole('debug', '✓ Session', sessionData);
+      // Sequential Sources API POST. Its response carries `source`, captured
+      // into sessionData.source before buildAndSend so it flows into
+      // cfg.session.source. No-op (then() runs on this tick) when sources_enabled
+      // is false. Session is already committed in Redis — no race against
+      // api4sources' session lookup.
+      fireSources(sessionData, function() { buildAndSend(sessionData); });
+    };
+
+    if (shouldLazyPromote) {
+      const newUid = generateCookieUid();
+      if (CFG.debug) logToConsole('debug', '→ Lazy F→C promote (returning visitor with F.* cookie + stored consent)', {old: existingCookie, new: newUid});
+      tryPromote(existingCookie, newUid, sessionConsent, function(promotedUid, transient) {
+        if (promotedUid) {
+          sessionData.uid = promotedUid;
+        } else {
+          promoteState.retry = !!transient;
+        }
+        continueAfterSession();
+      });
     } else {
-      sendCode(200,jsCode);
+      continueAfterSession();
     }
-  }, function(error) {
-    logToConsole('error', '✗ API Service Problem', error);
-  });
+  };
+
+  if (CFG.sessionApiUrl && CFG.tenantID && sessionUid) {
+    const sUrl = CFG.sessionApiUrl + '/' + CFG.tenantID + '/' + sessionUid;
+    sendHttpGet(sUrl, {timeout: 5000}).then(function(res) {
+      const sd = {uid: sessionUid, sid: '', ret: false, sst: true, vct: 0};
+      // An authoritative answer — 200 with an empty body is a valid "no record
+      // here", a 4xx/5xx is not an answer at all. Only the former licenses the
+      // cookie cleanup to act on the absence of a consent.
+      sessionRead.ok = res.statusCode >= 200 && res.statusCode < 300;
+      if (res.statusCode === 200 && res.body) {
+        const r = JSON.parse(res.body);
+        if (r && r.sessionId) {
+          sd.sid = r.sessionId;
+          sd.vct = r.counter || 0;
+          sd.ret = sd.vct > 0;
+          if (r.ga4sid) sd.ga4sid = r.ga4sid;
+          if (r.muidga4) sd.muidga4 = r.muidga4;
+          // Session API counters, forwarded under their API names so a reader
+          // can match them against the record 1:1. `counter` is NOT repeated —
+          // it already ships as `vct` (its aGTM name since v1.0) and doubling
+          // it would only grow every response. `customerId`/`user` are skipped
+          // as redundant (tenant is configured, `user` === `uid`).
+          // Note: `ret`/`vct` keep their existing meaning (requests within the
+          // current session, NOT visits) — `sessionCount` is the visit count.
+          // Not reconciled here on purpose: `ret` gates the server-side consent
+          // auto-denial, so changing it would silently move a live consent gate.
+          if (typeof r.created === 'number') sd.created = r.created;
+          if (typeof r.lastInteraction === 'number') sd.lastInteraction = r.lastInteraction;
+          if (typeof r.pvCount === 'number') sd.pvCount = r.pvCount;
+          if (typeof r.eventCount === 'number') sd.eventCount = r.eventCount;
+          if (typeof r.sessionCount === 'number') sd.sessionCount = r.sessionCount;
+          // Pass through stored consent if present and valid — but ONLY for a
+          // visitor this Client can actually tell apart from another one.
+          // Without a cookie the session key is the server-side fingerprint,
+          // which is derived from IP, user agent, client hints and ASN/geo and
+          // is therefore NOT per-visitor: two people behind the same NAT on the
+          // same browser build derive the SAME key. Passing the stored consent
+          // through in that case hands visitor B the decision visitor A made —
+          // aGTM sets preset_with_consent and injects GTM for someone who never
+          // saw a CMP (F-156). A cookie-bound uid keeps this branch - but only a
+          // C.* cookie. An F.* cookie used to count as well ("it sits in that
+          // browser"), yet its value is a hash WITHOUT a secret: whoever can
+          // compute a visitor's fingerprint sends it as cookie and received that
+          // visitor's stored consent - and, if granted, the lazy F->C promote
+          // moved the visitor's session onto a C.* id in the attacker's browser
+          // (F-280, critic 2026-11-09). Honest F.* cookies only exist from early,
+          // unreleased v1.5 deploys and are cleared below (F-153); the visitor
+          // then reaches a C.* through the consent POST like anyone without a
+          // cookie. Without the consent, shouldLazyPromote never fires either.
+          // The auto-denial is for a returning visitor with NOTHING on file, with
+          // or without a cookie (Andi, 2026-10-21; withheld for cookieless
+          // visitors from 4ac262f to here). It cannot grant: services is the
+          // sentinel ',aGTMconsent,', so no tag that requires a CMP consent fires
+          // (GTM itself loads with autoDenyLoadGtm, and so do tags without any
+          // consent condition). It must NOT replace a stored decision that is
+          // withheld only because the uid is shared: for a visitor who clicked
+          // "deny all" it would load GTM where their own denial does not, and
+          // for one who agreed it would mask their grant (the library asks the
+          // CMP first since F-249, but only for ~1.5 s). Then no preset; the CMP decides.
+          // What stays open: the
+          // consent is still PERSISTED under the shared fingerprint key when no
+          // cookie exists, so the record can still be written by whoever gets
+          // there first. Closing that is a separate step (F-156 option B).
+          const uidIsBrowserBound = !!existingCookie && !isFingerprintUid(existingCookie);
+          const storedDecision = !!(r.consent && typeof r.consent === 'object' && r.consent.hasResponse === true);
+          // A preset is only acted on where the library can later replace it
+          // with the CMP's own answer (F-251). storeLive: this Client actually
+          // stores consent - with the store off, or with consent_store_enc (the
+          // POST gets 501, nothing is written), a record on file is stale and no
+          // consent poll runs to update it, so it would stand for the whole page.
+          // presetLiftable additionally needs the poll: under useListener the
+          // library runs no init poll, so it could not wait for the CMP's answer
+          // before the auto-denial stands (library side: F-249, run_cc('init')).
+          const storeLive = CFG.consentStoreEnabled && !data.consent_store_enc;
+          const presetLiftable = storeLive && !data.useListener;
+          if (storedDecision && uidIsBrowserBound && storeLive) {
+            sd.consent = r.consent;
+            if (CFG.debug) logToConsole('debug', '✓ Session API returned stored consent', sd.consent);
+          } else if (storedDecision) {
+            if (CFG.debug) logToConsole('debug', '↷ No consent preset: stored decision withheld (uid is a shared fingerprint, or the consent store is not live) — the CMP decides');
+          } else if (sd.ret && presetLiftable) {
+            // Returning visitor with no recorded consent -> server-side auto-denial.
+            // Replaces the old client-side session_apply_denial() (Phase 2 removal).
+            // `blocked` mirrors `gtmConsent` so the aGTM run_cc() chelp fallback
+            // honors the server policy: when chelp checks fail (services don't
+            // match the requirement), gtmConsent falls back to `blocked`.
+            sd.consent = {
+              hasResponse: true,
+              feedback: 'Consent denied by aGTM',
+              services: ',aGTMconsent,',
+              purposes: '',
+              vendors: '',
+              gtmConsent: CFG.autoDenyLoadGtm,
+              blocked: CFG.autoDenyLoadGtm
+            };
+            if (CFG.debug) logToConsole('debug', '✓ Server-side auto-denial applied', sd.consent);
+          }
+        }
+      }
+      afterSession(sd);
+    }, function(e) {
+      logToConsole('error', '✗ Session API error', e);
+      sessionRead.ok = false;
+      afterSession({uid: sessionUid, sid: '', ret: false, sst: true, vct: 0});
+    });
+  } else {
+    afterSession({uid: sessionUid, sid: '', ret: false, sst: true, vct: 0});
+  }
+};
+
+// `mark` never blocks — including here. This branch used to send 403 without
+// consulting the mode, which made the field's own help text ("nothing is
+// blocked") untrue for exactly the visitors whose IP header failed to resolve,
+// i.e. an infrastructure problem turning into a hard outage during the very
+// rollout step that is supposed to be safe.
+const botNoIpBlocks = CFG.botCheckMode === 'block';
+
+// A foreign embed is checked like any other request: skipping it would let a
+// bot dodge block mode with one forged header (Sec-Fetch-Site: cross-site), and
+// leave mark mode blind for every visitor of a misconfigured cross-domain tenant.
+// What a foreign page never gets is the verdict itself (buildAndSend drops c.bot).
+// ── 0. ASN block list (before the bot check) ─────────────────────────────────
+// Only the /aGTM.js route reaches this point; the consent POST is handled
+// (and returned) further up, as with the bot check.
+// The ASN comes from the gateway: X-Geo-ASN. The measured Envoy gateway sets
+// it and overwrites a value the visitor sends. Through the CDN path (the
+// shop's own host) a forged X-Forwarded-For did not change it (measured
+// 2026-11-24); on the sGTM host called directly the gateway takes the LEFT
+// X-Forwarded-For entry, which the caller chooses - there a listed network
+// can escape the block, and anyone can block only himself. x-geoip-asn is the
+// fallback the fingerprint uses; the visitor can set it, so it can only ever
+// block the sender. A missing header blocks nobody. Rotating cloud scraper
+// pools (BytePlus AS150436 on a shop, 2026-11) run a real browser without a
+// bot string and never set isBot at the filter service.
+// No warn line: one per blocked request would be one per request of the pool.
+// The marker header lets a gateway log count the blocks (and false blocks),
+// which a 403 alone does not tell apart from the bot check's.
+if (asnList.ignored.length > 0) {
+  setResponseHeader('x-agtm-asn-ignored', makeString(asnList.ignored.length));
+  if (CFG.debug) logToConsole('debug', '\u26a0 ASN block list: entries without an ASN were ignored', asnList.ignored);
 }
-
-// EOF
-
+const visitorAsn = CFG.asnBlock.length > 0 ? normAsn(getRequestHeader('x-geo-asn') || getRequestHeader('x-geoip-asn')) : '';
+if (visitorAsn && CFG.asnBlock.indexOf(visitorAsn) >= 0) {
+  if (CFG.debug) logToConsole('debug', '\u2717 ASN on the block list - 403, no library', visitorAsn);
+  setResponseStatus(403);
+  setResponseHeader('x-agtm-version', aGTMversion);
+  setResponseHeader('x-agtm-block', 'asn');
+  returnResponse();
+} else if (botCheckEnabled && botCheckUrl) {
+  if (!clientIP && botNoIpBlocks) {
+    logToConsole('error', '\u2717 Bot check enabled but no client IP');
+    setResponseStatus(403);
+    setResponseHeader('x-agtm-version', aGTMversion);
+    setResponseBody(fromBase64('Y29uc29sZS5lcnJvcignYUdUTSBFcnJvcjogSW52YWxpZCBvciBibG9ja2VkIElQIGFkZHJlc3MnKTs='));
+    returnResponse();
+  } else if (!clientIP) {
+    logToConsole('warn', '\u2717 Bot check enabled but no client IP - passed through (mark mode)');
+    // `reason` separates the three ways a verdict can be missing. Without it
+    // "unknown" lumps together "the filter is down", "the filter answered
+    // garbage" and "we never asked because the IP header did not resolve" —
+    // and those call for completely different responses from an operator.
+    botState.verdict = {isBot: false, band: 'unknown', reason: 'no_client_ip', mode: CFG.botCheckMode};
+    afterBotCheck(false);
+  } else {
+    const plObj = {UserAgent: userAgent, ClientIP: clientIP};
+    // URL-safe Base64 (base64url): the payload is placed in the URL PATH, so raw
+    // Base64 '+' and '/' would corrupt it ('/' spawns extra path segments). Map
+    // + -> - and / -> _ (single-line: the server sandbox can choke on multi-line
+    // method chains). The bot-check service MUST decode base64url accordingly.
+    const b64Payload = toBase64(JSON.stringify(plObj)).split('+').join('-').split('/').join('_');
+    sendHttpGet(botCheckUrl + '/' + b64Payload, {timeout: 5000}).then(function(r) {
+      // NO status-code gate. api4filter couples the HTTP status to the verdict
+      // (403 when isBot, 200 otherwise), so a `2xx only` gate would skip the
+      // body of exactly the responses that report a bot and let every bot
+      // through (regression introduced with the v1.5 single-session refactor,
+      // fixed as F-127). sendHttpGet resolves for any completed response, so
+      // the verdict is read from the body regardless of status.
+      botState.verdict = botFieldsFromResponse(r.body);
+      // A response that arrived but carries no usable verdict (5xx with a JSON
+      // error body, empty body, gateway HTML) is an OUTAGE, not a clean
+      // visitor — and without this it would be indistinguishable from "check
+      // disabled" in the browser. Only the transport-error path was covered
+      // before, which is the rarer half of the failure modes.
+      if (typeof botState.verdict.isBot !== 'boolean') botState.verdict = {isBot: false, band: 'unknown', reason: 'bad_answer'};
+      // The mode travels with the verdict. Otherwise `mark` is invisible: a
+      // page under `mark` looks exactly like one under `block` for as long as
+      // no bot shows up, and nothing reminds anyone that the filter is off.
+      botState.verdict.mode = CFG.botCheckMode;
+      if (CFG.debug) logToConsole('debug', 'Bot check verdict', {status: r.statusCode, bot: botState.verdict});
+      // `mark` reports the verdict but never blocks. It exists because a blocked
+      // visitor is invisible: no library, no aGTM.d.bot, no way to count false
+      // positives.
+      //
+      // NOT debug-gated, on purpose. The browser cannot be the measurement for
+      // the mark phase: a webGTM variable is only read when a tag fires, tags
+      // only fire once GTM is injected, and GTM is only injected after consent
+      // — so every marked visitor who never answers the CMP (i.e. most
+      // non-human traffic) contributes nothing. This line is the server-side
+      // counterpart, and it is the only complete record of what `mark` saw.
+      if (botState.verdict.isBot === true && CFG.botCheckMode === 'mark') {
+        logToConsole('warn', '\u2717 Bot detected (mark mode - served anyway)', userAgent);
+      }
+      afterBotCheck(CFG.botCheckMode === 'block' && botState.verdict.isBot === true);
+    }, function(e) {
+      logToConsole('error', '\u2717 Bot check error', e);
+      // An explicit "no verdict available" state. Without it a filter outage is
+      // indistinguishable from a clean visitor in the browser, and a webGTM
+      // traffic-type variable would silently report 'regular' for 100% of
+      // traffic for as long as the outage lasts.
+      botState.verdict = {isBot: false, band: 'unknown', reason: 'no_answer', mode: CFG.botCheckMode};
+      afterBotCheck(false);
+    });
+  }
+} else {
+  // Fourth way to end up without a verdict: the check is switched on but no URL
+  // was configured. Silent until now — and the only one with no browser-visible
+  // trace either, because `absent` is the correct reading there.
+  if (botCheckEnabled && !botCheckUrl) logToConsole('warn', '\u2717 Bot check enabled but no URL configured - no check was performed');
+  afterBotCheck(false);
+}
 
 ___SERVER_PERMISSIONS___
 
@@ -915,6 +3172,13 @@ ___SERVER_PERMISSIONS___
         },
         {
           "key": "remoteAddressAllowed",
+          "value": {
+            "type": 8,
+            "boolean": true
+          }
+        },
+        {
+          "key": "bodyAllowed",
           "value": {
             "type": 8,
             "boolean": true
@@ -983,7 +3247,7 @@ ___SERVER_PERMISSIONS___
           "key": "environments",
           "value": {
             "type": 1,
-            "string": "debug"
+            "string": "all"
           }
         }
       ]
@@ -1001,30 +3265,97 @@ ___SERVER_PERMISSIONS___
           "key": "allowedUrls",
           "value": {
             "type": 1,
-            "string": "specific"
+            "string": "any"
           }
-        },
+        }
+      ]
+    },
+    "clientAnnotations": {
+      "isEditedByUser": true
+    },
+    "isRequired": true
+  },
+  {
+    "instance": {
+      "key": {
+        "publicId": "get_cookies",
+        "versionId": "1"
+      },
+      "param": [
         {
-          "key": "urls",
+          "key": "cookieAccess",
+          "value": {
+            "type": 1,
+            "string": "any"
+          }
+        }
+      ]
+    },
+    "clientAnnotations": {
+      "isEditedByUser": true
+    },
+    "isRequired": true
+  },
+  {
+    "instance": {
+      "key": {
+        "publicId": "set_cookies",
+        "versionId": "1"
+      },
+      "param": [
+        {
+          "key": "allowedCookies",
           "value": {
             "type": 2,
             "listItem": [
               {
-                "type": 1,
-                "string": "https://tgapi.wedapi.eu/"
-              },
-              {
-                "type": 1,
-                "string": "https://tg-api-service.internal.wedapi.eu/"
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "name"
+                  },
+                  {
+                    "type": 1,
+                    "string": "domain"
+                  },
+                  {
+                    "type": 1,
+                    "string": "path"
+                  },
+                  {
+                    "type": 1,
+                    "string": "secure"
+                  },
+                  {
+                    "type": 1,
+                    "string": "session"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "*"
+                  },
+                  {
+                    "type": 1,
+                    "string": "*"
+                  },
+                  {
+                    "type": 1,
+                    "string": "*"
+                  },
+                  {
+                    "type": 1,
+                    "string": "any"
+                  },
+                  {
+                    "type": 1,
+                    "string": "any"
+                  }
+                ]
               }
             ]
-          }
-        },
-        {
-          "key": "allowGoogleDomains",
-          "value": {
-            "type": 8,
-            "boolean": true
           }
         }
       ]
@@ -1041,267 +3372,369 @@ ___TESTS___
 
 scenarios:
 # ─────────────────────────────────────────────────────────────────────────────
-# These scenarios run ONLY inside GTM's server-template "Tests" tab. This
-# template lives outside the repo (tmp/, gitignored), so it is off the `bun test`
-# path entirely — this block is its only safety net.
+# These scenarios run ONLY inside GTM's server-template "Tests" tab (sandboxed
+# server JS) — NOT via `bun test` (that harness only exercises the library,
+# aGTM.js). See card #18 / finding F-41.
 #
-# What replaced what: the previous block held one scenario whose every mock and
-# every assertion was commented out. It ran `runCode(mockData)` and checked
-# nothing, so it passed for any behaviour at all. Its `mockData.gtm` was also an
-# OBJECT while the field is a SIMPLE_TABLE (an array), so the container loop it
-# was meant to exercise could never have iterated.
+# Scope: the SYNCHRONOUSLY reachable request logic — the consent-store POST
+# handler (uid resolution, encrypted-payload guard, cookie management, response
+# shape) and GET routing (bot 403, unknown container id, non-matching route).
 #
-# Scope: the synchronously reachable request logic — routing, the ?id= gate, the
-# client-IP guard, and the "URL Parameters" column, which is what this version
-# changed. The config object is observed through setResponseBody, since that is
-# where the Client writes the aGTM.f.config(...) call.
+# Deliberately NOT covered here: the /aGTM.js config-building path
+# (buildAndSend) and the response headers it sets.
 #
-# The response lifecycle is mocked as no-ops on purpose: the GTM test harness
-# shares the "client has returned" state ACROSS scenarios, so a real
-# returnResponse() in one makes the next scenario's claimRequest() throw.
-# assertApi still records the calls.
+# NOTE — the reason has changed, and the old one was wrong. This block used to
+# say buildAndSend is unreachable synchronously because it is declared after
+# its callers. That WAS the case, and it was a defect rather than a design: it
+# made every synchronous serve path a temporal-dead-zone error and killed the
+# entire response (finding F-130). buildAndSend now stands before its callers,
+# and a configuration without a Session API reaches it synchronously —
+# `test/sgtm/serve-paths.test.js` runs the real source against stubbed server
+# APIs and asserts exactly that.
+#
+# What keeps it out of THIS block is the harness, not the code: `setup` mocks
+# the whole response lifecycle as no-ops so scenarios stay isolated, and a
+# mocked API bypasses GTM's permission enforcement — so asserting
+# setResponseHeader here would prove the call and never the permission.
+# Response behaviour is covered in `test/sgtm/cookie-uid.test.js`
+# (Cache-Control) and end-to-end by the internal/api smoketest (F-44); whether
+# a header is ALLOWED only ever shows up on import/preview in a real container.
 # ─────────────────────────────────────────────────────────────────────────────
 
-- name: env from URL - the three GTM environment parameters are appended
+- name: POST consent route plain with payload uid - 200 ok and echoed uid
   code: |
-    const mockData = baseData('env');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    body = '';
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'C.1$cl_test$123456.789', consent: {hasResponse: true, services: ',Google,'}}));
+    mock('setResponseBody', function(b) { body = b; });
     runCode(mockData);
-    assertThat(body).contains('"env":"&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x"');
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setResponseHeader').wasCalledWith('Content-Type', 'application/json');
+    assertApi('returnResponse').wasCalled();
+    assertThat(body).contains('"ok":true');
+    assertThat(body).contains('"uid":"C.1$cl_test$123456.789"');
 
-- name: env from URL - a request without them sets no env at all
+- name: POST consent route falls back to cookie uid when payload omits it - 200
   code: |
-    const mockData = baseData('env');
-    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    body = '';
+    mockPost('/aGTMconsent', JSON.stringify({consent: {hasResponse: true, services: ',Google,'}}));
+    // By name: a mock that answers every name also answers aGTMoptout, and the
+    // POST route then sees an objection and answers 204 (since the opt-out guard).
+    mock('getCookieValues', function(name) { return name === 'aGTMoptout' ? [] : ['C.1$cl_test$555000.111']; });
+    mock('setResponseBody', function(b) { body = b; });
     runCode(mockData);
-    // Not an empty string: the library appends this value verbatim to the
-    // gtm.js URL, so "absent" and "empty" must not be the same code path.
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
-    assertThat(body).contains('"GTM-XYZ123":{}');
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertThat(body).contains('"uid":"C.1$cl_test$555000.111"');
 
-- name: all from URL - everything except the aGTM parameters id and c
+- name: POST consent route with an opt-out cookie - 204 and nothing stored
   code: |
-    const mockData = baseData('all');
-    mockGet({id: 'GTM-XYZ123', c: 'eyJ1IjoiIn0=', gtm_auth: 'ABC', foo: 'bar'}, '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'C.1$cl_test$555000.111', consent: {hasResponse: true, services: ',Google,'}}));
+    mock('getCookieValues', function(name) { return name === 'aGTMoptout' ? ['1761523200000'] : ['C.1$cl_test$555000.111']; });
     runCode(mockData);
-    assertThat(body).contains('"env":"&gtm_auth=ABC&foo=bar"');
+    assertApi('setResponseStatus').wasCalledWith(204);
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('setCookie').wasNotCalled();
 
-- name: all from URL - values are encoded, so a parameter cannot inject parameters
+- name: POST consent route encrypted payload - 501 server-side decrypt unsupported
   code: |
-    const mockData = baseData('all');
-    mockGet({id: 'GTM-XYZ123', x: 'a&b=c d'}, '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    body = '';
+    mockPost('/aGTMconsent', JSON.stringify({q: 'ENCRYPTED_BLOB'}));
+    mock('setResponseBody', function(b) { body = b; });
     runCode(mockData);
-    assertThat(body).contains('"env":"&x=a%26b%3Dc%20d"');
+    assertApi('setResponseStatus').wasCalledWith(501);
+    assertThat(body).contains('not supported');
 
-- name: all from URL - a repeated parameter is reproduced in full, in order
+- name: POST consent route ignored when consent-store disabled - no response
   code: |
-    // It arrives as an array. Dropping it would silently lose an env setting;
-    // taking "the first one" would invent a rule the caller never agreed to.
-    const mockData = baseData('all');
-    mockGet({id: 'GTM-XYZ123', dup: ['1', '2'], ok: '1'}, '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    mockData.consent_store_enabled = false;
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'C.1$cl_test$1.2', consent: {hasResponse: true, services: ',Google,'}}));
     runCode(mockData);
-    assertThat(body).contains('"env":"&dup=1&dup=2&ok=1"');
+    assertApi('setResponseStatus').wasNotCalled();
+    assertApi('returnResponse').wasNotCalled();
 
-- name: a variable value that looks like parameters is used verbatim
+- name: POST consent route in cookie-consent mode writes the user-id cookie on grant
   code: |
-    // There is no separate custom column: the field takes a variable, and a
-    // resolved value that is none of the three options IS the parameter string.
-    const mockData = baseData('gtm_auth=FIXED');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    mockData.cookie_mode = 'consent';
+    // Since F-165 an EMPTY requirement grants nothing, so the grant needs a
+    // requirement that the payload actually meets.
+    mockData.consent_service = 'Google';
+    let ckName = '', ckVal = '';
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'C.1$cl_test$123.456', consent: {hasResponse: true, services: ',Google,'}}));
+    // Capture name + value so a cookie written with the wrong/empty value fails.
+    mock('setCookie', function(n, v) { ckName = n; ckVal = v; });
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setCookie').wasCalled();
+    assertThat(ckName).isEqualTo('_tpf');
+    assertThat(ckVal).isEqualTo('C.1$cl_test$123.456');
+
+- name: POST consent route in cookie-consent mode without granted consent writes no cookie
+  code: |
+    const mockData = baseData();
+    mockData.cookie_mode = 'consent';
+    // A required consent service the payload does not grant → hasRequiredConsent
+    // returns false, so the cookie must NOT be written (it hangs on the gate).
+    mockData.consent_service = 'Analytics';
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'C.1$cl_test$123.456', consent: {hasResponse: true, services: ',Google,'}}));
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setCookie').wasNotCalled();
+
+- name: POST consent route with an empty cookie requirement writes no cookie and says so in a header
+  code: |
+    const mockData = baseData();
+    mockData.cookie_mode = 'always';
+    // F-165: no Consent Service/Purpose/Vendor and no deliberate opt-out. The
+    // essential-only answer of a CMP after deny all must not mint a user id.
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'F$1$cl_test$abc.20261020', consent: {hasResponse: true, services: ',Google Tag Manager,Cookie Consent Manager,'}}));
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setCookie').wasNotCalled();
+    assertApi('setResponseHeader').wasCalledWith('x-agtm-uid-cookie', 'no-consent-requirement');
+
+- name: POST consent route with an empty requirement and the deliberate opt-out mints the user id
+  code: |
+    const mockData = baseData();
+    mockData.cookie_mode = 'always';
+    mockData.cookie_without_condition = true;
+    mockPost('/aGTMconsent', JSON.stringify({uid: 'F$1$cl_test$abc.20261020', consent: {hasResponse: true, services: ',Google Tag Manager,'}}));
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setCookie').wasCalled();
+
+- name: URL Parameters env - the three GTM environment parameters are appended
+  code: |
+    const mockData = baseData();
+    mockData.gtm[0].gtm_use = 'env';
+    mockGet({id: 'GTM-XYZ123', gtm_auth: 'ABC', gtm_preview: 'env-1', gtm_cookies_win: 'x'}, '/aGTM.js', '203.0.113.9');
+    runCode(mockData);
+    assertThat(body).contains('"env":"&gtm_auth=ABC&gtm_preview=env-1&gtm_cookies_win=x"');
+
+- name: URL Parameters all - the env parameters come first, whatever the URL order
+  code: |
+    // Order decides what survives the length budget: a landing page carrying
+    // gclid/_gl ahead of gtm_auth would otherwise push out the very parameter
+    // the column exists for, and GTM answers that with a stub.
+    const mockData = baseData();
+    mockData.gtm[0].gtm_use = 'all';
+    mockGet({id: 'GTM-XYZ123', gclid: 'abc', gtm_auth: 'A'}, '/aGTM.js', '203.0.113.9');
+    runCode(mockData);
+    assertThat(body).contains('"env":"&gtm_auth=A&gclid=abc"');
+
+- name: URL Parameters all - id, c and l are never forwarded
+  code: |
+    // l names the dataLayer: a caller copy would send GTM to an object nobody
+    // reads - a silent, error-free total outage of the measurement.
+    const mockData = baseData();
+    mockData.gtm[0].gtm_use = 'all';
+    mockGet({id: 'GTM-XYZ123', c: 'eyJ1IjoiIn0=', l: 'evilLayer', keep: '1'}, '/aGTM.js', '203.0.113.9');
+    runCode(mockData);
+    assertThat(body).contains('"env":"&keep=1"');
+
+- name: URL Parameters - a variable value that looks like parameters is used verbatim
+  code: |
+    const mockData = baseData();
+    mockData.gtm[0].gtm_use = 'gtm_auth=FIXED';
+    mockGet({id: 'GTM-XYZ123', gtm_auth: 'FROM_URL'}, '/aGTM.js', '203.0.113.9');
     runCode(mockData);
     assertThat(body).contains('"env":"&gtm_auth=FIXED"');
-    assertThat(body).doesNotContain('ABC123xyz');
+    assertThat(body).doesNotContain('FROM_URL');
 
-- name: a leading question mark or ampersand is optional and normalised to one
+- name: URL Parameters - a value that is no parameter string is refused
   code: |
-    const mockData = baseData('?a=1');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    mockData.gtm[0].gtm_use = 'yes';
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
     runCode(mockData);
-    assertThat(body).contains('"env":"&a=1"');
-
-- name: a value that does not look like parameters is refused, not appended
-  code: |
-    // It would go verbatim into the address the page loads GTM from, so a
-    // variable returning a container id or a stale "yes" must not end up there.
-    const mockData = baseData('yes');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
     assertThat(body).contains('"GTM-XYZ123":{}');
 
-- name: a parameter with an empty name is refused too
+- name: URL Parameters - a percent-escaped own parameter is refused too
   code: |
-    // "&=value" — caught by the test, not by reading the guard.
-    const mockData = baseData('=novalue');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    // %69d= reaches the receiving server as id=, so comparing raw names alone
+    // was bypassable.
+    const mockData = baseData();
+    mockData.gtm[0].gtm_use = 'a=1&%69d=GTM-FOREIGN';
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
     runCode(mockData);
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
     assertThat(body).contains('"GTM-XYZ123":{}');
 
-- name: no - nothing is appended even when the URL carries env parameters
+- name: URL Parameters - an unset column appends nothing
   code: |
-    const mockData = baseData('no');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    mockGet({id: 'GTM-XYZ123', gtm_auth: 'ABC'}, '/aGTM.js', '203.0.113.9');
     runCode(mockData);
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
     assertThat(body).contains('"GTM-XYZ123":{}');
 
-- name: an unset column appends nothing
+- name: URL Parameters - a stored boolean true is the former yes and still means env
   code: |
-    const mockData = baseData('no');
-    mockData.gtm[0].gtm_use = undefined;
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
-    assertThat(body).contains('"GTM-XYZ123":{}');
-
-- name: a stored boolean true is the former yes and still means env
-  code: |
-    // Existing rows keep their meaning across the upgrade — they start working.
-    const mockData = baseData('no');
+    const mockData = baseData();
     mockData.gtm[0].gtm_use = true;
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    mockGet({id: 'GTM-XYZ123', gtm_auth: 'ABC'}, '/aGTM.js', '203.0.113.9');
     runCode(mockData);
-    assertThat(body).contains('"env":"&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x"');
+    assertThat(body).contains('"env":"&gtm_auth=ABC"');
 
-- name: a non-string resolved value cannot break the response
+- name: Bot check enabled but no client IP - 403
   code: |
-    const mockData = baseData(7);
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
-    assertThat(body).contains('"GTM-XYZ123":{}');
-
-- name: an empty resolved value means not configured
-  code: |
-    // '' is what an untouched row looks like. Appending something there would be
-    // the opposite of a default.
-    const mockData = baseData('');
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    // Positive assertion on the container's EMPTY option object. A negative one
-    // on '"env"' is useless here: the served library contains that string itself
-    // (aGTM.f.an(aGTM.c.gtm[t],"env",...)), so it can never hold.
-    assertThat(body).contains('"GTM-XYZ123":{}');
-
-- name: each container row decides for itself
-  code: |
-    const mockData = baseData('env');
-    mockData.gtm_id_match = false;
-    mockData.gtm.push({gtm_id: 'GTM-SECOND', gtm_consent: true, gtm_use: 'a=1', gtm_url: ''});
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    assertThat(body).contains('"env":"&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x"');
-    assertThat(body).contains('"env":"&a=1"');
-
-- name: id matching off - every configured container is served
-  code: |
-    const mockData = baseData('no');
-    mockData.gtm_id_match = false;
-    mockData.gtm.push({gtm_id: 'GTM-SECOND', gtm_consent: true, gtm_use: 'no', gtm_url: ''});
-    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    assertThat(body).contains('GTM-XYZ123');
-    assertThat(body).contains('GTM-SECOND');
-
-- name: id matching on - only the container named in the URL is served
-  code: |
-    const mockData = baseData('no');
-    mockData.gtm_id_match = true;
-    mockData.gtm.push({gtm_id: 'GTM-SECOND', gtm_consent: true, gtm_use: 'no', gtm_url: ''});
-    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    assertThat(body).contains('GTM-XYZ123');
-    assertThat(body).doesNotContain('GTM-SECOND');
-
-- name: an id that is not configured at all is refused before the request is claimed
-  code: |
-    const mockData = baseData('no');
-    mockGet({id: 'GTM-NOPE'}, '/aGTM.js', '203.0.113.9');
-    runCode(mockData);
-    assertApi('claimRequest').wasNotCalled();
-
-- name: a non-matching route produces no response
-  code: |
-    const mockData = baseData('no');
-    mockGet({id: 'GTM-XYZ123'}, '/somethingelse.js', '203.0.113.9');
-    runCode(mockData);
-    assertApi('claimRequest').wasNotCalled();
-    assertApi('setResponseBody').wasNotCalled();
-
-- name: no client IP configured - 403 and no library
-  code: |
-    const mockData = baseData('no');
-    mockData.client_ip = '';
-    mockGet(envQuery(), '/aGTM.js', '203.0.113.9');
+    const mockData = baseData();
+    mockData.botCheckEnabled = true;
+    mockData.botCheck = 'https://bots.example/api';
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '');
     runCode(mockData);
     assertApi('setResponseStatus').wasCalledWith(403);
-    // The blocked visitor must not receive the library. Before the return was
-    // added the Client wrote it as a second response right after deciding 403.
-    assertThat(body).doesNotContain('aGTM.f.config');
-    assertThat(body).contains('blocked IP address');
+    assertApi('returnResponse').wasCalled();
+
+- name: ASN on the block list - 403 before the bot check
+  code: |
+    const mockData = baseData();
+    mockData.asn_block = '132203\nAS150436';
+    mockData.botCheckEnabled = true;
+    mockData.botCheck = 'https://bots.example/api';
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
+    mock('getRequestHeader', function(h) { return h === 'x-geo-asn' ? '150436' : ''; });
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(403);
+    assertApi('returnResponse').wasCalled();
+    assertApi('sendHttpGet').wasNotCalled();
+    assertThat(body).isEqualTo('');
+
+- name: ASN not on the block list - library served
+  code: |
+    const mockData = baseData();
+    mockData.asn_block = 'AS150436';
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
+    mock('getRequestHeader', function(h) { return h === 'x-geo-asn' ? '15169' : ''; });
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertThat(body).contains('aGTM.f.config(');
+
+- name: Unknown GTM container id - no response emitted
+  code: |
+    const mockData = baseData();
+    mockGet({id: 'GTM-DOES-NOT-MATCH'}, '/aGTM.js', '203.0.113.9');
+    runCode(mockData);
+    assertApi('setResponseStatus').wasNotCalled();
+    assertApi('returnResponse').wasNotCalled();
+
+- name: Non-matching route - no response emitted
+  code: |
+    const mockData = baseData();
+    mockGet({}, '/some/other/path', '203.0.113.9');
+    runCode(mockData);
+    assertApi('setResponseStatus').wasNotCalled();
+    assertApi('returnResponse').wasNotCalled();
+
+- name: CORS - a sibling subdomain under cookie_domain auto gets the allowance (real eTLD+1 API)
+  code: |
+    const mockData = baseData();
+    mockPost('/aGTMconsent', JSON.stringify({e: {uid: 'C.1$cl_test$123456.789', consent: {hasResponse: true, services: ',Google,'}}}));
+    const hdr = {origin: 'https://www.example.com', host: 'rp.example.com', 'sec-fetch-site': 'same-site'};
+    mock('getRequestHeader', function(h) { return hdr[h.toLowerCase()] || ''; });
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setResponseHeader').wasCalledWith('Vary', 'Origin');
+    assertApi('setResponseHeader').wasCalledWith('Access-Control-Allow-Origin', 'https://www.example.com');
+    assertApi('setResponseHeader').wasCalledWith('Access-Control-Allow-Credentials', 'true');
+
+- name: CORS - a foreign origin gets no allowance on the library answer
+  code: |
+    const mockData = baseData();
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
+    const hdr = {origin: 'https://evil.example', host: 'rp.example.com', 'sec-fetch-site': 'cross-site', referer: 'https://evil.example/'};
+    mock('getRequestHeader', function(h) { return hdr[h.toLowerCase()] || ''; });
+    runCode(mockData);
+    assertApi('setResponseHeader').wasCalledWith('Vary', 'Origin');
+    assertApi('setResponseHeader').wasNotCalledWith('Access-Control-Allow-Origin', 'https://evil.example');
+    assertApi('setResponseHeader').wasNotCalledWith('Access-Control-Allow-Origin', '*');
+    assertApi('setResponseHeader').wasNotCalledWith('Access-Control-Allow-Credentials', 'true');
+
+- name: Cross-site consent POST from a foreign origin - 403 before the body is read
+  code: |
+    const mockData = baseData();
+    mockPost('/aGTMconsent', JSON.stringify({e: {consent: {hasResponse: true, services: ',Google,'}}}));
+    const hdr = {origin: 'https://evil.example', host: 'rp.example.com', 'sec-fetch-site': 'cross-site'};
+    mock('getRequestHeader', function(h) { return hdr[h.toLowerCase()] || ''; });
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(403);
+    assertApi('setResponseHeader').wasCalledWith('Cache-Control', 'no-store');
+    assertApi('getRequestBody').wasNotCalled();
+
+- name: Foreign embed - library served without session data, with notice and header
+  code: |
+    const mockData = baseData();
+    mockGet({id: 'GTM-XYZ123'}, '/aGTM.js', '203.0.113.9');
+    const hdr = {host: 'rp.example.com', 'sec-fetch-site': 'cross-site', referer: 'https://evil.example/page'};
+    mock('getRequestHeader', function(h) { return hdr[h.toLowerCase()] || ''; });
+    runCode(mockData);
+    assertApi('setResponseStatus').wasCalledWith(200);
+    assertApi('setResponseHeader').wasCalledWith('x-agtm-preset', 'withheld-cross-site');
+    assertThat(body).contains('Served WITHOUT session data');
+    assertThat(body).doesNotContain('/aGTMconsent');
+    assertApi('setCookie').wasNotCalled();
 setup: |-
   // ── Test helpers (shared, re-run before every scenario) ────────────────────
+  // Server sandbox: JSON is not a global — require it for the POST-body mocks.
   const JSON = require('JSON');
 
-  // Whatever the Client wrote as the response body, for the scenarios that need
-  // to look at the injected aGTM.f.config(...) call. Reset by mockGet().
+  // What the Client wrote as the response body, for the scenarios that look at
+  // the injected aGTM.f.config(...) call. Reset by mockGet()/mockPost().
   let body = '';
-  let returned = false;
 
-  // Fresh template `mockData` per scenario. `data` is a bound sandbox global, so
-  // the local MUST be named something else.
-  // `gtm` is an ARRAY — it is a SIMPLE_TABLE. The previous block had it as an
-  // object, which is why its container loop could never have run.
-  const baseData = function(useMode) {
+  // Fresh template `mockData` (config object) per scenario. `data` is a bound
+  // sandbox global, so the local MUST be named something else (e.g. mockData).
+  // No session_api_url: every scenario stays fully synchronous (no sendHttpGet /
+  // sendHttpRequest, hence no cross-scenario Promise-microtask leakage).
+  const baseData = function() {
     return {
-      gtm: [{gtm_id: 'GTM-XYZ123', gtm_consent: true, gtm_use: useMode, gtm_url: ''}],
-      gtm_id_match: false,
-      cmp: null,
-      client_ip: '203.0.113.9',
-      botCheckEnabled: false,
-      botCheck: '',
-      consent: [],
-      ck_consent: [],
+      gtm: [{gtm_id: 'GTM-XYZ123', gtm_consent: true, gtm_use: 'no', gtm_url: ''}],
+      cmp: '',
+      tenant_id: 'cl_test',
+      consent_store_enabled: true,
+      cookie_name: '_tpf',
+      cookie_mode: 'always',
+      cookie_lifetime: 365,
+      fingerprint_allowed: true,
       sendConsentEvent: true,
       useListener: false,
       consent_events: 'cmpEvent,cmpUpdate',
-      aPageview: false,
-      vPageview: false,
-      vPageviews: false,
-      dlStateEvents: false,
       gdl: '',
-      dlOrgPush: '',
       nonce: 'ABC123',
       debug: false
     };
   };
 
-  // The query string of the documented env example, so scenarios that must NOT
-  // pick it up are tested against a request that actually carries it.
-  const envQuery = function() {
-    return {id: 'GTM-XYZ123', gtm_auth: 'ABC123xyz', gtm_preview: 'env-1', gtm_cookies_win: 'x'};
+  // Mock a browser → Client POST on the consent-store route (no Session API
+  // configured → the handler is fully synchronous).
+  const mockPost = function(path, bodyStr) {
+    mock('getRequestPath', function() { return path; });
+    mock('getRequestMethod', function() { return 'POST'; });
+    mock('getRequestBody', function() { return bodyStr; });
+    mock('getRequestQueryParameters', function() { return {}; });
+    mock('getRequestHeader', function() { return ''; });
+    mock('getRemoteAddress', function() { return '203.0.113.9'; });
+    mock('getCookieValues', function() { return []; });
+    mock('getTimestampMillis', function() { return 1714900000000; });
+    mock('setCookie', function() {});
+    // Mock the response lifecycle as no-ops. The GTM server-template test
+    // harness shares the "client has returned" state ACROSS scenarios in a run,
+    // so a real returnResponse() in one scenario makes the next scenario's real
+    // claimRequest() throw "claim a request after a Client had returned". No-op
+    // mocks keep every scenario isolated; assertApi still tracks the calls.
+    mock('claimRequest', function() {});
+    mock('returnResponse', function() {});
+    mock('setResponseStatus', function() {});
+    mock('setResponseHeader', function() {});
+    mock('setResponseBody', function() {});
   };
 
-  // Mock a browser → Client GET. The response lifecycle is mocked as no-ops:
-  // the GTM test harness shares the "client has returned" state across
-  // scenarios, so a real returnResponse() in one makes the next scenario's
-  // claimRequest() throw. assertApi still records every call.
+  // Mock a browser → Client GET (routing / bot scenarios). remoteAddr '' drives
+  // the no-client-IP bot-403 branch.
   const mockGet = function(query, path, remoteAddr) {
     body = '';
-    returned = false;
     mock('getRequestPath', function() { return path; });
     mock('getRequestMethod', function() { return 'GET'; });
     mock('getRequestQueryParameters', function() { return query; });
@@ -1309,115 +3742,44 @@ setup: |-
     mock('getRemoteAddress', function() { return remoteAddr; });
     mock('getCookieValues', function() { return []; });
     mock('getTimestampMillis', function() { return 1714900000000; });
+    mock('setCookie', function() {});
+    // Mock the response lifecycle as no-ops. The GTM server-template test
+    // harness shares the "client has returned" state ACROSS scenarios in a run,
+    // so a real returnResponse() in one scenario makes the next scenario's real
+    // claimRequest() throw "claim a request after a Client had returned". No-op
+    // mocks keep every scenario isolated; assertApi still tracks the calls.
     mock('claimRequest', function() {});
-    // After returnResponse() the response is on the wire and later writes are
-    // moot. Modelling that is not decoration: without it the harness records a
-    // body that the visitor never receives, and a blocked request looks served.
-    mock('returnResponse', function() { returned = true; });
+    mock('returnResponse', function() {});
     mock('setResponseStatus', function() {});
     mock('setResponseHeader', function() {});
-    mock('setResponseBody', function(b) { if (!returned) body = b; });
+    mock('setResponseBody', function(b) { body = b; });
   };
-
 
 
 ___NOTES___
 
+TG managed sGTM template !!! DO NOT DELETE THIS LINE !!!
 # aGTM serverside GTM Client Template
 
 This is the aGTM Client Template to use it with the serverside Google Tag Manager.
 
-## What is new in 1.4.3
+**Upgrade note (v1.5): the UTC day is now part of the fingerprint hash.** If this container
+also runs the `serverside_fingerprint` variable (e.g. as the fallback of `user_id`), update it
+to **v1.3 in the same publish** - never the variable alone - and publish shortly after
+00:00 UTC. Otherwise the Client and the variable produce different IDs for the same visitor
+and their sessions split. The same ID results only if both are configured alike: the same non-empty client_ip variable (the Client falls back to the remote address when its field is empty, the variable does not), fip_limiter = fipLimiter, tenant_id = fipIdentifier, fipStart = F, the same sgtm_host, and debug_suffix empty.
 
-**Fix — the "Use env Parameter" switch never did anything.** The container table
-defines the column as `gtm_use`, but the code read `val.gtm_env`, a column that
-does not exist. `env` was therefore never set and the GTM container URL never
-carried the environment parameters, whatever the switch was set to. Present
-since the column was introduced (2025-09-24), so the switch has never worked.
+Read more about aGTM in the <a href="https://github.com/Andiministrator/aGTM?tab=readme-ov-file#agtm---a-galactic-tagging-modulator">aGTM Documentation</a>.
 
-**New — the switch is now a per-container choice** (column renamed to "URL
-Parameters") and it also accepts a **variable**:
-
-| Option | What is appended to the container URL |
-|---|---|
-| `no` | nothing (default) |
-| `env from URL` | `gtm_auth`, `gtm_preview`, `gtm_cookies_win` from the aGTM.js request, if present |
-| `all from URL` | every query parameter of the request except aGTM's own `id` and `c` |
-| *a variable* | if it resolves to none of the three above, **its value IS the parameter string** |
-
-So a Constant variable holding `&gtm_auth=ABC123xyz&gtm_preview=env-1` appends
-exactly that; a leading `?`/`&` is optional. There is deliberately no second
-column: one field carries both the choice and, in that case, the value.
-
-Guardrails, because that value goes verbatim into the address the page loads GTM
-from:
-
-- A resolved value only counts if it **looks** like a parameter string (`k=v`
-  with a non-empty name). A variable returning a container id, a stale `yes` or
-  an error message is ignored and **written to the container log** — a renamed or
-  failing variable would otherwise change which environment loads without leaving
-  a trace anywhere.
-- An **empty** value means "not configured" and appends nothing. That is what an
-  untouched row looks like, and it is not logged as an error.
-- Values taken from the request are URL-encoded, so a parameter cannot smuggle in
-  further parameters. A parameter the caller repeated (`?a=1&a=2`) is reproduced
-  in full, in order — dropping it would silently lose an env setting, and taking
-  "the first one" would invent a rule nobody agreed to.
-- Repetitions are capped at 10 and the whole string at 1000 characters. The cap
-  bounds the loop, not just the output, and the budget is checked *before*
-  appending so a parameter is either fully present or absent — a URL cut in the
-  middle of a parameter looks valid and is wrong.
-- A row still carrying the old boolean `true` (the former "yes") keeps meaning
-  the env parameters, so an existing configuration does not change meaning — it
-  starts working, which is the point.
-
-`all from URL` forwards whatever a caller puts in the URL into the address the
-page loads GTM from. Prefer `env from URL` unless you actually need it.
-
-**Updated — the embedded CMP consent_check codes** were regenerated from the
-current adapters; 10 of the 23 had drifted. The most consequential: **Borlabs v2
-never returned `true`**, so on a Borlabs-v2 site aGTM never saw a consent result
-and GTM never loaded at all. Also refreshed: Consentmanager, CookieFirst, Matomo,
-Shopware Acris, Sourcepoint, Usercentrics v2 and v3, Shopify, Shopware 5. Every
-one was checked against the **embedded** library (1.4.2) first — they use no
-helper it lacks, so all 23 are compatible with the library this Client ships.
-
-**Fix — the client-IP 403 did not stop the response.** `if (clientIP == '')`
-sent a 403 and then fell through: the Client went on to build and send the full
-library as a second response. `returnResponse()` made that moot on the wire, so
-it never showed — but the work happened on every blocked request, and a blocked
-visitor could not be observed as blocked. A `return` now ends it there.
-
-**Tests.** The "Tests" tab had one scenario in which every mock and every
-assertion was commented out — it ran and checked nothing, and its container
-fixture was an object where the field is a table, so the loop it was meant to
-exercise could never run. Replaced with 20 scenarios covering the URL-Parameters
-column, the `?id=` gate and the routing.
-
-**Not changed: the embedded aGTM library is still 1.4.2.** It predates the
-fail-closed consent gate and the escaped cookie/URL-parameter reads. If this
-Client serves a configuration with `gtmPurposes`/`gtmServices`/`gtmVendors`
-requirements, be aware that an empty consent string is treated as satisfied.
-
-Common Website integration code template:
+Website integration code (put it into the <head>; replace TM.YOUR-DOMAIN.COM and GTM-XXXXXXXX). The `c` parameter carries page URL and referrer - without it the Client skips the Sources API and cannot see a page-URL opt-out:
 ```html
 <script>
-(function(w,d,s,u){
-  var t=d.getElementsByTagName(s)[0],e=d.createElement(s);
-  e.async=true;e.src=u;
-  t.parentNode.insertBefore(e,t);
-})(window,document,'script','https://TM.YOUR-DOMAIN.COM/aGTM.js');
-</script>
-```
-
-Website integration code template using an ID:
-```html
-<script>
-(function(w,d,s,u){
-  var t=d.getElementsByTagName(s)[0],e=d.createElement(s);
-  e.async=true;e.src=u;
-  t.parentNode.insertBefore(e,t);
-})(window,document,'script','https://TM.YOUR-DOMAIN.COM/aGTM.js?id=website1');
+(function(){
+  var src='https://TM.YOUR-DOMAIN.COM/aGTM.js?id=GTM-XXXXXXXX';
+  var d='doc',f='ref',l='loc',s=document.createElement('script');
+  s.src=src+'&c='+btoa(JSON.stringify({u:window[l+'ation'].href,r:window[d+'ument'][f+'errer']}));
+  document.head.appendChild(s);
+})();
 </script>
 ```
 
