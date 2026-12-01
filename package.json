@@ -1,6 +1,6 @@
 {
   "name": "agtm",
-  "version": "1.5.0",
+  "version": "1.6.0-pre",
   "description": "a Galactic Tagging Modulator - consent-aware Google Tag Manager loader",
   "scripts": {
     "build": "bash build.sh",
