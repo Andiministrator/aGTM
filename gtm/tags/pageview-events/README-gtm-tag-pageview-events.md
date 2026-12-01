@@ -1,7 +1,7 @@
 # aGTM (v)Pageview and Page State Events
 
 **Template Filename**: `aGTM tag - Pageview Events.tpl`
-**Version**: 1.1
+**Version**: 1.2
 **Last Update**: 13.07.2026
 **Author**: Andi Petzoldt
 **Description**: This template allows you to send customizable Pageview events or use it as an event listener for `DOMready` and `PAGEready` states. It includes options to collect additional information, such as browser details, device data, bot detection, and more.

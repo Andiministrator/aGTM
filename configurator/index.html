@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <!--
   aGTM Konfigurator
-  Version: 2.2.1
-  Datum: 2026-10-22
+  Version: 2.2.2
+  Datum: 2026-12-01
   Autor: Marco Brenn (InBiz Online Marketing GmbH & Co. KG)
   v2.2.0: aGTM-v1.5-Optionen ergänzt (aGTM-Projekt, Andi Petzoldt)
   v2.2.1: jsErrors (aGTM-Projekt)
+  v2.2.2: gtmJS/idParam im Code, Eventnamen, Callback-Texte (aGTM-Projekt)
 
   Modulare Single-File Anwendung für aGTM Konfiguration.
 -->
@@ -216,7 +217,7 @@
             <h1 class="text-lg font-bold" style="color:#f1f5f9; font-family:Inter,sans-serif;">
               aGTM <span style="color:#E30613;">Konfigurator</span>
             </h1>
-            <p class="text-xs" style="color:#64748b;">v2.2.1 · by InBiz</p>
+            <p class="text-xs" style="color:#64748b;">v2.2.2 · by InBiz</p>
           </div>
         </div>
 
@@ -994,8 +995,8 @@
                   <div class="flex-1">
                     <span class="font-medium ">dlStateEvents</span>
                     <p class="text-sm  mt-0.5">
-                      <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">DOMloaded</code> und
-                      <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">PAGEready</code> Events feuern
+                      <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">aDOMready</code> und
+                      <code class="px-1 py-0.5 bg-slate-100  rounded text-xs">aPAGEready</code> Events feuern
                     </p>
                   </div>
                 </label>
@@ -1382,7 +1383,7 @@
               <div>
                 <h3 class="font-medium ">consent_callback</h3>
                 <p class="text-xs" style="color:#64748b;">
-                  Wird ausgeführt wenn Consent geprüft oder aktualisiert wird.
+                  Bei 'init' immer, bei 'update' nur, wenn sich die Einwilligung geändert hat.
                 </p>
               </div>
               <label class="flex items-center gap-2 cursor-pointer">
@@ -1423,7 +1424,7 @@ console.log('Consent callback:', action);"></textarea>
             </div>
             <div class="mb-3 p-3 bg-slate-50 /50 rounded-lg">
               <p class="text-xs ">
-                <strong>Parameter:</strong> <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-600 rounded">containerId</code> (z.B. 'GTM-ABC123')
+                <strong>Kein Parameter.</strong> Wird aufgerufen, wenn aGTM nach der Consent-Prüfung die Container einbaut. Ob GTM geladen wurde, steht in <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-600 rounded">aGTM.d.init</code>, die Container in <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-600 rounded">aGTM.c.gtm</code>.
               </p>
             </div>
             <div class="border border-slate-700 rounded-lg overflow-hidden">
@@ -1433,8 +1434,8 @@ console.log('Consent callback:', action);"></textarea>
               <textarea id="cb_inject_callback_code"
                         class="callback-code w-full h-48 p-4 bg-white dark:bg-slate-900  font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary-500"
                         data-callback="inject_callback"
-                        placeholder="// containerId = GTM Container ID
-console.log('GTM injected:', containerId);"></textarea>
+                        placeholder="// Kein Parameter – GTM geladen? aGTM.d.init
+console.log('aGTM inject, GTM loaded:', aGTM.d.init);"></textarea>
             </div>
           </div>
 
@@ -1485,7 +1486,7 @@ console.log('Event fired:', eventData);"></textarea>
             </div>
             <div class="mb-3 p-3 bg-slate-50 /50 rounded-lg">
               <p class="text-xs ">
-                <strong>Kein Parameter.</strong> Wird aufgerufen wenn Opt-out Cookie gesetzt wird.
+                <strong>Kein Parameter.</strong> Wird auf jeder Seite aufgerufen, auf der ein Opt-out gilt (Cookie oder <code>?aGTMoptout=1</code>) – nicht nur beim ersten Setzen.
               </p>
             </div>
             <div class="border border-slate-700 rounded-lg overflow-hidden">
@@ -3978,7 +3979,7 @@ aGTM.f.consent_check = function(action) {
                   <!-- gtmJS -->
                   <div>
                     <label class="block text-sm mb-1" style="color:#cbd5e1;">gtmJS</label>
-                    <input type="text" name="gtmJS" value="${data?.gtmJS || ''}" placeholder="gtm.js" class="w-full px-3 py-1.5 text-sm rounded" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
+                    <input type="text" name="gtmJS" value="${data?.gtmJS || ''}" placeholder="Base64-kodierter GTM-Code (sonst leer lassen)" class="w-full px-3 py-1.5 text-sm rounded" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
                   </div>
 
                   <!-- env -->
@@ -3990,7 +3991,7 @@ aGTM.f.consent_check = function(action) {
                   <!-- idParam -->
                   <div>
                     <label class="block text-sm mb-1" style="color:#cbd5e1;">idParam</label>
-                    <input type="text" name="idParam" value="${data?.idParam || ''}" placeholder="id" class="w-full px-3 py-1.5 text-sm rounded" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
+                    <input type="text" name="idParam" value="${data?.idParam || ''}" placeholder="id (Standard, sonst leer lassen)" class="w-full px-3 py-1.5 text-sm rounded" style="background:#1a1a1a;border:1px solid #334155;color:#e2e8f0;">
                   </div>
 
                 </div>
@@ -5702,13 +5703,13 @@ aGTM.f.consent_check = function(action) {
         descriptions: {
           consent_callback: {
             name: 'consent_callback',
-            desc: 'Wird ausgeführt wenn Consent geprüft oder aktualisiert wird.',
+            desc: 'Wird bei \'init\' immer ausgeführt, bei \'update\' nur, wenn sich die Einwilligung geändert hat.',
             param: 'action (\'init\' oder \'update\')'
           },
           inject_callback: {
             name: 'inject_callback',
-            desc: 'Wird ausgeführt wenn ein GTM-Container injiziert wird.',
-            param: 'containerId (z.B. \'GTM-ABC123\')'
+            desc: 'Wird ausgeführt, wenn aGTM nach der Consent-Prüfung die Container einbaut.',
+            param: 'kein Parameter (GTM geladen: aGTM.d.init)'
           },
           fire_callback: {
             name: 'fire_callback',
@@ -6236,6 +6237,8 @@ aGTM.f.consent_check = function(action) {
             const gtmEntries = containers.map(c => {
               const opts = [];
               if (c.gtmURL) opts.push(`gtmURL: ${q(c.gtmURL)}`);
+              if (c.gtmJS) opts.push(`gtmJS: ${q(c.gtmJS)}`);
+              if (c.idParam) opts.push(`idParam: ${q(c.idParam)}`);
               if (c.env) opts.push(`env: ${q(c.env)}`);
               if (c.noConsent) opts.push('noConsent: true');
               return `${q(c.id)}: {${opts.join(', ')}}`;
@@ -6444,7 +6447,7 @@ aGTM.f.consent_check = function(action) {
         getCallbackParam(name) {
           const params = {
             consent_callback: 'action',
-            inject_callback: 'containerId',
+            inject_callback: '',
             fire_callback: 'eventData',
             optout_callback: ''
           };

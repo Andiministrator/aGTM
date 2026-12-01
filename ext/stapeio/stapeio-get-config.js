@@ -8,7 +8,7 @@
  * @lastupdate 08.11.2024 by Andi Petzoldt <andi@petzoldt.net>
  * @repository https://github.com/Andiministrator/aGTM/
  * @author Andi Petzoldt <andi@petzoldt.net>
- * @documentation see README-aGTM-StapeIO.md or https://github.com/Andiministrator/aGTM/ext/stapeio/README-aGTM-StapeIO.md
+ * @documentation see README-extension-stapeio.md or https://github.com/Andiministrator/aGTM/blob/main/ext/stapeio/README-extension-stapeio.md
  *
  * @param {Object} cfg - Configuration object containing the following properties:
  * @param {string} cfg.cid - GTM Container ID without the "GTM-" prefix.

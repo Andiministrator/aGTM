@@ -1,5 +1,12 @@
 # aGTM Configurator – Changelog
 
+## [2.2.2] - 2026-12-01
+
+#### Fixed (checked against aGTM v1.5)
+- **`gtmJS` and `idParam` were collected but never written** into the generated `gtm` entry. They are now emitted. The `gtmJS` placeholder says what the library expects: Base64-encoded GTM code (it is loaded inline instead of `gtm.js`).
+- **`dlStateEvents`** – the help named `DOMloaded`/`PAGEready`; the library fires `aDOMready`/`aPAGEready`.
+- **Callbacks** – `inject_callback` is called without a parameter (the generated stub no longer takes `containerId`); `optout_callback` runs on every page while an opt-out holds, not only when the cookie is first set; `consent_callback` runs on `'init'` always and on `'update'` only when the consent changed.
+
 ## [2.2.1] - 2026-10-22
 
 #### Added (step "Features")

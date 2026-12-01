@@ -1,5 +1,5 @@
-homepage: "https://github.com/Andiministrator/aGTM/sgtmClient"
-documentation: "https://github.com/Andiministrator/aGTM/sgtmClient/blob/main/README.md"
+homepage: "https://github.com/Andiministrator/aGTM/tree/main/sgtmClient"
+documentation: "https://github.com/Andiministrator/aGTM/blob/main/sgtmClient/README.md"
 versions:
   # Latest version
   - sha:

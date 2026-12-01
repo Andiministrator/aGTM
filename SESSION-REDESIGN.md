@@ -1,6 +1,6 @@
 # Session Feature Redesign (v1.5)
 
-> **Status:** Implemented in v1.5 (release pending — no v1.5 git tag yet). This document is the architectural reference for the v1.5 session/consent design.
+> **Status:** Implemented and released in v1.5 (tag `v1.5`, 01.12.2026). This document is the architectural reference for the v1.5 session/consent design.
 > **Owner:** Andi Petzoldt
 > **Created:** 2026-04-29
 
@@ -206,7 +206,7 @@ Then `consent_check('update')` repopulates whatever the CMP knows. Without this 
 
 ### Resolved
 - **Hash strategy:** blacklist-based stable string serialization (auto-includes new CMP fields like `consent_id`, `serviceIDs`); no full-JSON.stringify, no real hash function. Excludes `gtmConsent` and `blocked`.
-- **No migration code:** v1.5 is unreleased. Old session API names are gone, not deprecated.
+- **No migration code:** the old session API names only existed in v1.5 pre-release builds; they are gone, not deprecated.
 - **No config alias for `session_url`:** removed cleanly.
 - **Obfuscation salt:** `session_salt` is retained and reused for consent-store POSTs (`aGTM.f.enc` = Base64 + Caesar shift, not encryption).
 - **`session_status` repurposed** as a consent-sync lifecycle indicator (`""`, `"preset"`, `"preset_with_consent"`, `"synced"`, `"confirmed"`) — see §5. Adds real value (cache-hit measurability) instead of being deprecated.
