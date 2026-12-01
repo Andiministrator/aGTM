@@ -81,6 +81,11 @@ anything else applies.
 
 **GTM never loads (`aGTM.d.init` stays `false` / no gtm.js in DOM):**
 - `aGTM.d.consent.gtmConsent` is `false` → the gate is closed. Then:
+  - **No condition configured at all** (`gtmPurposes`, `gtmServices`, `gtmVendors`
+    all empty) → fail-closed since v1.5, GTM never loads (log entry
+    `m_consent_no_conditions`). Fix: set the condition in the field the CMP fills,
+    or `allowEmptyConsentConditions: true` if no gate is wanted on purpose (not
+    needed with `cmp: 'none'`).
   - No consent decision yet — the CMP hasn't resolved (check the CMP's own state /
     that its script is present before aGTM checks it; see the CMP Loader Pattern in
     `sgtmClient/README.md`).
@@ -91,12 +96,14 @@ anything else applies.
     `true`.
 - An opt-out cookie/param is set: `aGTM.d.optout === true`, aGTM cleared in `config()`. The
   cookie `aGTMoptout` lasts 13 months on the whole registrable domain; the way back is
-  `?aGTMoptout=0` (or `debug: true` for a developer's own test).
+  `?aGTMoptout=0`. (`debug: true` in the config also ignores the cookie — but for
+  **every** visitor of that page, so only on staging, never on production.)
 - `config()`/`init()` missing or in the wrong order (see `config-builder`).
 
 **Consent decision not picked up (user accepted, nothing changes):**
-- The CMP signals via a dataLayer event, but `consent_events` doesn't list that
-  exact event name → the update matcher never fires. Fix the name(s).
+- The CMP signals via an event, but `consent_events` doesn't list that exact
+  event name, or the event is pushed straight to the dataLayer instead of through
+  `aGTM.f.fire()` → the matcher never sees it. Fix the name(s) / the push path.
 - The CMP pushes updates **directly** to the dataLayer (bypassing
   `aGTM.f.fire()`), so `consent_events` can't catch it → needs the periodic poll
   (`consent_poll_ms > 0` **and** `consent_store_url` set), or a manual
@@ -106,7 +113,9 @@ anything else applies.
 
 **An event never reaches the dataLayer:**
 - It's sitting in `aGTM.d.f` (fired before consent, awaiting replay) and the replay
-  path isn't set up → check the queue vs. `window.dataLayer`.
+  path isn't set up — i.e. no DL-Repeat tag (`gtm/tags/dl-repeat/`) in the
+  container; aGTM itself only hands the queue over as `aGTM_ready.aGTM.hastyEvents`
+  → check the queue vs. `window.dataLayer`.
 - The event carries `_noDLPush: true` → intentionally not pushed (it's still in
   `aGTM.d.dl`/`aGTM.l`).
 - A custom dataLayer name (`gdl`) mismatch → you're inspecting the wrong array.
@@ -118,8 +127,8 @@ clearing the site's consent cookie is rarely the whole state. Also in play: the 
 their decision from there), aGTM's own user-id cookie (`_tpf` by default on the sGTM-Client
 since v1.5; `_TPU` was the default for part of the v1.5 development and is still read and
 retired by the Client, so either may show up in a browser
-path — if it survives, the Client returns the stored consent and GTM injects with no
-banner), and, for third-party-hosted CMPs (Consentmanager, Usercentrics, Cookiebot,
+path — if it survives, the Client returns the stored consent and GTM injects from the
+stored consent, whether or not the CMP banner shows), and, for third-party-hosted CMPs (Consentmanager, Usercentrics, Cookiebot,
 OneTrust, Sourcepoint), a second copy in **their** origin that the page cannot reach at
 all. So "consent is already there although I deleted the cookies" is this, not an aGTM
 bug — work through those in that order. Re-test in a **new incognito window**; the repo's
@@ -127,7 +136,8 @@ aGTM Inspector extension also clears foreign frame documents, as far as the CMP 
 frame open at that moment.
 
 **Other traps:**
-- Deprecated `vPageview` in use instead of `aPageview`.
+- Deprecated config flag `vPageview: true` (singular) in use instead of `aPageview`.
+  (`vPageviews`, plural, is current; its events are named `vPageview`.)
 - Custom `consent_check`/config code with ES6 (arrow/`let`/`const`/…) placed where
   ES5 is required.
 - Consent Mode wiring: the Consent-Mode signal (`aGTM.d.cm`) is written by the
@@ -139,7 +149,10 @@ frame open at that moment.
 Given just a pasted `aGTM.f.config({…})` / integration snippet, audit it against the
 failure modes above plus: `config()` precedes `init()` and `init()` is actually
 called; the `cmp` value is an exact slug from `cmp/README-cmp.md`; `consent_events`
-matches the CMP's real event name(s); no deprecated `vPageview`. Report each finding
+matches the CMP's real event name(s) and those events pass through `aGTM.f.fire()`;
+at least one condition set (or `allowEmptyConsentConditions`/`cmp: 'none'`), in the
+field the adapter fills — conditions are ANDed; no deprecated config flag
+`vPageview`. Report each finding
 with its concrete fix. Reference `README.md` for authoritative option semantics
 rather than asserting from memory.
 
