@@ -30,7 +30,8 @@ Three per-event flags control that gate:
 | `_noDLPush: true` | event is **not** pushed to the GTM dataLayer; still recorded in `aGTM.d.dl` + `aGTM.l`, POST transport still fires |
 | `_post: true \| {url,enc,salt,consent}` | additionally sends the event via POST (server-side transport); `_post_sent` marks it as sent |
 
-Events whose name starts with `aGTM` are never parked and never consent-gated —
+Events whose name starts with `aGTM` are never parked and never consent-gated (except in
+iframe mode before the parent handshake, where every event is parked) —
 they are aGTM's own control signals and must reach GTM before the consent decision.
 
 > **Parked events are not replayed by themselves.** Everything fired before the consent
@@ -64,8 +65,9 @@ they are aGTM's own control signals and must reach GTM before the consent decisi
 | `aGTM_repeat_fallback` | DL-Repeat gave up waiting for its gate event(s) — only if something was actually replayed | `aGTMrepeatCount`, `aGTMrepeatSource`, `aGTMrepeatMissing` (the gate event(s) that never arrived), `aGTMrepeatWaited` (ms) |
 | `aPageview` | pageview, if `aPageview: true` (or via the Pageview tag) | `aGTMts` |
 | `aDOMready` / `aPAGEready` | DOM ready / page fully loaded, if configured. When aGTM fires them itself they carry `aMSG` instead of a payload | `aGTMts`, `aMSG` |
-| `exception` | caught JS error or a dataLayer problem | `errmsg`, `errtype` (`"JS Error"` / `"DL Error"`); on `"JS Error"` also `errct` (error counter, max 5 pushed / 100 counted) + `browser` + `timestamp` (no `"JS Error"` events with `jsErrors: false`); on `"DL Error"` instead `obj_type`/`obj_value` or `fct_hook`/`fct_hook_src`/`fct_orig` (`fct_hook_src` = URL of the script that set the hook, no query string; `inline` / `blob` / `""` if not a script URL) |
-| `vPageview` | **deprecated** — legacy name of `aPageview`, incl. the SPA URL listener (`oldURL`, `newURL`, `newTitle`) | `aGTMts` |
+| `exception` | caught JS error, a dataLayer problem, or an object `fire()` cannot copy | `errmsg`, `errtype` (`"JS Error"` / `"DL Error"` / `"aGTM Fire Error (JSON.parse)"`, the latter with `" (Event: <name>)"` appended when the object has an event name, plus `timestamp` + `errct`); on `"JS Error"` also `errct` (error counter, max 5 pushed / 100 counted) + `browser` + `timestamp` (no `"JS Error"` events with `jsErrors: false`); on `"DL Error"` instead `obj_type`/`obj_value` or `fct_hook`/`fct_hook_src`/`fct_orig` (`fct_hook_src` = URL of the script that set the hook, no query string; `inline` / `blob` / `""` if not a script URL) |
+| `vPageview` (one-time) | **deprecated** — the one-time pageview under its legacy name (option `vPageview`), same timing as `aPageview` | `aGTMts` |
+| `vPageview` (SPA) | URL change without reload, if `vPageviews: true` (Client: *Send Virtual Pageviews*) or the Pageview tag's *Use Virtual Pageviews* option. Goes through `fire()`, so it waits for consent. Same name as the deprecated one-time event; no replacement name exists yet | `oldURL`, `newURL`, `newTitle`, `aGTMts`, `aGTMparams` |
 
 **Replayed events** (DL-Repeat / late enrichment) carry `aGTMrepeated: true`.
 Point conversion tags at that marker and exclude the original pass.
@@ -96,7 +98,11 @@ Attributes: `text` (link text, max. 512 chars), `href`, `host` (target host),
 plus `file_name` + `file_extension` for `file_download`.
 
 `type` is always set and says what was recognised: `email`, `phone`, `download`,
-`link`, `link_<event>` or `<tagName>_click`.
+`link`, `link_<event>`, `<tagName>_click`, or plain `click` when there is no tag name.
+
+With the option **fire_double_events** (off by default), an outbound click that is also a
+contact or download event fires a second event under the outbound event name (only if an own
+outbound event name is set) — same attributes.
 
 > **Name collision:** with its contact option enabled the Copy tag produces the *same*
 > event names `contact_email` / `contact_phone`. If both tags run with the option on,
@@ -127,8 +133,11 @@ plus `file_name` + `file_extension` for `file_download`.
 
 Attributes: `scrolldepth` and `scroll_depth` — both the reached step as a **number**
 (e.g. `25`; they are duplicates of each other), `viewport_relation` (page height ÷
-viewport height). `event_label` (`">25%"` / `"User has scrolled"`) is always set here,
+viewport height, rounded to an integer). `event_label` (`">25%"` / `"User has scrolled"`) is always set here,
 regardless of the "UA event" option.
+
+`scroll` and `scrolled` are only sent when the page is more than 1.5 × the viewport height
+(measured when the tag runs); otherwise only the optional event below.
 
 > With the option "send an event if the viewport is too small to scroll", a `scroll`
 > event can also fire **without** `scrolldepth`/`scroll_depth`, carrying
@@ -163,6 +172,7 @@ Attributes: `timer_nm` (internal timer name), `timer_ms` (interval), `timer_ct` 
 | `aPageview` | pageview, sent when the tag fires (the options "At DOMready" / "At PAGEready" currently do not delay it — use a DOM Ready / Window Loaded trigger) |
 | `human_check` | user identified as human → `human_detected: 1` |
 | `adblock_check` | ad blocker check → `adblock_detected: 1` (blocker active) or `0` |
+| `vPageview` | URL change without reload — only with the tag's *Use Virtual Pageviews* option; name configurable. Library event, see §2 `vPageview` (SPA): `oldURL`, `newURL`, `newTitle` |
 
 > Both flags are sent as **numbers**, not booleans — a GTM trigger comparing against
 > `true` will not fire.
@@ -179,6 +189,15 @@ as string), `count` (event counter, how often the tag has fired on this page).
 > The JS-time bot check has one **hard-wired** key: if it runs without the attribute being
 > selected in the table, the value arrives as `bottest_jsexct`.
 
+### Generic tag (`gtm/aGTM Tag.tpl`)
+
+| Event | Trigger |
+|---|---|
+| *(your name)* | whenever the tag fires — the event name is set in the tag |
+
+Attributes: the dataLayer variables you list (sent under their own names, skipped when
+undefined), the key/value rows of the parameter table, and `aGTMfired: true`.
+
 ---
 
 ## 4. Data that is *not* an event
@@ -191,7 +210,7 @@ no custom template needed:
 | `aGTM.d.consent` | current consent state (`hasResponse`, `services`, `purposes`, `vendors`, `gtmConsent`, …) |
 | `aGTM.d.session` | session/user record from the sGTM Client (`uid`, `sid`, `sessionCount`, `source`, …) |
 | `aGTM.d.attribution.<method>.<field>` | attribution, e.g. `aGTM.d.attribution.last_touch.sou` |
-| `aGTM.d.bot` | bot-check verdict (`isBot`, `score`, `band`, `mode`), sGTM Client only |
+| `aGTM.d.bot` | bot-check verdict (`isBot`, `score`, `band`, `primarySignal`, `signals[]`, `mode`; for a missing verdict `reason`), sGTM Client only |
 | `aGTM.d.dl` | every event that **passed** the consent gate (parked events are only in `aGTM.d.f`) |
 | `aGTM.l` | internal log (decode with `aGTM_debug.js` or the aGTM Inspector) |
 
@@ -211,5 +230,7 @@ See [README-for-Integrators.md](README-for-Integrators.md) for the full data con
 
 - `aGTM_*` — aGTM's own control events: never parked, never consent-gated.
 - `a*` (`aPageview`, `aDOMready`, `aPAGEready`) — aGTM-generated page lifecycle events.
-- `v*` (`vPageview`, …) — **deprecated** legacy names, removal planned for v2.0.
+- `v*` (`vPageview`, …) — **deprecated** legacy names, removal planned for v2.0. Exception for
+  now: the SPA event of *Send Virtual Pageviews* / the Pageview tag is still called `vPageview`
+  and has no other name yet.
 - All other names are yours: `fire()` accepts any event name and any attributes.
