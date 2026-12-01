@@ -62,7 +62,7 @@ fingerprint, no user-id cookie, no Sources API — none of it is in the library.
 | T1 | Copy-Events tag: the copied text | your dataLayer / GTM | tag not installed | after |
 | T2 | Pageview tag: test-result cookie | first-party, no request | tag not installed | after |
 | T3 | Pageview tag: device attributes | your dataLayer / GTM | tag not installed | after |
-| T4 | Consent Mode tag: the Microsoft consent signals | `bat.bing.com` (UET) · `clarity.ms` (Clarity) | tag not installed · `ms_consent_mode` **off** | **at the decision** ⁴ |
+| T4 | Consent Mode tag: the Microsoft consent signals | `bat.bing.com` (UET) · `clarity.ms` (Clarity) | tag not installed · `ms_consent_mode` **off** | **before** (default) and at the decision (update) ⁴ |
 | S1 | `GET /aGTM.js` (the request itself) | your sGTM host | — (this is the integration) | **before** |
 | S2 | Bot check | `botCheck` URL | **off** | **before** |
 | S3 | Session API read | `session_api_url` | **off** (empty) | **before** |
@@ -73,7 +73,7 @@ fingerprint, no user-id cookie, no Sources API — none of it is in the library.
 | S8 | F→C promote | `session_api_url/…/promote` | follows S3 | **after** |
 | S9 | Consent write | `session_api_url/…/consent` | follows S3 | **after** |
 
-¹ Six documented exceptions — see §7.  ² Bypassable per event with `_noConsent`.
+¹ Five documented exceptions — see §7.  ² Bypassable per event with `_noConsent`.
 ³ The iframe mode grants consent to itself; see §7.  ⁴ The only template flow with a **third party** as recipient — see §4.
 
 **Not in the table, but list it in your ROPA anyway:** loading `aGTM.js` itself. In shape A
@@ -93,9 +93,14 @@ anything else happens. In shape B it is row S1, and it carries considerably more
   `gtm_cookies_win`, or arbitrary parameters — see the sGTM Client README). With `uidc`
   configured (the sGTM Client does so whenever a user-ID cookie requirement is filled in or
   *Create the user ID cookie without a consent requirement* is ticked, except under *Cookie
-  Mode: Never*) and an own `gtmURL`, also `&uidc=1|0`: one bit saying whether that
+  Mode: Never*) and a `gtmURL`, also `&uidc=1|0`: one bit saying whether that
   requirement is granted at the moment of the request (a snapshot, not updated later on the
-  page). Never appended to Google's `gtm.js`. As with any
+  page). **Warning:** the library appends it to *any* configured `gtmURL`, Google's own
+  address included — and the sGTM Client's container table pre-fills *GTM Container URL*
+  with `https://www.googletagmanager.com/gtm.js`. With that default left in place and a
+  user-ID cookie requirement filled in, **Google receives this bit**. To avoid it, enter your
+  own server-side GTM URL in that column, or clear it: an empty column sets no `gtmURL`, the
+  library then loads Google's `gtm.js` without `uidc`. As with any
   script tag, the request itself also conveys IP address, User-Agent, `Referer` and the
   cookies of the receiving domain. From then on, what GTM sends is **GTM's** business, not
   aGTM's — aGTM does not see or control the tags inside the container.
@@ -130,7 +135,9 @@ anything else happens. In shape B it is row S1, and it carries considerably more
   trivially reversible; do not present it as a technical protection measure.
 - **Condition / field:** `transport_url` (global) or `_post.url` (per event). The event
   passes the consent gate like any other — **unless** it also carries `_noConsent`, which is
-  what that flag is for (functional or legally required events).
+  what that flag is for (functional or legally required events), **or its event name starts
+  with `aGTM`** (the prefix of aGTM's own lifecycle events, which are never queued) — do not
+  use that prefix for your own events.
 - **Default:** `transport_url` is empty; no event carries `_post` unless you add it.
 
 ### L4 — Consent-store POST
@@ -144,14 +151,21 @@ anything else happens. In shape B it is row S1, and it carries considerably more
   subdomain of the page (F-160).
 - **Recipient:** `aGTM.c.consent_store_url`. In shape B the library **derives** it in the
   browser from `document.currentScript.src` + `/aGTMconsent`, so it always points at the
-  same host that served the library (this is what makes reverse-proxy setups work).
+  same host that served the library (this is what makes reverse-proxy setups work): the
+  script URL up to `/aGTM.js`, query dropped, plus `/aGTMconsent` (not for a cross-site embed
+  from a page outside the allow-list — see S6).
 - **Condition / field:** `consent_store_url` non-empty. In shape B the Client sets it up
   unless *Enable Consent Store route* is unticked — i.e. **on by default**.
 - **Consent:** this request *is* the consent decision being recorded. It carries no
   behavioural or page data — but it does carry the **persistent user id and session id** of
-  §6. It fires when the serialized state differs from the last one stored: normally at the
-  moment of the decision, and again on the state-change poll (`consent_poll_ms`, default
-  2000 ms) after a failed attempt.
+  §6. It fires whenever the CMP's state differs from the last one stored **on this page**.
+  A page has a stored baseline only when the sGTM Client preset one, which happens only for
+  a visitor with a cookie-bound `C.*` id (and a Session API configured). Everybody else —
+  as a rule every visitor who rejected, all visitors when no user-ID cookie requirement is
+  configured, and every visitor in shape A — re-sends their decision **on every page view**
+  as soon as the CMP answers, and in shape B each of those POSTs triggers S9. Failed attempts
+  are retried by the state-change poll (`consent_poll_ms`, default 2000 ms), at most 3 times
+  per state, and not at all after a 4xx (except 408/429) or 501.
 - **Note:** `consent_store_enc` is offered but unusable — the server answers `501` and
   stores nothing (see CHANGELOG). Leave it off.
 
@@ -190,10 +204,13 @@ through the same helper — see T2.
 - **Trigger:** `aGTM.f.iFrameFire()`, i.e. every user event fired inside an iframe running
   its own aGTM instance.
 - **Sent:** the complete event object, plus `aGTM_source: "iFrame " + document.location.hostname`,
-  via `window.top.postMessage(event, <configured origin>)`. In the other direction the parent
-  broadcasts a handshake message to its iframes with target origin `*` (the handshake carries
-  no data). The receiving "aGTM iFrame Support" tag in the parent enforces a hostname
-  allow-list and strips aGTM's control flags out of the message (v1.5).
+  via `window.top.postMessage(event, <origin of the top window>)` — the origin is taken from
+  the parent's handshake, not from a setting, so the iframe sends its events to **whichever
+  page embeds it** if that page runs aGTM with the iFrame Support tag. In the other direction
+  the parent broadcasts that handshake message to its iframes with target origin `*` (the
+  handshake carries no data). The receiving "aGTM iFrame Support" tag in the parent enforces
+  a hostname allow-list and strips aGTM's control flags out of the message (v1.5): senders
+  are restricted on the receiving side, receivers cannot be restricted.
 - **Condition / field:** `iframeSupport: true` **and** the instance actually running in an
   iframe.
 - **Default:** off.
@@ -204,7 +221,8 @@ through the same helper — see T2.
 
 ### L8 — JavaScript error capture
 
-- **Trigger:** a `window.onerror` listener installed at the end of `aGTM.f.init()`.
+- **Trigger:** an `error` event listener on `window` (`addEventListener`) installed at the
+  end of `aGTM.f.init()`.
 - **Sent:** an `exception` event into the dataLayer with `errmsg` (message + script URL +
   line/column) and `browser` = `navigator.appCodeName | appName | appVersion | platform`.
   `appVersion` is effectively the full User-Agent. The first 5 errors are fired, up to 100
@@ -214,10 +232,13 @@ through the same helper — see T2.
   "exception" events*. Up to v1.4.x there was no switch (F-190).
 - **Consent:** the *capture* starts with `init()`, i.e. before any decision; the
   *transmission* goes through `aGTM.f.fire()` and is therefore consent-gated like any other
-  event (queued in `aGTM.d.f`, replayed after consent). **Exception:** `aGTM_ready` carries
+  event (queued in `aGTM.d.f`; after consent aGTM hands the queue over as
+  `aGTM_ready.aGTM.hastyEvents` — it reaches the dataLayer as individual events only if the
+  DL-Repeat tag replays them). **Exception:** `aGTM_ready` carries
   that queue (`hastyEvents`) and `aGTM.d.errors` as live references, and a `noConsent`
   container receives `aGTM_ready` before any decision — with such a container the error
-  messages are readable in the dataLayer before consent (F-253). Worth naming in an assessment
+  messages — **and every other event held back for consent** — are readable in the dataLayer
+  before consent (F-253). Worth naming in an assessment
   anyway: an error message can contain a URL with parameters, and this is the only data
   collection the library performs without being asked to — switch it off where you do not
   need it.
@@ -297,7 +318,8 @@ but UET turns each consent push into a `navigator.sendBeacon` to `bat.bing.com`,
 recipient does see it, and in the *Update after Default* mode there are two such beacons
 instead of one. What travels is the consent state itself (`ad_storage`, `ad_user_data`,
 `ad_personalization`) plus whatever UET's own beacon carries; on subsequent UET hits the
-state appears as the `asc` parameter (`G` / `D`). The Clarity call may create a
+state appears as the `asc` parameter (`G` / `D`). Clarity receives `ad_Storage` and
+`analytics_Storage`, and only when both resolve to `granted` or `denied`. The Clarity call may create a
 `window.clarity` shim if the Clarity script has not loaded yet.
 
 Timing: the tag typically runs on the *Consent Initialization* trigger, i.e. **before** the
@@ -339,7 +361,8 @@ container sends back to the browser.
 **Opt-out** (`aGTMoptout` cookie, or `?aGTMoptout=1` on the page): S3, S4, S8 and S9 do
 not happen, S6 carries no session data, and S5 writes no user-ID cookie — one set before the
 objection is deleted (`Set-Cookie` with `max-age=0`). **S1 and S2 still happen**: the library
-has to be served to keep the objection, and the bot check protects the endpoint. **So does S7**:
+has to be served to keep the objection, and the bot check protects the endpoint; the ASN
+block list applies as well. **So does S7**:
 the pre-init code is prepended to the served script whether or not the visitor objected, so
 assess what it does on its own. The Client sees the
 cookie only under the page's registrable domain (README §Optout).
@@ -350,7 +373,9 @@ The integration snippet appends `&c=` with a Base64 of `{"u": location.href, "r"
 document.referrer}` — so **the full page URL and the referrer reach your sGTM host** on
 every page view, before anything is decided. The request also carries what any HTTP request
 carries: IP address, User-Agent, `Accept-Language`, client hints, and the cookies of the
-sGTM host (including the user-id cookie of row S5). `?id=` selects the container.
+sGTM host (including the user-id cookie of row S5). `?id=` is checked against the container
+table (a request with an unknown id is not answered by this Client) and, with *Fire only GTM
+container matching the ID* ticked, selects the container.
 
 This is the flow to name first in a ROPA entry: it exists in every shape-B installation and
 is not optional.
@@ -372,14 +397,24 @@ is not optional.
   `botCheckExpose` is on, i.e. once enabled the verdict is published to the page as
   `aGTM.d.bot` unless you untick it.
 - **Consent:** before, necessarily — it decides whether a library is served at all.
+- **ASN block list** (`asn_block`, empty = off): before the bot check, the Client compares
+  the network the gateway derived from the visitor's IP (`X-Geo-ASN`, fallback
+  `x-geoip-asn`) against the list and answers `403` with no library and the header
+  `x-agtm-block: asn`. No request leaves the container. It is a third 403 path for an
+  availability assessment — VPN exits, privacy relays and company gateways in a listed
+  network get no library and, if the CMP loads through GTM, no banner.
 
 ### S3 — Session API read
 
 - **Sent:** `GET {session_api_url}/{tenant_id}/{uid}`, 5 s timeout. The **uid is in the
-  path**; there is no body.
+  path**; there is no body. **The request is not a pure read:** as stated by the api4sgtm
+  maintainer, the Session API opens or continues the visitor's session record with it
+  (counters, timestamps; after more than 30 minutes a new session starts) — i.e. the
+  recipient stores a visit record keyed by the uid on every page view, before any decision.
 - **Received:** the session record — `sessionId`, `counter`, timestamps, counters, the GA4
   session id `ga4sid` and `muidga4` when present, and for a returning visitor the **stored
-  consent**, which is passed into the page as `cfg.session.consent`.
+  consent** — only for a cookie-bound `C.*` id and only while the consent store is live
+  (see §6) — which is passed into the page as `cfg.session.consent`.
 - **Condition / field:** `session_api_url` **and** `tenant_id` both set.
 - **Default:** empty — no request. Without it there is no server-side session, no
   auto-denial and no promote, so S8/S9 cannot fire. **Row S4 is independent of it** — see
@@ -415,7 +450,8 @@ is not optional.
   POST deletes the cookie when a withdrawal arrives; since F-154 `/aGTM.js` also deletes it
   when the Session API has a withdrawal on record. No record or an outage deletes nothing,
   and before this build a cross-origin consent POST did not arrive at all (F-160). Under `always` a
-  withdrawal does **not** remove the cookie.
+  withdrawal does **not** remove the cookie, and every further page view renews it for
+  another `cookie_lifetime`.
 - **Consent requirement for minting (F-165, since this build).** The `C.*` cookie id is
   only created when the consent grants the requirement in *Consent Service / Purpose /
   Vendor* (visible in every mode except `never`). With all three **empty — the delivered
@@ -495,6 +531,14 @@ Both are consequences of a consent decision arriving at `POST /aGTMconsent` (row
   with its timestamps). It does so after an **accept and after a deny** alike; the branch does
   not depend on the decision. A fingerprint `F.*` uid is never healed this way.
 
+**The container's own log is a recipient too.** In every environment the Client logs the
+User-Agent of each visitor its bot check classifies as a bot (both modes), and on a cookie
+deletion after a withdrawal the recorded consent lists. With the Client's *debug* box ticked
+it additionally logs, per request, the page URL and referrer, the fingerprint input
+(including the client IP), the consent POST body with the uid, session data and the Sources
+body. Keep *debug* off in production, and name the log storage (e.g. Cloud Logging) and its
+retention in your ROPA.
+
 ---
 
 ## 6. Identifiers
@@ -502,7 +546,7 @@ Both are consequences of a consent decision arriving at `POST /aGTMconsent` (row
 | Identifier | Form | Derived from | Lives where | Lifetime |
 |---|---|---|---|---|
 | Fingerprint id | `F$1$<tenant>$<hash>.<YYYYMMDD>` | SHA-256 over IP, User-Agent, `Accept-Language`, `sec-ch-ua*`, GeoIP headers, scheme, sGTM host, the UTC day | server-side only | rolls daily (day in the hash and as suffix) |
-| Stable user id | `C.1$<tenant>$<random>.<ms>` | a random number, minted on a consent signal | the `_tpf` cookie | `cookie_lifetime`, default 365 d |
+| Stable user id | `C.1$<tenant>$<random>.<ms>` | a random number, minted on a consent signal | the `_tpf` cookie | `cookie_lifetime` (default 365 d) **after the last page view** — renewed on every `/aGTM.js` (`always`) or whenever the recorded consent grants the requirement (`consent`) |
 | Session id | from the Session API | server-side | `aGTM.d.session.sid` | per the API's session window |
 | GA4 session id | from the Session API | server-side | `aGTM.d.session.ga4sid` | per the API's session window |
 | GA4 user id `muidga4` | the Session API, from the user id (hash prefix + time part) | server-side | `aGTM.d.session.muidga4` | prefix follows the user id: up to `cookie_lifetime` (default 365 d) with a `C.*` id, daily with a fingerprint id; a new value per session |
@@ -524,8 +568,10 @@ returning-visitor counter they get the server-side auto-denial, §7 point 5, onl
 Both are tracked as finding F-156 (read path closed, write path open). Describing the
 fingerprint as a per-device identifier would be wrong.
 
-`fingerprint_allowed` (default on) switches the derivation off entirely; without it a
-visitor with no cookie simply has no server-side session.
+Unticking `fingerprint_allowed` (on by default) switches the derivation off entirely. Without
+it a visitor with no cookie has no server-side session — and, because the stable id is only
+ever minted from a fingerprint id, **no visitor without a user-ID cookie gets one, a session
+preset or a stored consent at all**, even after consenting.
 
 ---
 
@@ -533,10 +579,11 @@ visitor with no cookie simply has no server-side session.
 
 The library's rule is: no GTM before a consent decision. There are **five documented
 configurations where GTM loads anyway**, enumerated with their reasoning in
-[README.md → *When aGTM loads GTM without a consent decision*](README.md#when-agtm-loads-gtm-without-a-consent-decision),
-plus one misconfiguration that behaves the same way:
+[README.md → *When aGTM loads GTM without a consent decision*](README.md#when-agtm-loads-gtm-without-a-consent-decision):
 
-1. **`noConsent` containers** — loaded deliberately before the decision.
+1. **`noConsent` containers** — loaded deliberately before the decision. Such a container
+   also receives `aGTM_ready`, whose `hastyEvents` is a live reference to the consent queue,
+   so it can read every event held back for consent (F-253).
 2. **`cmp: "none"`** — the integrator states that no gate applies.
 3. **iFrame mode** — an iframe instance inherits the parent document's decision (and see L7:
    its events leave the document too).
@@ -555,15 +602,16 @@ plus one misconfiguration that behaves the same way:
    the first page. With an empty condition table and the opt-out
    of point 4 switched **off**, nothing loads for anybody anyway; with that opt-out **on**,
    GTM loads for everybody and this switch is again without effect.
-6. **The sGTM Client's pre-filled *Custom CMP Check* code**, left in place. It reports
-   `hasResponse: true` and takes the granted purposes/services/vendors from your static
-   configuration — no visitor is ever asked. Not a feature, a trap; named here because it is
-   the one an auditor is most likely to hit.
+6. **No longer a loading path — the sGTM Client's pre-filled *Custom CMP Check* code**,
+   left in place, does not load GTM in v1.5: it reports a decision with nothing granted, so consent-gated containers stay
+   unloaded. It is still a trap: no visitor is ever asked, and a fabricated decision
+   (`hasResponse: true`, feedback *"no valid check fct given, cfg used"*) is POSTed to the
+   consent store (L4) and persisted (S9) for every visitor.
 
-Independent of GTM, these run **before** any decision in every installation of shape B: the
-`/aGTM.js` request itself (S1) with page URL and referrer, the bot check (S2), the Session
-API read (S3), the Sources POST (S4), and the publication of session and verdict data to the
-page (S6). In every installation, shape A included: the CMP adapter file (L2) and the error
+Independent of GTM, these run **before** any decision in shape B: the `/aGTM.js` request
+itself (S1) with page URL and referrer and the publication of session data to the page
+(S6), plus — where configured — the ASN block, the bot check (S2), the Session API call (S3)
+and the Sources POST (S4). In every installation, shape A included: the CMP adapter file (L2) and the error
 listener (L8, unless `jsErrors: false`). (Up to v1.4.x also the Consentmanager block probe, row L5.)
 
 ---
@@ -580,11 +628,13 @@ The scope is **this repository** unless narrowed explicitly.
   Pageview tag recording that a commented-out WebGL bot-detection block was removed, and a
   `matchMedia` call in the standalone configurator (a UI tool, not shipped to visitors). The
   passive device attributes the Pageview tag can add are T3, not a denial.
-- **No `localStorage` or `sessionStorage` written, anywhere.** Read access exists in four CMP
+- **Nothing that runs for a visitor writes `localStorage` or `sessionStorage`.** (The
+  standalone configurator and the aGTM Inspector keep their own UI settings in the
+  developer's browser.) Read access exists in four CMP
   adapters, which read the key their own CMP writes because that is where those CMPs keep
   the consent decision: `matomo` reads two (`localStorage.consent` and
   `sessionStorage['consent-cache']`), `jtl_consent`, `perspectivefunnel` and `tramino` one
-  each. Only the adapter you selected is ever loaded. Six adapters likewise **read**
+  each. Only the adapter you selected is ever loaded. Seven adapters likewise **read**
   `document.cookie` to find their CMP's consent cookie; none of them writes one.
 - **No transmission of form values or input contents by the library itself.** The Form
   Events tag listens for `focus` and `submit` and never reads a field value. The exception
@@ -614,7 +664,8 @@ aGTM.d.version;                 // library version — both shapes
 aGTM.d.session_status;
 // ""                     no session preset: standalone, OR the Client had nothing to pass
 // "preset"               a session was preset (⇒ sGTM Client), without usable consent
-// "preset_with_consent"  a stored consent was preset (⇒ sGTM Client)
+// "preset_with_consent"  a stored consent or the server-side auto-denial block
+//                        (aGTM.d.consent.services === ",aGTMconsent,") was preset (⇒ sGTM Client)
 // "synced" / "confirmed" a consent-store POST has run since
 aGTM.c.gtm;                     // GTM containers (and any custom gtmURL)
 aGTM.c.consent_store_url;       // "" = no consent store; otherwise: who receives the decision
@@ -650,6 +701,10 @@ ask both):
 ```bash
 curl -sI 'https://sgtm.example.com/aGTM.js?id=GTM-XXXXXX' | grep -i x-agtm-version
 ```
+
+The Client's other `x-agtm-*` response headers are `x-agtm-preset: withheld-cross-site`,
+`x-agtm-uid-cookie: no-consent-requirement`, `x-agtm-consent: not-persisted-fingerprint`,
+`x-agtm-block: asn` and `x-agtm-asn-ignored: <count>`; none of them carries visitor data.
 
 **Whether the consent gate is really configured:** open the sGTM Client in the container and
 look at *Consent Check Conditions*. An **empty** table means, since v1.5, that no GTM loads
