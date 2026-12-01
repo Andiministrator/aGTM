@@ -1496,7 +1496,7 @@ console.log('Event fired:', eventData);"></textarea>
               <textarea id="cb_optout_callback_code"
                         class="callback-code w-full h-48 p-4 bg-white dark:bg-slate-900  font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary-500"
                         data-callback="optout_callback"
-                        placeholder="// Wird aufgerufen beim Opt-out
+                        placeholder="// Läuft auf jeder Seite, solange ein Opt-out gilt
 console.log('User opted out');"></textarea>
             </div>
           </div>
@@ -5718,7 +5718,7 @@ aGTM.f.consent_check = function(action) {
           },
           optout_callback: {
             name: 'optout_callback',
-            desc: 'Wird ausgeführt wenn ein User das Opt-out nutzt.',
+            desc: 'Wird auf jeder Seite ausgeführt, solange ein Opt-out gilt (nicht nur beim ersten Setzen).',
             param: null
           }
         },
