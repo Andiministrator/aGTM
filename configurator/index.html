@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
   aGTM Konfigurator
-  Version: 2.2.3
+  Version: 2.2.4
   Datum: 2026-12-01
   Autor: Marco Brenn (InBiz Online Marketing GmbH & Co. KG)
   v2.2.0: aGTM-v1.5-Optionen ergänzt (aGTM-Projekt, Andi Petzoldt)
   v2.2.1: jsErrors (aGTM-Projekt)
   v2.2.2: gtmJS/idParam im Code, Eventnamen, Callback-Texte (aGTM-Projekt)
   v2.2.3: Share-Link-/Import-Werte entschärft (XSS), Versionsangabe einheitlich (aGTM-Projekt)
+  v2.2.4: Liste gespeicherter Konfigurationen entschärft (Stored-XSS per Import) (aGTM-Projekt)
 
   Modulare Single-File Anwendung für aGTM Konfiguration.
 -->
@@ -15,11 +16,11 @@
 <head>
   <script>
   const agtmv = '1.5';
-  const cnfgv = '2.2.3';
+  const cnfgv = '2.2.4';
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>aGTM Konfigurator v2.2.3</title>
+  <title>aGTM Konfigurator v2.2.4</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -218,7 +219,7 @@
             <h1 class="text-lg font-bold" style="color:#f1f5f9; font-family:Inter,sans-serif;">
               aGTM <span style="color:#E30613;">Konfigurator</span>
             </h1>
-            <p class="text-xs" style="color:#64748b;">v2.2.3 · by InBiz</p>
+            <p class="text-xs" style="color:#64748b;">v2.2.4 · by InBiz</p>
           </div>
         </div>
 
@@ -1928,6 +1929,9 @@ console.log('User opted out');"></textarea>
           } else {
             if (typeof config.cmp.type !== 'string') {
               errors.push('cmp.type fehlt oder ist kein String');
+            } else if (!/^[A-Za-z0-9_-]*$/.test(config.cmp.type)) {
+              // Landet auch im erzeugten Code (Kommentarzeilen) – nur einfache Kennungen zulassen.
+              errors.push('cmp.type darf nur Buchstaben, Ziffern, _ und - enthalten');
             }
             if (!Array.isArray(config.cmp.supportedTypes)) {
               errors.push('cmp.supportedTypes muss ein Array sein');
@@ -1960,6 +1964,9 @@ console.log('User opted out');"></textarea>
                     errors.push(`gtm.containers[${i}].${k} muss ein String sein`);
                   }
                 });
+                if (typeof c.id === 'string' && !/^[A-Za-z0-9_-]*$/.test(c.id)) {
+                  errors.push(`gtm.containers[${i}].id darf nur Buchstaben, Ziffern, _ und - enthalten`);
+                }
                 if (c.noConsent !== undefined && typeof c.noConsent !== 'boolean') {
                   errors.push(`gtm.containers[${i}].noConsent muss ein Boolean sein`);
                 }
@@ -4399,7 +4406,7 @@ aGTM.f.consent_check = function(action) {
                 <div class="flex-1 min-w-0">
                   <p class="font-medium  truncate">${this.escapeHtml(name)}</p>
                   <p class="text-xs  mt-0.5">
-                    ${DateFormatter.format(modified)} · ${cmpType} · ${gtmId}
+                    ${DateFormatter.format(modified)} · ${escHtml(cmpType)} · ${escHtml(gtmId)}
                   </p>
                 </div>
                 <div class="flex items-center gap-1 ${isSelected ? '' : 'opacity-0 group-hover:opacity-100'} transition-opacity">
