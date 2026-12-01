@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 1.5 — *in development*
+## Version 1.5 — *01.12.2026*
 
 ### Upgrading from 1.4 — the short version
 
@@ -3030,7 +3030,7 @@ Template audit findings on the three variable templates:
 - Build system migrated to Bun (`bunx terser`); no `npm install` required
 - `VERSION` file as single source of truth for version number; build propagates to all files
 - `sgtmClient/template.tpl` base64 payload and version auto-updated on each build
-- Test suite grown from 75 to 287 tests across 23 files (`bun test`) — final count to be confirmed at release-tag time
+- Test suite grown from 75 to 1870 tests across 88 files (`bun test`, counted at the release tag)
 - Debug `console.log` removed from `urlListener`
 - String obfuscation for Google identifiers unified
 

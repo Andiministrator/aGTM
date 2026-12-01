@@ -715,7 +715,7 @@ Please contact me if you found problems or have improvements:
 > `sgtm-client-1.4.3` … `-1.4.6`; they embed library 1.4.2–1.4.4) — coming from one of them, read
 > them together with the 1.5 entry and the library's `CHANGELOG.md`.
 
-- Version 1.5, *in development*
+- Version 1.5, *01.12.2026*
   - aGTM Client Template updated to v1.5 (matches the v1.5 redesign of aGTM)
   - **Changed: the UTC day is part of the fingerprint hash** (CNIL criterion 2), not only the
     trailing `.YYYYMMDD`. **Upgrade note:** if the container also runs the
