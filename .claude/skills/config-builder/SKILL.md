@@ -42,25 +42,39 @@ Ask only for what you don't already know:
   `cmp/README-cmp.md` (labelled "value" there) — it is the `cc_<slug>.js` filename
   part (e.g. `cookiebot`, `usercentrics3`, `onetrust_cookiepro`), **not** a
   lower-cased display name. Special values: `none` = no consent gate, load GTM
-  immediately; `''`/unset = no CMP wired.
+  immediately; `''`/unset = aGTM loads no adapter itself — a `consent_check` must
+  then come from elsewhere (inlined by the sGTM Client, or a one-file build).
+  Without one, consent-gated containers never load.
 - **Consent condition for GTM (required since v1.5):** which purpose, service or
   vendor must be granted before GTM loads? → `gtmServices` / `gtmPurposes` /
-  `gtmVendors` (comma-separated, exact names as the CMP reports them). **With all
-  three empty, GTM does not load at all** (fail-closed, F-167); only a container that
-  deliberately needs no gate gets `allowEmptyConsentConditions: true`.
-- **Consent-update signal:** does the CMP fire a dataLayer **event** on
-  change? → `consent_events: 'evName1,evName2'` (optionally
-  `evName[attr:value]`). Does it instead push consent updates **directly** to the
-  dataLayer (CCM19, Cookiebot, Usercentrics, …)? → rely on the periodic poll
-  (`consent_poll_ms`, needs `consent_store_url`).
+  `gtmVendors` (comma-separated, exact names as the CMP reports them). **Every**
+  name in **every** field you set must be granted (AND, no OR). Use only the field
+  the adapter actually fills — `cmp/README-cmp.md` says which (Cookiebot, OneTrust:
+  purposes); a condition on a field the adapter never fills keeps GTM closed
+  forever. **With all three empty, consent-gated containers never load**
+  (fail-closed, F-167); `noConsent` containers and `cmp: 'none'` are unaffected.
+  Only a setup that deliberately needs no gate gets `allowEmptyConsentConditions: true`.
+- **Consent-change signal** (the first decision is picked up by the init poll on
+  its own; this is about later changes): `consent_events: 'evName1,evName2'`
+  (optionally `evName[attr:value]`) matches only events that go through
+  `aGTM.f.fire()` — e.g. a CMP callback that calls `aGTM.f.fire({ event: 'cmpUpdate' })`.
+  A CMP that pushes to `window.dataLayer` itself is **not** seen. Then either call
+  `aGTM.f.run_cc('update')` from the CMP's change callback, or — with the sGTM
+  Client (or an own endpoint per README §consent_store_url) — set
+  `consent_store_url`, which starts the `consent_poll_ms` poll.
 - **dataLayer variable name:** default `dataLayer`; override with `gdl` if the site
   uses a custom one.
 - **Auto-enrichment:** any dataLayer variables to append to every event? →
   `dlSet: { targetProp: 'dlVariableName' }`.
 - **Integration variant:** single JS file, a CMS/script-field snippet, a GTM
   Custom-HTML tag, or served by the sGTM Client. (README.md shows each variant.)
-- **v1.5 features (optional):** consent-store/session passthrough
-  (`consent_store_url`, `session`, `session_salt`, `consent_poll_ms`), POST
+- **v1.5 features (optional):** consent-store passthrough
+  (`consent_store_url`, `consent_poll_ms`). **Never write `session` into a config
+  by hand** — it is filled by the sGTM Client; a hand-written `session.consent`
+  with `hasResponse: true` is taken as the visitor's decision and loads GTM
+  without asking the CMP. Do **not** set `consent_store_enc` (the Client answers
+  501 and stores nothing); `session_salt` then only matters as fallback salt for
+  `_post` with `transport_enc`. POST
   transport (`transport_url`/`transport_enc`/`transport_salt`), iframe support,
   and `uidc` (only with an own `gtmURL` and a server-side user-ID template that
   reads `&uidc=1|0` from the `gtm.js` request — see README §uidc).
@@ -91,7 +105,7 @@ Equivalent **manual** form (two script tags) if the loader isn't wanted — note
 ```html
 <script type="text/javascript" src="/aGTM.min.js"></script>
 <script type="text/javascript" nonce="…">
-  aGTM.f.config({ gtm: { 'GTM-XXXXXXXX': {} }, cmp: 'cookiebot', gtmPurposes: 'statistics', consent_events: 'cmpEvent,cmpUpdate' });
+  aGTM.f.config({ path: '/', gtm: { 'GTM-XXXXXXXX': {} }, cmp: 'cookiebot', gtmPurposes: 'statistics', consent_events: 'cmpEvent,cmpUpdate' });
   aGTM.f.init();
 </script>
 ```
@@ -108,15 +122,23 @@ Before handing it over, run these quick self-checks (for a full diagnosis of an
 existing or live integration, hand off to `integration-check`):
 
 - `config()` is present **and precedes** `init()`; `init()` is actually called.
+- `path` points at the directory that holds `aGTM(.min).js` **and** `cmp/`
+  (absolute, e.g. `'/js/'`) — the adapter is loaded from `path + 'cmp/…'`, so a
+  relative or empty path breaks on sub-pages. In the loader an empty `path` never
+  loads the library at all.
 - The `cmp` value is an exact slug from `cmp/README-cmp.md` (not a display name).
 - At least one of `gtmPurposes` / `gtmServices` / `gtmVendors` is set (with names the
-  CMP actually reports), or `allowEmptyConsentConditions: true` is set **on
-  purpose**. Otherwise GTM never loads (fail-closed since v1.5).
-- If the CMP signals via an event → `consent_events` matches the **exact** event
-  name(s) the CMP emits. If it pushes directly → poll is viable only with
-  `consent_store_url` set.
+  CMP actually reports, in the field the adapter fills; conditions are ANDed), or
+  `allowEmptyConsentConditions: true` is set **on purpose**. Otherwise
+  consent-gated containers never load (fail-closed since v1.5); `noConsent`
+  containers and `cmp: 'none'` need no condition.
+- `consent_events` names events that actually pass through `aGTM.f.fire()` with
+  the **exact** name; a CMP that pushes straight to the dataLayer needs
+  `aGTM.f.run_cc('update')` in its callback or the `consent_store_url` poll.
 - Custom dataLayer name → `gdl` set consistently everywhere.
-- No use of the deprecated `vPageview` (use `aPageview`).
+- No deprecated config flag `vPageview: true` (singular — use `aPageview`).
+  `vPageviews` (plural, history-change pageviews) is current, and its events are
+  named `vPageview`.
 - If the snippet is destined for a GTM **Custom HTML** tag, keep it plain and
   avoid anything the environment forbids; when in doubt, prefer the external-file
   variant.

@@ -68,7 +68,12 @@ JSON.stringify({
   // whether the Client blocks ('block') or only reports ('mark'); under 'block'
   // a detected bot never gets the library in the first place.
   botBand:    (window.aGTM && aGTM.d.bot && aGTM.d.bot.band) || '',
-  botMode:    (window.aGTM && aGTM.d.bot && aGTM.d.bot.mode) || ''
+  botMode:    (window.aGTM && aGTM.d.bot && aGTM.d.bot.mode) || '',
+  // true = the sGTM Client's auto-denial for a returning visitor without a
+  // decision (auto_deny_load_gtm loads GTM under denied consent) — then
+  // gtmConsent/init read true although nobody consented. Not a grant, and not a
+  // first visit.
+  autoDeny:   !!(window.aGTM && aGTM.d.consent && aGTM.d.consent.services === ',aGTMconsent,')
 })
 ```
 
@@ -85,14 +90,18 @@ JSON.stringify({
      `init` stays `false` and `gtmConsent` stays `false` regardless, so trust those.
    - For sGTM / custom `gtmURL` domains the DOM probe may not match the load — trust
      `init` and the network tab over the `gtmInDom` count.
-   Events fired pre-consent sit in `queued > 0` (replayed after consent).
+   Events fired pre-consent sit in `queued > 0` (handed over after consent).
 3. **Accept path:** click the CMP's *accept* control (locate it via a DOM snapshot /
    `find`). Re-probe. Assert: `hasResponse:true`, `gtmConsent:true`, `init:true`,
-   `gtmInDom ≥ 1`, and the previously queued events now appear in `window.dataLayer`
-   (replayed via the `aGTM_ready` / `hastyEvents` path). 
+   `gtmInDom ≥ 1`, and the previously queued events arrive inside `aGTM_ready` as
+   `aGTM.hastyEvents`. They appear as separate `window.dataLayer` entries only if the
+   container runs the DL-Repeat tag (or another template that replays `hastyEvents`)
+   — check which before calling a missing entry a failure. If `autoDeny` is `true`,
+   the "accept" state was never reached: start from a fresh visitor.
 4. **Deny path:** in a genuinely fresh session — **a new incognito window, not the
    same tab after clearing cookies** (see below) — click *deny*. Assert GTM stays
-   blocked: `gtmConsent:false`, `init:false`, no gtm.js request. (If a `gtm*`
+   blocked: `gtmConsent:false`, `init:false`, no gtm.js request for a consent-gated
+   container (`noConsent` containers load anyway). (If a `gtm*`
    requirement is configured, partial consent that misses it must also stay blocked —
    fail-closed.)
 5. **Report** a transition table (pre → accept → deny) and flag any assertion whose
@@ -112,7 +121,7 @@ Three things make a "first visit" a fiction, and none of them announce themselve
      out of `localStorage`), plus aGTM's own user-id cookie (`_tpf` by default when the
      sGTM Client serves the library — if that survives, the Client resolves the user,
      returns the stored consent as `cfg.session.consent`, and GTM injects on the first
-     tick with no banner);
+     tick from the stored consent, whether or not the CMP banner shows);
    - a **third-party-hosted CMP's own origin** — Consentmanager, Usercentrics,
      Cookiebot, OneTrust, Sourcepoint and the like keep a second copy there
      (Consentmanager: `__cmpconsent<id>`/`__cmpccu<id>` on `.consentmanager.net` plus
@@ -134,6 +143,8 @@ report is "not tested from a clean state", not a result you did not have.
 > session attribution irreversibly. It also erases the very state a diagnosis reads
 > (`aGTM.d.session_status`, `consent_hash`, the preset consent). **Capture the
 > ground-truth probe first**, then clear. Staging or your own page only.
+> It also removes `aGTMoptout`, the visitor's objection (the pattern `aGTM` matches
+> it) — re-set it afterwards with `?aGTMoptout=1` if the browser had objected.
 
 ```js
 (function () {
@@ -236,11 +247,13 @@ then incognito is the answer.
 ## Playbook B — event / dataLayer verification
 
 Verify the event → dataLayer path **without side effects**: after consent, fire a
-**synthetic, unmapped** test event via `evaluate_script` —
-`aGTM.f.fire({ event: 'aGTM_livecheck' })` — then read `window.dataLayer` and
-`aGTM.d.dl` and confirm it arrived (for a `_noDLPush` event, confirm it lands in
-`aGTM.d.dl` but **not** the dataLayer). The event name is wired to no GTM tag, so
-nothing real fires.
+**synthetic, unmapped** test event via `evaluate_script` whose name does **not**
+start with `aGTM` (that prefix marks library-internal events, which bypass the consent
+gate and get no `aGTMparams`) — e.g. `aGTM.f.fire({ event: 'livecheck_test' })`.
+Before consent it must sit in `aGTM.d.f`; after consent it must reach
+`window.dataLayer` and `aGTM.d.dl` with `aGTMparams` (for a `_noDLPush` event, confirm
+it lands in `aGTM.d.dl` but **not** the dataLayer). The event name is wired to no GTM
+tag, so nothing real fires.
 
 To validate a **specific** tracked interaction (a real click/form handler), do it
 **only on staging with test data** — never trigger controls that submit an order,
@@ -291,7 +304,8 @@ Three things decide whether that result means anything:
    A false green is exactly what ends up quoted in a customer report.
 2. **Compare against the right moment.** Use the moment consent was *first* established
    (the first consent event / `aGTM_ready` / injection), **not** the latest consent state
-   — aGTM's periodic CMP poll (`consent_poll_ms`, default 2 s) keeps refreshing the
+   — aGTM's periodic CMP poll (`consent_poll_ms`, default 2 s, only active with
+   `consent_store_url` set) keeps refreshing the
    latter, so a "consent timestamp" read naively drifts forward and a genuine leak looks
    like it happened *after* consent.
 3. **Compare the request's START.** A network entry's timestamp is usually its *end*;

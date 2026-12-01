@@ -22,7 +22,10 @@ Requires [Claude Code](https://claude.com/claude-code).
 - **In this repo:** nothing to do — the skills are committed, so cloning the repo
   makes them available automatically.
 - **In another project:** copy the skill folder(s) into
-  `<your-repo>/.claude/skills/`.
+  `<your-repo>/.claude/skills/`. Keep an aGTM checkout at hand: the skills read
+  `README.md`, `cmp/README-cmp.md` and other files of this repository — outside it,
+  point Claude to that checkout (or the GitHub copy) explicitly, or `config-builder`
+  checks options against your project's own README.
 - **For all your projects:** copy them into `~/.claude/skills/` instead.
 
 ## Use

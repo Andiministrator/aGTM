@@ -17,8 +17,10 @@ architecture, see `CLAUDE.md` (sections "CMP Files", "Build Process",
 
 ## Ground rules (always)
 
-- **ES5 only.** `cmp/*.js` runs in the browser AND part of it is embedded into
-  GTM's sandboxed environment. Use only `var` and `function` expressions. **No**
+- **ES5 only.** `cmp/*.js` runs in the browser — either loaded as its own file or
+  embedded in the sGTM Client template, which serves it inline in `/aGTM.js` to the
+  same browsers (it never runs in the GTM sandbox itself; ES5 is about browser
+  breadth). Use only `var` and `function` expressions. **No**
   arrow functions, `let`/`const`, template literals, `class`, or spread. The
   minifier (terser `--ecma 5`) **does not transpile** — it only minifies, so any
   ES6 in the source survives into `.min.js` and the embedded template value. The
@@ -91,7 +93,11 @@ architecture, see `CLAUDE.md` (sections "CMP Files", "Build Process",
      - read the CMP's browser global defensively (`typeof window.X === 'object'`)
      - write names into `services`/`purposes`/`vendors` with `.replace(/,/g, '')`
        + a string guard, comma-wrapped: `',' + arr.join(',') + ','`
-     - set `aGTM.d.consent.hasResponse = true;` at the end, `return true;`
+     - set `aGTM.d.consent.hasResponse = true;` at the end, then `return true;` **as
+       the literal last statement** of the function (guarded by
+       `test/cmp/success-return.test.js`: an adapter that falls off the end returns
+       `undefined`, and `run_cc('update')` then restores away every change, a
+       withdrawal included)
 2. **Offer it as an embedded option? (usually yes.)** If the CMP should be
    selectable in the sGTM Client:
    - Add `'<Display Name>': 'cc_<name>'` to `CMP_MAP` in
@@ -114,7 +120,9 @@ architecture, see `CLAUDE.md` (sections "CMP Files", "Build Process",
    Also add it to the CMP list in `configurator/README-v2_1_3.md`.
 4. **Teach the Inspector to recognise it.** `devtools-extension/cmpdetect.js` names the
    CMP a page is actually running, and its signatures come from exactly the presence
-   guard you wrote in step 1. Add an entry to `SIGNATURES`:
+   guard you wrote in step 1. Add an entry to `SIGNATURES` with `key`, `label`,
+   `adapter: 'cc_<name>'` (the drift guard matches on this field), `confidence` and
+   `need` (optional: `deny`, `extra`, `kind`):
    - `need` = the conditions that identify the CMP — `{g:'X.method', t:'function'}` for a
      JS API, `{c:'cookiename'}` / `{ls:'key'}` / `{ss:'key'}` for cookie/storage-based
      ones. Prefer a **method** over a bare global: `cc` or `sp` alone is a name any page
@@ -145,7 +153,7 @@ architecture, see `CLAUDE.md` (sections "CMP Files", "Build Process",
 Two layers — both matter:
 
 - **Behavioural** (fixture → `consent_check` → `aGTM.d.consent`): one
-  `test/cmp/cc_<name>.test.js` per CMP, using `test/cmp/harness.js`.
+  `test/cmp/<name>.test.js` per CMP, using `test/cmp/harness.js`.
   - `beforeEach(() => { resetAGTM(); loadCMP('<name>'); })` — order matters
     (`resetAGTM` first, then `loadCMP`, which overwrites `aGTM.f.consent_check`).
   - `runConsentCheck(globalName, globalValue, action)` installs the CMP-specific
@@ -184,9 +192,9 @@ drift-guard test depends on you running `bun test` — always do so before commi
 - [ ] Header `@version` / `@lastupdate` updated
 - [ ] Regression test present and red without the fix
 - [ ] `./build.sh` runs **without warnings**; saw the `Re-synced …` log (if embedded)
-- [ ] `bun test` green (all three drift guards: the sGTM template sync, `cmpdetect` **and** the configurator CMP list)
+- [ ] `bun test` green (structural guards: the sGTM template sync, success-return, `cmpdetect` and the configurator CMP list)
 - [ ] New CMP: entry in `CMPData.cmps` in `configurator/index.html` with the adapter's consent types
 - [ ] New CMP: signature in `devtools-extension/cmpdetect.js` (or an `UNDETECTABLE`
       entry with a reason) + `scripts/pack-devtools-extension.sh` re-run
-- [ ] `CHANGELOG.md` updated (+ `CLAUDE.md` & `README.md` for a new CMP)
+- [ ] `CHANGELOG.md` updated (+ `cmp/README-cmp.md`, `CLAUDE.md` and `configurator/README-v2_1_3.md` for a new CMP)
 - [ ] Told the operator: **re-import the sGTM Client** for the embedded copy to go live
