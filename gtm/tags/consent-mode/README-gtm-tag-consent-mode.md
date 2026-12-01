@@ -86,7 +86,7 @@ two updates and the mappings can drift apart again.
 `cm_grant_outside` only shapes the page-load default. The Update carries no region: it sets
 the mapped consent everywhere, also outside `cm_regions`.
 
-aGTM fires `aGTM_consent_update` when it re-reads the CMP and the consent state has changed **after the first decision** (the first decision itself runs through `run_cc('init')` and pushes no such event; a container loaded after consent reads it in its default run) — after `aGTM.d.consent` holds the new decision. It re-reads on a CMP event listed in `consent_events`, and, when the library is served by the sGTM Client (`consent_store_url` set), on a poll every `consent_poll_ms` (default 2 s — so the update may arrive up to that much later). A standalone setup without `consent_store_url` needs the CMP's change event in `consent_events`, otherwise the event never fires.
+aGTM fires `aGTM_consent_update` when it re-reads the CMP and the consent state has changed **after the first decision** (the first decision normally runs through `run_cc('init')` and pushes no such event; if a `consent_events` match arrives before that, the first decision comes as `aGTM_consent_update` — the tag then sends an Update, which is fine; a container loaded after consent reads it in its default run) — after `aGTM.d.consent` holds the new decision. It re-reads on a CMP event listed in `consent_events`, and, when the library is served by the sGTM Client (`consent_store_url` set), on a poll every `consent_poll_ms` (default 2 s — so the update may arrive up to that much later). A standalone setup without `consent_store_url` needs the CMP's change event in `consent_events`, otherwise the event never fires.
 
 ⚠️ **Only one writer.** If your CMP also pushes Google Consent Mode itself (CCM19:
 *Einbindung → Google Consent Mode v2*, per embedding; Cookiebot, Usercentrics etc. have
@@ -99,7 +99,7 @@ other, and whichever runs last wins.
 
 ### Consent Mode Conditions (`cm_attributes`)
 
-Configure the consent attributes and their conditions. Each row in the table represents a consent attribute.
+Configure the consent attributes and their conditions. Each row is one condition. Several rows for the same attribute must **all** match (AND) for `granted`; one failing row makes it `denied`. The match is case-sensitive.
 
 | Field              | Description                                    | Example            |
 |--------------------|------------------------------------------------|--------------------|
@@ -112,12 +112,14 @@ Configure the consent attributes and their conditions. Each row in the table rep
 - **Use as Consent Update (`cm_update`)**: Use this tag as a consent update rather than setting defaults. Usually not needed: fired by `aGTM_consent_update`, the tag sends an Update anyway.
 - **Update after Default (`cm_update_after_default`)**: On page load, set an all-denied default first, then immediately apply the real consent as an update. Changes later on the page come from the `aGTM_consent_update` trigger (see above).
 - **Wait for Consent Update (`cm_wait`)**: Sent as `wait_for_update` with the default (in milliseconds): Google tags wait up to this long for a consent update before sending with the default state. It does not delay setting the state. `0` = do not wait; not used with *Update after Default*.
-- **CM Regions (`cm_regions`)**: Comma-separated ISO 3166-2 region codes (e.g. `DE,AT,US-CA`) that scope the **default** consent state. Leave at `all` (or empty) for a global default.
+- **CM Regions (`cm_regions`)**: Comma-separated ISO 3166-1 country codes (`DE`) or ISO 3166-2 subdivisions (`US-CA`) that scope the **default** consent state. Enter `all` for a global default (the field cannot be left empty).
 - **Grant consent by default outside the configured regions (`cm_grant_outside`)**: When specific regions are set, also emit a **global granted default** (Google's two-default pattern) so visitors **outside** those regions are granted by default instead of being left unset. Ideal when the consent banner is suppressed outside those regions and everything should be allowed there.
 - **URL Passthrough (`url_passthrough`)**: Pass through URL parameters for better ad tracking.
 - **Ads Data Redaction (`ads_data_redaction`)**: Redact ads data when `ad_storage` is denied.
 - **Fire Microsoft Consent Mode (`ms_consent_mode`)**: Also send the consent state to
   Microsoft UET and Microsoft Clarity. Off by default — see the section below.
+- **DataLayer Event (`cm_event`)**: Additionally pushes `aGTM_consent_mode` with the signals of this run in `cm_signals`, right before they are applied, via `aGTM.f.fire`. Because the name starts with `aGTM` it passes the consent gate. Consent Mode itself works without it.
+- **Debug Mode (`debug`)**: Logs the configuration, the consent read from aGTM and every signal set — in GTM Preview / debug mode only.
 
 > **How `cm_regions` interacts with "Update after Default":** Consent Mode's
 > `region` parameter is only valid on the **default** state, not on updates
@@ -222,7 +224,7 @@ shows these requests.
 
 ### Consent Default Settings (`cm_defaults`)
 
-Configure default consent states for the following attributes:
+Fixed value for a signal that has **no** condition in *Consent Mode Conditions*. It is sent in **every** run of the tag, the Default and every Update (also when fired by `aGTM_consent_update`), so a value here is not just a starting state: `granted` stays granted after a revocation. As soon as a signal has a condition, its value here is ignored. `not_set` = the signal is not sent (except in the all-denied Default of *Update after Default*, which denies all seven signals).
 
 | Attribute                | Default Value | Options               |
 |--------------------------|---------------|-----------------------|
@@ -257,7 +259,7 @@ This setup will set the `ad_storage` attribute to `granted` if the user has agre
 ## Debugging and Testing
 
 ### Enabling Debug Mode
-To view debug messages in the browser console, ensure that your aGTM integration is set to `debug: true`.
+Tick **Debug Mode** in the tag. It logs the configuration, the consent read from aGTM and every signal set, in GTM Preview / debug mode only.
 
 ### Checking Consent Data
 - Use the **Google Tag Assistant** or **GTM Preview Mode** to verify that consent signals are being set as expected.

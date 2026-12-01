@@ -25,9 +25,11 @@ The consent data field to search in:
 | Service IDs | Check in the consented service IDs list |
 | Vendor IDs | Check in the consented vendor ID list |
 
+The ID lists are filled only by some CMP adapters: Purpose IDs by OneTrust/CookiePro, Consentmanager, Sourcepoint and JTL EU Cookie; Service IDs by CCM19, Usercentrics v2/v3, Acris Cookie and JTL EU Cookie; Vendor IDs by Consentmanager and Sourcepoint. With other CMPs they stay empty and the check is always "not granted".
+
 ### String value to check
 
-The value to look for in the selected field. Uses comma-separated format as stored by aGTM, e.g. `,Google Analytics,`
+The value to look for in the selected field. It is searched as a case-sensitive **substring** of the comma-wrapped list aGTM stores (`,a,b,`). Wrap it in commas (`,Google Analytics,`) for an exact match — `Google` alone would also match `Google Analytics`.
 
 ### Return Value
 

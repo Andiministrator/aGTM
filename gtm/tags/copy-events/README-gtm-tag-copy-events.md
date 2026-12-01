@@ -78,7 +78,7 @@ Allows filtering of copied text based on patterns. Text that matches the pattern
 
 | Field            | Description                                         | Example               |
 |------------------|-----------------------------------------------------|-----------------------|
-| **Text Filter**  | The pattern to match (supports regex).              | `^\d{3}-\d{3}-\d{4}$` |
+| **Text Filter**  | Pattern to mask. Without *RegEx?* only the first exact, case-sensitive occurrence is replaced; with it, all matches of the regular expression, case-insensitively. | `^\d{3}-\d{3}-\d{4}$` |
 | **Is RegEx**     | Checkbox to specify if the pattern is a regex.      |                       |
 | **Replacement**  | The text to replace matched patterns with.          | `***FILTERED***`      |
 
