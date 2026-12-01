@@ -133,13 +133,14 @@ With this integration variant you get out a Javascript code, which conatins all 
    Now the code is complete. Save it and add it to your website templates.
    Here a (minimal) example of code with Cookiebot as cmp function for the One-File-Usage what has to be after the normal aGTM code:
    ```javascript
-   aGTM.f.consent_check=function(t){if("string"!=typeof t||"init"!=t&&"update"!=t)return"function"==typeof aGTM.f.log&&aGTM.f.log("e10",{action:t}),!1;if(aGTM.d.consent=aGTM.d.consent||{},"init"==t&&aGTM.d.consent.hasResponse)return!0;if("object"!=typeof Cookiebot)return!1;var n=Cookiebot;if("boolean"!=typeof n.hasResponse||"object"!=typeof n.consent)return!1;if(!n.hasResponse)return!1;var e=aGTM.c.purposes?aGTM.c.purposes.split(","):[],o=0,r=0;for(k in n.consent)"stamp"!=k&&"method"!=k&&"boolean"==typeof n.consent[k]&&(r++,n.consent[k]&&(o++,e.push(k)));aGTM.d.consent.purposes=e.length>0?","+e.join(",")+",":"";var s="Consent available";return 0==r?s="No purposes available":o<=r?s="Consent (partially or full) declined":o>r&&(s="Consent accepted"),aGTM.d.consent.feedback=s,"string"==typeof n.consentID&&(aGTM.d.consent.consent_id=n.consentID),aGTM.d.consent.hasResponse=!0,"function"==typeof aGTM.f.log&&aGTM.f.log("m2",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};
+   aGTM.f.consent_check=function(n){if("string"!=typeof n||"init"!=n&&"update"!=n)return"function"==typeof aGTM.f.log&&aGTM.f.log("e10",{action:n}),!1;if(aGTM.d.consent=aGTM.d.consent||{},"init"==n&&aGTM.d.consent.hasResponse)return!0;if("object"!=typeof Cookiebot)return!1;var e=Cookiebot;if("boolean"!=typeof e.hasResponse||"object"!=typeof e.consent)return!1;if(!e.hasResponse)return!1;var o=aGTM.c.purposes?aGTM.c.purposes.split(","):[],t=0,a=0;for(k in e.consent)"stamp"!=k&&"method"!=k&&"boolean"==typeof e.consent[k]&&(a++,e.consent[k]&&(t++,o.push(k)));aGTM.d.consent.purposes=o.length>0?","+o.join(",")+",":"";var s="Consent available";return 0==a?s="No purposes available":t<a?s="Consent (partially or full) declined":t>=a&&(s="Consent accepted"),aGTM.d.consent.feedback=s,"string"==typeof e.consentID&&(aGTM.d.consent.consent_id=e.consentID),aGTM.d.consent.hasResponse=!0,"function"==typeof aGTM.f.log&&aGTM.f.log("m2",JSON.parse(JSON.stringify(aGTM.d.consent))),!0};
    aGTM.f.config({
       gtm: { 'GTM-XXXXXXXX': {} }
      ,gtmPurposes: 'statistics'
    });
    aGTM.f.init();
    ```
+   The first line is the content of `cmp/cc_cookiebot.min.js` from `aGTM.f.consent_check=` onward — copy it from that file rather than from here, so you get the current version.
    _Notice:_ If you want to insert the code into a HTML template, don't forget to add `<script>` before and `</script>` after the code.
    You can also use the code in a GTM container (as Custom HTML Code).
    We recommend to minify the code (e.g. with https://minify-js.com/). This concerns your own integration snippet only — the shipped `aGTM.min.js` is already minified, and nothing in aGTM depends on function names.
@@ -181,15 +182,15 @@ To use it as normal, follow these steps:
    <script type="text/javascript" id="aGTMcontainer" nonce="abc123">
    (function(c){
    var w=window,d=document;w.aGTM=w.aGTM||{};aGTM.d=aGTM.d||{};aGTM.d.f=aGTM.d.f||[];aGTM.f=aGTM.f||{};aGTM.f.fire=aGTM.f.fire||function(o){aGTM.d.f.push(o);};
-   aGTM.c=c;var s='script',t=d.createElement(s),m=c.min?'.min':'',p=c.path||'';if(p.length>0&&p.substring(p.length-1)!=='/')p+='/';if(p)t.src=p+'aGTM'+m+'.js';t.async=true;
+   aGTM.c=c;var s='script',t=d.createElement(s),m=c.min?'.min':'',p=c.path||'';if(p.length>0&&p.substring(p.length-1)!=='/')p+='/';if(p)t.src=p+'aGTM'+m+'.js';t.nonce=(d.currentScript&&d.currentScript.nonce)||'';t.async=true;
    t.onload=function(){(aGTM.f.init?aGTM.f.init:function(){console.warn('aGTM.f.init missing');})();};d.head.appendChild(t);
    })({
    /* aGTM Config Start */
       path: '/js/' /* (relative) path to the directory where aGTM is located, e.g. '/js/'' */
      ,min: true /* inject the files as minified versions */
      ,cmp: 'cookiebot' /* Type of Consent Tool (Cookie Banner) you use in lower case, e.g. 'cookiebot'. See chapters below for possible options. */
-     ,nonce: 'ABC123' /* Nonce value for the file injections */
-     ,gtm: { 'GTM-XXXXXXXX': { 'debug_mode':true } } /* your GTM Container - with ID, ... */
+     ,nonce: '' /* Nonce for the scripts aGTM injects; leave it empty to reuse the nonce the loader above passed on (must match your CSP exactly, case included) */
+     ,gtm: { 'GTM-XXXXXXXX': {} } /* your GTM Container - with ID, ... */
      ,gtmPurposes: 'statistics' /* The purpose(s) that must be agreed to in order to activate the GTM (comma-separated). Cookiebot reports categories: necessary, preferences, statistics, marketing */
      ,gtmServices: '' /* The service(s) that must be agreed to (comma-separated), e.g. 'Google Tag Manager' - only for a CMP that reports services (e.g. Usercentrics, Borlabs, CCM19); every condition that is set must match, so leave it empty for Cookiebot */
      ,gtmVendors: '' /* The vendor(s) that must be agreed to (comma-separated) - only for a CMP that reports vendors; leave it empty otherwise */
@@ -202,6 +203,7 @@ To use it as normal, follow these steps:
    </script>
    <!-- aGTM End -->
    ```
+   The loader passes the nonce of its own `<script>` element on to the `aGTM.js` tag it creates, so the example also works under a nonce-based CSP. `path` must be set: with an empty `path` the loader loads nothing.
 
 3. _optional_ **Send events**
    You can now send events using the following command:
@@ -226,6 +228,7 @@ If this is true, the optout cookie will be ignored
 ### path
 
 The (relative) path to the directory where aGTM is located, e.g. '/js/''
+aGTM also loads the CMP adapter from it (`<path>cmp/cc_<cmp>.js`). In the Web-Folder loader snippet an empty `path` means that `aGTM.js` itself is not loaded at all.
 
 - Type: string
 - Example: `'/js/'`
@@ -308,7 +311,7 @@ Possible Values:
 
 ### dlStateEvents
 
-Fires the GTM dataLayer Events `aDOMready` (DOM content loaded) and `aPAGEready` (page fully loaded), once per page each; like other aGTM events they wait for consent
+Fires the GTM dataLayer Events `aDOMready` (DOM content loaded) and `aPAGEready` (page fully loaded), once per page each, only after GTM was injected with consent (unlike `aGTM_*` events, which bypass the consent gate)
 
 - Type: boolean
 - Example: `true`
@@ -316,7 +319,7 @@ Fires the GTM dataLayer Events `aDOMready` (DOM content loaded) and `aPAGEready`
 
 ### aPageview
 
-Fires a GTM dataLayer Event `aPageview` after the page has load and (a)GTM is ready.
+Fires `aPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this happens before any consent decision.
 
 - Type: boolean
 - Example: `true`
@@ -324,7 +327,7 @@ Fires a GTM dataLayer Event `aPageview` after the page has load and (a)GTM is re
 
 ### vPageview (deprecated)
 
-Fires a GTM dataLayer Event `vPageview` after the page has load and (a)GTM is ready.
+Fires `vPageview` right after `aGTM_ready` when the first GTM container is injected (not tied to the page's load event). With a `noConsent` container this happens before any consent decision.
 **Attention!** The vPageview event was replaced by the aPageview event in aGTM 1.4 and will be removed in aGTM 2.0!
 
 - Type: boolean
@@ -365,7 +368,7 @@ Only relevant when `vPageviewsTimer` is set to a value > 0.
 
 ### sendConsentEvent
 
-If it set to true, a separate Consent Event named `aGTM_consent` will be fired (after Consent Info is available)
+If it set to true, a separate Consent Event named `aGTM_consent` will be fired once, when a GTM container is loaded while a consent decision is available — normally the consent-gated container. A `noConsent` container loaded before the decision does not trigger it.
 
 - Type: boolean
 - Example: `true`
@@ -395,7 +398,8 @@ The object with the GTM containers to inject (GTM container ID as key, options a
 - Possible Options:
   - **noConsent**
     This GTM has to be fired without consent check.
-    In this case there will be fired an additional dataLayer Event called "aGTM_consent", containing the Consent Information.
+    This container is loaded at `aGTM.f.init()`, before any consent decision. aGTM fires **no** extra event for it. `aGTM_ready` (and, with `aPageview`, `aPageview`) reaches it before any decision. `aGTM_consent` is fired only with `sendConsentEvent: true`, and only when another (consent-gated) container is loaded after the decision. If all your containers are `noConsent`, it is never fired — unless a decision was already delivered as sGTM Client preset (`session`) when the container loads. To get the decision into a noConsent container, use `consent_events`/`aGTM_consent_update` or read `aGTM.d.consent`.
+    The consent state is not changed by it: events sent via `aGTM.f.fire()` still wait for consent unless they carry `_noConsent`.
     _Attention!_ The "aGTM_ready" event could be fired without consent information - keep care if you use other GTM container.
     - Type: boolean
     - Example: `true`
@@ -408,6 +412,7 @@ The object with the GTM containers to inject (GTM container ID as key, options a
     - Default: `''`
   - **gtmJS**
     Possibility to give the GTM JS direct as Javascript content, but Base64-encoded. In this case, no external JS script will be loaded.
+    Exception: when GTM Preview / Tag Assistant is detected (`?gtm_debug=` in the URL, a Tag Assistant referrer, or the session cookie `aGTMdebug` that aGTM then sets), `gtmJS` is not used and `gtm.js` is loaded from `gtmURL` (or Google), so the preview can attach.
     - Type: string
     - Example: The content of the JS file https://www.googletagmanager.com/gtm.js?id=GTM-XYZ123
     - Default: `''`
@@ -420,11 +425,10 @@ The object with the GTM containers to inject (GTM container ID as key, options a
     URL Parameter Name for the GTM ID
     - Type: string
     - Example: `'st'`
-    - Default: `'id'`
-  - *Other, optional (GTM-special) options*
-    - Type: string
-    - Example: `'debug_mode':true`
-    - Example with options: `{ 'GTM-XXXXXXXX': { env:'&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x', 'debug_mode':true } }`
+    - Default: `''` (= `id`)
+  - *Other keys*
+    Any other key is stored in `aGTM.c.gtm[id]` but ignored by aGTM (e.g. a `comment`). GTM's own debug mode is not switched by it; see [Debugging](#debugging).
+    - Example with options: `{ 'GTM-XXXXXXXX': { env:'&gtm_auth=ABC123xyz&gtm_preview=env-1&gtm_cookies_win=x', comment:'Client XYZ' } }`
   - *comment*
     - Type: string
     - Example: `'Client XYZ'`
@@ -494,8 +498,12 @@ signal of its own on that request; with this option set, aGTM appends `&uidc=1`
 - Example: `{ service: 'UserID' }`
 - Default: `null` (no parameter is sent)
 
-Only sent to an own `gtmURL` (self-hosted or server-side GTM), never to Google's
-`gtm.js`. A receiver must read a missing parameter as "not granted".
+Sent whenever the container has a `gtmURL` set — whatever address it names, **including
+Google's own `https://www.googletagmanager.com/gtm.js` written there explicitly**. Only
+without a `gtmURL` (aGTM's built-in Google default) is it left out. The sGTM Client's
+container table pre-fills *GTM Container URL* with Google's address, so with a user-ID
+cookie requirement Google receives this parameter unless you change or clear that column.
+A receiver must read a missing parameter as "not granted".
 
 **The value is a snapshot taken when `gtm.js` is requested.** It is not updated when the
 visitor changes the decision later on the same page, so a receiver must use it for that
@@ -519,11 +527,19 @@ Additional HTML attributes to add to the GTM `<script>` tag. Useful e.g. for CMP
 
 ### dlSet
 
-Object that maps event property names to GTM dataLayer variable names. When set, aGTM reads the specified variables from the GTM dataLayer and automatically appends them to every fired event.
+Object that maps event property names to GTM dataLayer variable names. When set, aGTM reads the specified variables from the GTM dataLayer and appends them to every event fired via `aGTM.f.fire()` **once the GTM container `gtmID` (by default the first key of `gtm`) has loaded** — events fired earlier, including the ones queued before consent, are not enriched. A variable that is `undefined` is not added.
 
 - Type: object (key: target property name, value: dataLayer variable name)
 - Example: `{ 'userId': 'user_id' }` — reads the GTM dataLayer variable `user_id` and adds it as `userId` to every event
 - Default: `{}`
+
+### gtmID
+
+The GTM container whose dataLayer model `dlSet` reads from (`google_tag_manager[gtmID]`). Only needed with several containers in `gtm`, if `dlSet` should read from another one than the first.
+
+- Type: string
+- Example: `'GTM-YYYYYYYY'`
+- Default: `''` (= the first key of `gtm`)
 
 ### consent_events
 
@@ -536,7 +552,7 @@ For more Information, read the chapter [Updating Consent Information](#updating-
 
 ### user_id
 
-Optional logged-in user CRM ID. Stored on `aGTM.d.session.uid` so integrators / GTM tags can read it. Not used internally by aGTM since v1.5 — session/uid resolution moved server-side into the sGTM Client.
+Optional logged-in user CRM ID. aGTM only keeps it in `aGTM.c.user_id` (read it from there in a GTM JavaScript Variable); the library itself does not use it, and it does **not** populate `aGTM.d.session.uid` — that value comes only from the sGTM Client's session preset.
 
 - Type: string
 - Example: `'u-12345'`
@@ -575,7 +591,7 @@ If `true`, the consent-store POST payload is obfuscated using `session_salt`.
 
 ### consent_poll_ms
 
-Interval (ms) for the periodic CMP state-change poll started after the first successful init. Set to `0` to disable polling. Only takes effect when `consent_store_url` is set. Catches CMPs that emit consent-update events via direct `window.dataLayer.push()` (CCM19, Cookiebot, Usercentrics, …) — bypassing `aGTM.f.fire()` and the `consent_events` matcher — so the diff/POST mechanism still triggers. Default `2000` is a reasonable balance between latency and CPU.
+Interval (ms) for the periodic CMP state-change poll started after the first successful init. Set to `0` to disable polling. Only takes effect when `consent_store_url` is set. Catches CMPs that emit consent-update events via direct `window.dataLayer.push()` (CCM19, Cookiebot, Usercentrics, …) — bypassing `aGTM.f.fire()` and the `consent_events` matcher — so the diff/POST mechanism still triggers. Default `2000` is a reasonable balance between latency and CPU. Not started with `useListener: true` — there, call `aGTM.f.run_cc('update')` from your CMP's change listener (or use `consent_events`).
 
 - Type: number (≥ 0)
 - Example: `1000`
@@ -583,7 +599,7 @@ Interval (ms) for the periodic CMP state-change poll started after the first suc
 
 ### session
 
-Pre-populated session object from the sGTM Client. Accepted when it is an object containing a `sid` OR a `consent` field. When the optional `consent` block is valid (`hasResponse: true`, `services` is a string), aGTM seeds `aGTM.d.consent` + `aGTM.d.consent_hash` from it and triggers a synchronous `call_cc()` at the end of `config()` so GTM injects on the first tick — no CMP wait. Standalone integrators usually leave this unset.
+Pre-populated session object from the sGTM Client. Accepted when it is an object with a `sid`, `consent`, `attribution` or `source` field. When the optional `consent` block is valid (`hasResponse: true`, `services` is a string), aGTM seeds `aGTM.d.consent` + `aGTM.d.consent_hash` from it and triggers a synchronous `call_cc()` at the end of `config()`, so GTM can inject on the first tick without waiting for the CMP — provided `aGTM.f.consent_check` is already defined (inline, as the sGTM Client serves it) and the preset meets your consent conditions. The Client's auto-denial preset is the exception: the CMP is asked first (see [Server-side auto-denial](#server-side-auto-denial-sgtm-client)). Standalone integrators usually leave this unset.
 
 - Type: object
 - Example: `{ sid: 's-123', uid: 'u-42', consent: { hasResponse: true, services: ',svc1,' } }`
@@ -602,6 +618,7 @@ Endpoint URL for direct HTTP POST transport to a server-side backend (e.g., a sG
 Enable obfuscation of POST payloads using Base64 + Caesar shift encoding. This is obfuscation, not
 encryption: it is trivially reversible and carries no key material, so do not list it as an encryption
 measure in a record of processing activities.
+Only takes effect with a salt ≥ 1 (`transport_salt`, else `session_salt`); with no salt the payload is sent unobfuscated.
 
 - Type: boolean
 - Example: `true`
@@ -690,11 +707,14 @@ be requested explicitly.
 | **iFrame mode** | Inside an iframe, aGTM grants consent itself and skips the CMP check — the decision is expected to have been made in the parent document, which runs its own check, and events are forwarded there via `postMessage`. Note that this **also injects whatever GTM container is configured for the iframe instance**; if the iframe should only forward events to the parent, configure no container for it. From v1.5 the receiving "aGTM iFrame Support" tag in the parent **must** have the iframe's hostname in its allow-list, and it strips aGTM's control flags out of the message — see that tag's README before relying on `_noConsent` from an iframe. | `iframeSupport` |
 
 One more, not an option but a misconfiguration worth knowing: if you enable **Custom CMP Check**
-in the sGTM Client and leave the pre-filled default code in place, that code reports
-`hasResponse: true` and takes the granted purposes/services/vendors from your *static
-configuration* instead of from a CMP (its own feedback says *“no valid check fct given,
-cfg used”*). No visitor is ever asked. Replace the default with a real check, or leave
-Custom CMP Check off.
+in the sGTM Client and leave the pre-filled default code in place, that code invents a
+decision for every visitor without asking anybody: it reports `hasResponse: true` with
+nothing granted (empty purposes/services/vendors; its feedback says *“no valid check fct
+given, cfg used”*). With consent conditions configured, consent-gated containers therefore
+stay unloaded (only with the table empty **and** *allow empty consent conditions* ticked do
+they load, for everyone). With the consent store on, this fabricated decision is also POSTed
+to the consent store and kept in the visitor's session record. Replace the default with a
+real check, or leave Custom CMP Check off.
 
 **How to check your own setup** — this is the only reliable test, and it takes half a
 minute: open the site, reject everything in the consent banner, then read
@@ -729,8 +749,8 @@ The function returns `true`, if the consent info has loaded successful, otherwis
 ### Updating Consent Information
 
 There are two options to update existing consent information (e.g. if the user accept the consent in the first step but declines it later on).
-The **first option** is to send an event with a special name to the dataLayer. You can configure the event name(s) with the config option "consent.consent_events". If you have more than one event name, you can configure more event names (comma-separated).
-If an event comes into the dataLayer with one of the configured event names, the consent will be re-checked and updated.
+The **first option** is to send an event with a special name. You can configure the event name(s) with the config option `consent_events`. If you have more than one event name, you can configure more event names (comma-separated).
+If such an event is sent **through `aGTM.f.fire()`**, the consent is re-checked and updated. A CMP that pushes straight into `window.dataLayer` is not seen by this — use the consent poll (`consent_poll_ms`, needs `consent_store_url`) or call `aGTM.f.run_cc('update')` from the CMP's own callback.
 The **second option** is to run the update function through an event listener. Add the following command to the Event Listener for updating the consent info:
 `aGTM.f.run_cc('update')`
 *Don't use this command for the initial check of the consent. Read therefore the point above.*
@@ -739,7 +759,7 @@ The **second option** is to run the update function through an event listener. A
 
 You can check, which purposes and vendors have consent by the following command (enter it in the browser console):
 `aGTM.d.consent`
-If it is empty (or undefined), the aGTM got no consent information (yet).
+If `aGTM.d.consent.hasResponse` is `false`, aGTM has no consent decision (yet).
 
 ### GTM and/or GTAG Purposes and Vendors
 
@@ -762,10 +782,11 @@ requirement you did configure. `cmp: 'none'` and the iframe mode are unaffected 
 ### consent_events
 
 Here you can specify one (or more) event name(s) (comma-separated), which are used for updating the consent information, e.g.: `consent_events:'cmpEvent,cmpUpdate'`
-If such an event was sent (through aGTM.f.fire), the internal consent check runs and updates the consent info (and sends the internal consent update event `aGTM_consent_update`).
-You can even add one or more parameters that have to match for recognizing the event as a consent update event.
-Therefore you just add the parameter(s) with it value in [] after the event name, e.g. `consent_events:'cmpEvent[userChoiceType:useraction]'`.
+If such an event was sent (through aGTM.f.fire), the internal consent check runs and updates the consent info. Only if the consent actually changed is the internal consent update event `aGTM_consent_update` sent.
+You can add **one** parameter condition per event name that has to match for recognizing the event as a consent update event.
+Therefore you just add the parameter with its value in [] after the event name, e.g. `consent_events:'cmpEvent[userChoiceType:useraction]'`.
 If a parameter just have to exists, but the value doesn't matter, you can leave out the value, e.g.: `consent_events:'cmpEvent[userChoiceType]'`.
+Only one condition per event name is supported; listing the same event twice keeps only the last condition.
 
 ### Consent Mode Settings in Google Tag Manager
 
@@ -778,7 +799,7 @@ The Tag is only fired, if alle configured services (in that special tag) have co
 ### Skip the Consent Check
 
 You can skip the consent check either for one (or several) GTM integrations or even for the whole aGTM Setup.
-The Consent will be set to true in this cases and GTM will be injected immediatly and independend of the Consent State.
+With `cmp: 'none'` the consent is set to granted and GTM is injected immediately. With `noConsent: true` only that container is loaded before the decision. The consent state is **not** changed: events sent via `aGTM.f.fire()` still wait for consent (unless they carry `_noConsent`), so the noConsent container sees only aGTM's own events (`aGTM_ready`, …) and `_noConsent` events until then.
 
 #### Skip Consent Check for the whole aGTM Setup
 
@@ -873,7 +894,7 @@ The URL is used as given: aGTM only appends `?id=<container ID>&l=<dataLayer nam
 
 In case you have the output of your Google Tag Manager container stored in a database or somewhere else, you can use this option.
 The Javascript code must be assigned to the "gtm"/"gtmJS" configuration option (as string and base64-encoded).
-The configuration option "gtmURL" will be ignored in this case.
+The configuration option "gtmURL" will be ignored in this case — except under GTM Preview / Tag Assistant, where `gtmJS` is skipped and `gtm.js` is loaded from "gtmURL" (or Google); see [Debugging](#debugging).
 
 ### Google Search Console verification via Tag Manager
 
@@ -945,8 +966,8 @@ When calling `aGTM.f.fire()`, these special properties control routing and dispa
 
 | Property | Type | Description |
 |---|---|---|
-| `_post` | boolean \| object | Send event via HTTP POST. `true` uses global defaults; object `{ url, enc, salt }` overrides per event. |
-| `_noConsent` | boolean | Bypass the consent gate — event is dispatched and POST is sent immediately regardless of consent state. **From an iFrame** this flag only survives if the "aGTM iFrame Support" tag in the top frame has "Allow `_noConsent` from iFrames" switched on (off by default); `_post`/`_post_sent`/`_noDLPush` are always stripped there. |
+| `_post` | boolean \| object | Send event via HTTP POST. `true` uses global defaults; object `{ url, enc, salt, consent }` overrides per event — `consent: true` adds the current `aGTM.d.consent` to the POST body. Obfuscation (`enc`) needs a salt ≥ 1, otherwise the body is sent unobfuscated. |
+| `_noConsent` | boolean | Bypass the consent gate — event is dispatched and POST is sent immediately regardless of consent state (in iFrame mode it still waits for the handshake with the parent). **From an iFrame** this flag only survives if the "aGTM iFrame Support" tag in the top frame has "Allow `_noConsent` from iFrames" switched on (off by default); `_post`/`_post_sent`/`_noDLPush` are always stripped there. |
 | `_noDLPush` | boolean | Skip the GTM dataLayer push (`sendnaus()` is not called). The event is still logged internally in `aGTM.d.dl` and `aGTM.l`, and POST transport still fires. Use with `_noConsent` for pre-consent events that must not trigger GTM tags. |
 
 ---
@@ -1002,14 +1023,18 @@ events carry `aGTMrepeated: true` — exclude that in the trigger of tags that m
 fire only once (conversions above all).
 
 **Events go missing.**
-Events fired before consent are parked in `aGTM.d.f` and replayed after GTM loads
-— but only if the "aGTM - DL Repeat" tag is set up. Without it they stay parked.
-Check `aGTM.d.f` in the console: if it holds your events, the replay is missing,
-not the push.
+Events fired before consent are parked in `aGTM.d.f`. aGTM does not replay them by
+itself: it hands them to GTM once, as `aGTM.hastyEvents` inside the `aGTM_ready` event.
+They appear in the dataLayer one by one only if the "aGTM - DL Repeat" tag is set up
+(or your own code reads `aGTM.hastyEvents`). Without it they stay parked.
+`aGTM.d.f` keeps them even after a replay, so it does not tell you whether the replay
+ran — check `aGTM.d.dlrepeatDone` and look for `aGTMrepeated: true` entries in
+`dataLayer`.
 
 **A `_post` event never reaches the endpoint.**
 POST is consent-gated like everything else unless the event carries `_noConsent`.
-Also check `transport_url` — an event with `_post: true` and no URL sends nothing.
+Also check `transport_url` — an event with `_post: true` and no URL sends no POST
+(the dataLayer push still happens).
 
 ---
 
@@ -1029,10 +1054,12 @@ Install: download `aGTM-Inspector.zip` from the repo root (or use the
 All settings, data and functions are stored in only one object: `aGTM`
 You can enter the name of the object (aGTM) into the browser console and you'll get all settings and all data for debugging.
 
-Also, the library logs some errors or success messages into an internal array (aGTM.l). But this array contains only IDs of the messages. To understand it, you need our mapping:
+**GTM Preview / Tag Assistant.** When aGTM detects a preview session (`?gtm_debug=` in the URL, a Tag Assistant referrer, or the session cookie `aGTMdebug` that aGTM then sets), `gtmJS` is not used and `gtm.js` is loaded from `gtmURL` (or Google), so the preview can attach.
+
+Also, the library logs some errors or success messages into an internal array (aGTM.l). Each entry holds a message ID, a timestamp and the related data (`{id, timestamp, obj}`), but no message text. To understand it, you need our mapping:
 There is an additional file for translating and printing these messages to the browser console.
 The file has the name "aGTM_debug.js" and is hopefully uploaded.
-To get the debug messages, follow these two steps:
+To get the debug messages, follow these three steps:
 
 1. Load the file by entering this line into the browser console:
    `var s=document.createElement('script'); s.src='https://www.YOUR-DOMAIN.COM/PATH/TO/aGTM_debug.js'; document.body.appendChild(s);`
@@ -1054,7 +1081,7 @@ It's not nice, but sometimes it's the only solution.
 In any case, the Google Tag Manager unfortunately only accepts Javascript up to ECMAscript 5, which means we are tied to old spellings.
 
 Q: *What happens if there are Events were pushed in the GTM dataLayer (or fired via aGTM.f.fire), before the GTM was injected?*
-A: There is a GTM Custom Template you can use to repeat these events.
+A: aGTM parks them and hands them to GTM once, as `aGTM.hastyEvents` inside the `aGTM_ready` event; it does not push them again by itself. The GTM Custom Template "aGTM - DL Repeat" repeats them in the dataLayer (see [EVENTS.md](EVENTS.md)).
 
 Q: *I want to understand how aGTM works, because I want to extend it or I want to use the internal functions for other purposes. Where can I find more information about that?*
 A: Therefore we have started a [Developer Documentation](README-for-Developers.md).
