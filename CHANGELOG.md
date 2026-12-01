@@ -3030,7 +3030,7 @@ Template audit findings on the three variable templates:
 - Build system migrated to Bun (`bunx terser`); no `npm install` required
 - `VERSION` file as single source of truth for version number; build propagates to all files
 - `sgtmClient/template.tpl` base64 payload and version auto-updated on each build
-- Test suite grown from 75 to 1870 tests across 88 files (`bun test`, counted at the release tag)
+- Test suite grown from 75 to 1625 tests across 88 files (`bun test` in a clean checkout of the release tag; two template guards also scan untracked `.tpl` files, so a working tree can count more)
 - Debug `console.log` removed from `urlListener`
 - String obfuscation for Google identifiers unified
 
