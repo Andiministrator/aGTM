@@ -1,5 +1,10 @@
 # aGTM Configurator – Changelog
 
+## [2.2.4] - 2026-12-01
+
+#### Security
+- **The list of saved configurations wrote `cmp.type` and the first container ID raw into the page.** An imported JSON with markup in those fields was stored and ran script on every later render (stored XSS; the share link does not save to the list). Both go through `escHtml` now. The guard test also rejects raw `${cmpType}`, `${gtmId}`, `${config.…}`, `${data?.…}` and `${item.value}` in any template, whitespace-tolerant.
+
 ## [2.2.3] - 2026-12-01
 
 #### Security

@@ -34,6 +34,24 @@ describe("configurator: foreign values are escaped before innerHTML", () => {
   });
 });
 
+describe("configurator: no known foreign value is interpolated raw", () => {
+  // Static guard, not a DOM test (a behaviour test with a DOM is card F-352): any of these
+  // names inside ${…} without escHtml(…) is a finding. Whitespace-tolerant.
+  const raw = [/\$\{\s*cmpType\s*\}/, /\$\{\s*gtmId\s*\}/, /\$\{\s*item\.value\s*\}/,
+    /\$\{\s*data\?\.(?!noConsent)[A-Za-z]+/, /\$\{\s*config\.(?!basis\.(modus|agtmVersion)\b)[A-Za-z]/];
+  // Lines that interpolate these values outside HTML: logger, a fetch URL, comment lines of the
+  // generated code (cmp.type is restricted to [A-Za-z0-9_-] by the schema) and a toast (escapes itself).
+  const allowed = /^\s*(Logger\.debug\(|const url = `https:\/\/www\.googletagmanager\.com\/gtm\.js|lines\.push\(`   (ERROR|TODO):|ToastManager\.warning\()/;
+  test.each(raw.map((r) => [String(r), r]))("no raw %s", (_, r) => {
+    const hits = html.split("\n").filter((l) => r.test(l) && !allowed.test(l));
+    expect(hits).toEqual([]);
+  });
+  test("schema restricts cmp.type and container id to plain identifiers", () => {
+    expect(html).toContain("!/^[A-Za-z0-9_-]*$/.test(config.cmp.type)");
+    expect(html).toContain("!/^[A-Za-z0-9_-]*$/.test(c.id)");
+  });
+});
+
 describe("configurator: one version everywhere", () => {
   test("cnfgv, header comment, title and footer agree", () => {
     const cnfgv = html.match(/const cnfgv = '([^']+)'/)[1];

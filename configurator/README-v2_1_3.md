@@ -1,4 +1,4 @@
-# aGTM Configurator v2.2.3
+# aGTM Configurator v2.2.4
 
 > Visual configurator for the [aGTM library](https://github.com/Andiministrator/aGTM) – Google Tag Manager loading after the consent decision.
 >
@@ -128,7 +128,7 @@ The entire application including the aGTM logo (Base64) lives in a single `.html
 // aGTM Configuration
 // Generated: 2026-04-08
 // Customer: [customer name]
-// Generator: aGTM Configurator v2.2.3
+// Generator: aGTM Configurator v2.2.4
 // ==================================================
 
 // ========== aGTM Library ==========

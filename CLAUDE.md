@@ -249,6 +249,7 @@ against the shipped build: `AGTM_SRC=./aGTM.min.js bun test`.
 
 - **`dev`** — active development branch. All changes go here first.
 - **`main`** — stable release branch. Only updated when a version is finished and tested.
+  **GitHub Pages builds from `main` (path `/`)**: the configurator, `aGTM.min.js` (the configurator's "stable version") and every README link are live the moment something lands on `main`. After any push to `main`, check `https://andiministrator.github.io/aGTM/configurator/` and `…/aGTM.min.js`; a `CNAME` file redirects the whole site (it broke the configurator on 2026-12-01 because the domain did not point to Pages). Doc/site fixes without a library change may follow a release on `main` without a new tag.
 - **Tags** — Git tags ARE the version numbers. Every release on `main` gets a tag matching the version (e.g. `v1.4.1`, `v1.5`). The tag is the authoritative reference for a release.
 
 **Release flow:** develop on `dev` → test → update version number in `aGTM.js` (`@version` header + `aGTM.d.version`) + changelog entry in `CHANGELOG.md` → run `./build.sh` → merge to `main` → `git tag v<version>`.
