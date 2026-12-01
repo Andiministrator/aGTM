@@ -710,8 +710,10 @@ Please contact me if you found problems or have improvements:
 
 > The Client no longer carries a version of its own: `./build.sh` writes the library
 > version into both the template `displayName` and the `aGTM Version` constant, and a
-> live container answers with it in the `x-agtm-version` header. The numbered entries
-> below up to *Version 1.3, 04.05.2026* are the historical Client-only numbering.
+> live container answers with it in the `x-agtm-version` header. The entries 1.4.3–1.4.7
+> below are Client releases of the 1.4.x line (branch `release/1.4.x`, tags
+> `sgtm-client-1.4.3` … `-1.4.6`; they embed library 1.4.2–1.4.4) — coming from one of them, read
+> them together with the 1.5 entry and the library's `CHANGELOG.md`.
 
 - Version 1.5, *in development*
   - aGTM Client Template updated to v1.5 (matches the v1.5 redesign of aGTM)
@@ -729,10 +731,71 @@ Please contact me if you found problems or have improvements:
     `x-geoip-*`, it must strip `X-Geo-*` sent by the visitor**, otherwise the visitor sets
     the geo part (F-281). The counterpart is
     `serverside_fingerprint` **v1.3** — publish both together, as above
-  - aGTM Client Template updated to v1.5
-  - New config group: **Session & User Data** — `user_id`, `session_url`, `session_salt`, `session_wait`, `session_timeout`, `session_gtm_on_deny`
+  - New config group: **Session & User Data** — `user_id`, `session_salt` (the pre-release
+    fields `session_url`, `session_wait`, `session_timeout`, `session_gtm_on_deny` were
+    removed again before the release: the Client delivers the session itself)
   - New config group: **POST Transport** — `transport_url`, `transport_enc`, `transport_salt`
   - Template icon size reduced
+
+- Version 1.4.7, *27.10.2026*
+  - **The opt-out holds** (embedded library **1.4.4**): `?aGTMoptout=1` stores the objection
+    for 13 months (Safari: 7 days), renewed on every visit, value = day of the objection,
+    written for the registrable domain; `?aGTMoptout=0` deletes it. Before: a session cookie
+  - The bot check still runs under an opt-out. *Debug* makes the library ignore the
+    opt-out — do not tick it on a live site
+
+- Version 1.4.6, *21.10.2026*
+  - **A skipped bot check is visible:** response header `x-agtm-botcheck` =
+    `skipped-not-permitted` or `skipped-no-answer` (the console log is debug-only, so live
+    this header is the only trace)
+  - **Fixed:** a bot-check body of `null` no longer stops the response
+  - Bot-check field help names the permission step; it is needed after every import
+
+- Version 1.4.5, *21.10.2026*
+  - **Fixed: a failed bot check left `/aGTM.js` without an answer.** Outage/timeout
+    or a bot-check URL outside the `send_http` permission: the Client only logged it and
+    never responded, so GTM loaded for nobody. It now serves the library without a verdict
+    (after up to 5 seconds when the service is down)
+  - **Bot check: the `send_http` permission holds one placeholder host**
+    (`https://tgapi.example.com/`). If you use the bot check, put your bot-check host there
+    in the template editor after import; otherwise the check is skipped and everyone is served.
+    The second listed host was never called by any code and is gone
+  - The embedded aGTM library is **1.4.3** and unchanged by this release
+
+- Version 1.4.4, *20.10.2026*
+  - Embedded aGTM library **1.4.3**: the consent gate is **fail-closed** — a configured
+    condition against an empty grant ("deny all" on CCM19, Cookiebot, Usercentrics) no
+    longer counts as satisfied, and with **no** condition at all GTM is not loaded
+    (opt-out `allowEmptyConsentConditions`)
+    > **Breaking on import:** a container without any consent condition stops loading GTM —
+    > configure one first.
+  - Known limitation of the 1.4.x line: a consent change on the same page does not reach
+    GTM (the *Consent Events* field has no effect there); fixed in 1.5
+
+- Version 1.4.3, *05.08.2026*
+  - **Fixed: the "Use env Parameter" switch read a column that does not exist.** The
+    container table defines it as `gtm_use`, the code read `gtm_env` — so the environment
+    parameters were never appended, whatever the switch was set to. Broken since the column
+    was introduced (2025-09-24), i.e. in every version that had it
+  - **Added: "URL Parameters"** — the repaired column is now a per-container choice
+    (`no` / `env from URL` / `all from URL`) that also accepts a **variable**, whose
+    resolved value is then the parameter string itself. See *GTM Container Setup*
+    > **Upgrade note — check the integration URLs, not just the table.** A row is only
+    > affected if your integration snippet carries `gtm_auth`/`gtm_preview`, because the
+    > column pulls them from the request. If it does — e.g. a copied preview URL that was
+    > harmless while the switch was dead — that environment is served to **all** visitors
+    > from the import on. A row still holding the old `yes` keeps its meaning and starts
+    > working.
+  - **Fixed: the client-IP 403 did not stop the response.** After sending 403 the Client
+    fell through and built the full library as a second response. `returnResponse()` made
+    that moot on the wire, so it never showed — but the work happened on every blocked
+    request
+  - Embedded CMP `consent_check` codes refreshed from the current adapters (10 of 23 had
+    drifted). The most consequential: **Borlabs v2 never returned `true`**, so on a
+    Borlabs-v2 site aGTM never saw a consent result and GTM never loaded at all
+  - `___TESTS___`: 20 scenarios replace the single one whose every mock and assertion was
+    commented out
+  - The embedded aGTM library is **1.4.2** and unchanged by this release
 
 - Version 1.1, *11.09.2025*
   - aGTM version update to v1.4.2

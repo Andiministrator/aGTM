@@ -51,7 +51,8 @@ writeFileSync(AGTM_JS_PATH, agtm, 'utf8');
 // ── Update package.json ────────────────────────────────────────────────────
 
 const pkg = JSON.parse(readFileSync(PACKAGE_JSON_PATH, 'utf8'));
-pkg.version = version;
+// npm requires full SemVer: "1.5" → "1.5.0", "1.6-pre" → "1.6.0-pre".
+pkg.version = version.replace(/^(\d+\.\d+)(?=$|-)/, '$1.0');
 writeFileSync(PACKAGE_JSON_PATH, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
 
 // ── Update devtools-extension/manifest.json (aGTM Inspector) ─────────────────

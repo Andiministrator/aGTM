@@ -4,14 +4,25 @@
 
 ### Upgrading from 1.4 — the short version
 
-**Removed config options** (gone, no migration shim): `session_url`, `session_wait`,
-`session_timeout`, `session_gtm_on_deny`, `session_consent_url`, `session_deny_service`.
-Removed functions: `aGTM.f.session_fetch`, `aGTM.f.session_apply_denial`, `aGTM.f.xfetch`.
-Removed data keys: `aGTM.d.session_ready`, `aGTM.d.consent_sent`.
+Coming from 1.4.1–1.4.4 (1.4.3/1.4.4 were shipped only inside sGTM Client 1.4.4–1.4.7):
+no function of a released 1.4 is removed. One config group is:
+
+**Removed config options:** `ckPurposes`, `ckServices`, `ckVendors` (library 1.4.2–1.4.4) and
+with them the `&ck=1|2` parameter on the `gtm.js` URL. Whatever read `ck` on the receiving side
+gets nothing from 1.5 on; the consent decision reaches sGTM through the consent store
+(`consent_store_url`) instead.
 
 **New config options:** `user_id`, `session_salt`, `consent_store_url`,
-`consent_store_enc`, `consent_poll_ms`, `session`, `allowEmptyConsentConditions`, `jsErrors`,
-`uidc`.
+`consent_store_enc`, `consent_poll_ms`, `consent_events` and `consent_event_attr` (1.4.x had
+the names but never took them from the config, so they had no effect), `session`,
+`allowEmptyConsentConditions` (already in 1.4.3), `jsErrors`, `uidc`, and the POST transport
+`transport_url`, `transport_enc`, `transport_salt`.
+
+**Only if you ran a pre-release 1.5 build:** these options existed there and are gone, with
+no migration shim: `session_url`, `session_wait`, `session_timeout`, `session_gtm_on_deny`,
+`session_consent_url`, `session_deny_service`; functions `aGTM.f.session_fetch`,
+`aGTM.f.session_apply_denial`, `aGTM.f.xfetch`; data keys `aGTM.d.session_ready`,
+`aGTM.d.consent_sent`.
 
 **Behaviour you should know about before upgrading:**
 - **The opt-out now holds** (`?aGTMoptout=1`): 13-month cookie for the whole domain (Safari:
@@ -3022,6 +3033,21 @@ Template audit findings on the three variable templates:
 - Test suite grown from 75 to 287 tests across 23 files (`bun test`) — final count to be confirmed at release-tag time
 - Debug `console.log` removed from `urlListener`
 - String obfuscation for Google identifiers unified
+
+## Version 1.4.4 — *27.10.2026*
+Maintenance line `release/1.4.x`; embedded in sGTM Client 1.4.7, no separate library tag.
+- **The opt-out holds:** `?aGTMoptout=1` stores the objection for 13 months, renewed on every
+  visit, value = day of the objection, written for the registrable domain; `?aGTMoptout=0`
+  deletes it. Before: a host-only session cookie. `aGTM.d` is no longer undefined after an opt-out
+
+## Version 1.4.3 — *20.10.2026*
+Maintenance line `release/1.4.x`; embedded in sGTM Client 1.4.4, no separate library tag.
+- **The consent gate is fail-closed:** `aGTM.f.chelp()` no longer counts a configured
+  condition against an empty grant as satisfied (CCM19, Cookiebot and Usercentrics report
+  "deny all" that way and loaded GTM after it)
+- **Breaking:** with `gtmPurposes`, `gtmServices` and `gtmVendors` all empty, GTM is not loaded;
+  new option `allowEmptyConsentConditions` (default `false`) to run without a gate on purpose.
+  `cmp: 'none'` and the iframe mode are unaffected
 
 ## Version 1.4.2 — *11.09.2025*
 - CMP cookie-storage check added for Service/Vendor/Purpose

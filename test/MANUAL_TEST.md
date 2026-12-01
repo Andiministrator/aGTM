@@ -166,8 +166,8 @@ Setup: `consent_store_url` set (auto via sGTM Client checkbox, or manual config)
 | 12.1 | Change `VERSION` to `1.6-pre`, run `./build.sh` | All version strings updated |
 | 12.2 | `aGTM.d.version` at runtime | `'1.6-pre'` |
 | 12.3 | `sgtmClient/template.tpl` displayName | `"aGTM v1.6-pre"` |
-| 12.4 | `package.json` version | `"1.6-pre"` |
-| 12.5 | Revert to `1.5`, rebuild | Back to `1.5` everywhere |
+| 12.4 | `package.json` version | `"1.6.0-pre"` (padded to SemVer) |
+| 12.5 | Revert to `1.5`, rebuild | Back to `1.5` everywhere (`package.json`: `1.5.0`) |
 
 ---
 
