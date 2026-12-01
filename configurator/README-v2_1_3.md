@@ -164,4 +164,5 @@ aGTM.f.init();
 
 ## 📄 Licence
 
-Proprietary – for internal use at InBiz Online Marketing GmbH & Co. KG and by authorised customers.
+Part of the aGTM repository and licensed like it under the [Apache License 2.0](../LICENSE).
+Originally developed by Marco Brenn (InBiz Online Marketing GmbH & Co. KG); extended by the aGTM project from 2.2.0 on.

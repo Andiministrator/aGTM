@@ -4,7 +4,7 @@
 
 The **aGTM DL Repeat Template** is designed to repeat events that were sent before Google Tag Manager (GTM) was fully loaded or before the `aGTMready` event was fired in the `dataLayer`. This template is especially useful for capturing events that occurred before the user's consent was given or before GTM was fully initialized.
 
-- **Version**: 1.5
+- **Version**: 1.5.1
 - **Last Updated**: 24.06.2026
 - **Author**: Andi Petzoldt <andi@petzoldt.net>
 

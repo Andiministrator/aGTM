@@ -263,17 +263,17 @@ Here you'll find some useful information about the configuration options of STAP
 
 Login to STAPE.io and find the Dashboard:
 
-![STAPE.io Dashboard](/data/_Projects/aGTM/ext/stapeio/assets/stapeio-dashboard.png)
+![STAPE.io Dashboard](assets/stapeio-dashboard.png)
 
 Click on the regarding sGTM Container and you come to the Detail page:
 
-![Stape.io Configure](/data/_Projects/aGTM/ext/stapeio/assets/stapeio-configure.png)
+![Stape.io Configure](assets/stapeio-configure.png)
 
 Click on the tab "Power-Ups" and from there to "Configure" the Custom Loader.
 
 Now you get the dialog with the GTM Settings:
 
-![STAPE.io GTM Settings](/data/_Projects/aGTM/ext/stapeio/assets/stapeio-settings.png)
+![STAPE.io GTM Settings](assets/stapeio-settings.png)
 
 Below we explain some of the Settings, that are important for aGTM.
 
