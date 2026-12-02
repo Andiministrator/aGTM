@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   aGTM Konfigurator
-  Version: 2.2.5
-  Datum: 2026-12-01
+  Version: 2.2.6
+  Datum: 2026-12-02
   Autor: Marco Brenn (InBiz Online Marketing GmbH & Co. KG)
   v2.2.0: aGTM-v1.5-Optionen ergänzt (aGTM-Projekt, Andi Petzoldt)
   v2.2.1: jsErrors (aGTM-Projekt)
@@ -10,18 +10,19 @@
   v2.2.3: Share-Link-/Import-Werte entschärft (XSS), Versionsangabe einheitlich (aGTM-Projekt)
   v2.2.4: Liste gespeicherter Konfigurationen entschärft (Stored-XSS per Import) (aGTM-Projekt)
   v2.2.5: Erklärtexte an das Verhalten von aGTM v1.5 angeglichen (aGTM-Projekt)
+  v2.2.6: fest dunkle Darstellung (helle Felder auf dunklem Grund), Export-Tab „Minified“ klickbar (aGTM-Projekt)
 
   Modulare Single-File Anwendung für aGTM Konfiguration.
 -->
-<html lang="de">
+<html lang="de" class="dark">
 <head>
   <script>
   const agtmv = '1.5';
-  const cnfgv = '2.2.5';
+  const cnfgv = '2.2.6';
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>aGTM Konfigurator v2.2.5</title>
+  <title>aGTM Konfigurator v2.2.6</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -193,6 +194,19 @@
     .CodeMirror-cursor { border-left-color: #E30613; }
     .dark .CodeMirror { border-color: #334155; }
 
+    /* ── Fest dunkel (2.2.6) ──
+       Die Seite hat nur ein dunkles Design; <html> trägt dauerhaft die Klasse "dark".
+       Einige Elemente aus der hellen Vorlage haben keine dark:-Variante
+       (bg-white, bg-slate-50, bg-slate-100) und wären weiß mit hellem Text.
+       ".dark .x" schlägt die einfache Tailwind-Klasse; eine echte dark:-Variante
+       (gleiche Spezifität, später geladen) gewinnt weiterhin. */
+    .dark .bg-white, .dark .bg-slate-50, .dark .bg-slate-100 { background-color: var(--bg-input); }
+    .dark input:not([type=checkbox]):not([type=radio]), .dark select, .dark textarea {
+      background-color: var(--bg-input); color: var(--text-body);
+    }
+    .dark select option { background-color: var(--bg-input); color: var(--text-body); }
+    .dark input::placeholder, .dark textarea::placeholder { color: var(--text-faint); }
+
     /* ── Input Focus Red ── */
     input:focus, select:focus, textarea:focus {
       border-color: #E30613 !important;
@@ -220,7 +234,7 @@
             <h1 class="text-lg font-bold" style="color:#f1f5f9; font-family:Inter,sans-serif;">
               aGTM <span style="color:#E30613;">Konfigurator</span>
             </h1>
-            <p class="text-xs" style="color:#64748b;">v2.2.5 · by InBiz</p>
+            <p class="text-xs" style="color:#64748b;">v2.2.6 · by InBiz</p>
           </div>
         </div>
 
@@ -231,21 +245,6 @@
           </span>
         </div>
 
-        <!-- Dark Mode Toggle -->
-        <button id="darkModeToggle"
-                type="button"
-                style="padding:8px; border-radius:8px; background:#334155; border:1px solid #475569; cursor:pointer; transition:all 0.3s ease;"
-                onmouseover="this.style.borderColor='#E30613'"
-                onmouseout="this.style.borderColor='#475569'">
-          <!-- Sun Icon -->
-          <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" style="color:#fbbf24;">
-            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
-          </svg>
-          <!-- Moon Icon -->
-          <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" style="color:#cbd5e1;">
-            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-          </svg>
-        </button>
 
       </div>
     </div>
@@ -5796,10 +5795,10 @@ aGTM.f.consent_check = function(action) {
 
             if (isActive) {
               tab.classList.add('border-primary-500', 'text-primary-600', 'dark:text-primary-400');
-              tab.classList.remove('border-transparent', 'text-slate-500', '');
+              tab.classList.remove('border-transparent', 'text-slate-500');
             } else {
               tab.classList.remove('border-primary-500', 'text-primary-600', 'dark:text-primary-400');
-              tab.classList.add('border-transparent', 'text-slate-500', '');
+              tab.classList.add('border-transparent', 'text-slate-500');
             }
           });
 
@@ -5959,10 +5958,10 @@ aGTM.f.consent_check = function(action) {
             const isActive = tab.dataset.format === format;
             if (isActive) {
               tab.classList.add('border-primary-500', 'text-primary-600', 'dark:text-primary-400');
-              tab.classList.remove('border-transparent', 'text-slate-500', '');
+              tab.classList.remove('border-transparent', 'text-slate-500');
             } else {
               tab.classList.remove('border-primary-500', 'text-primary-600', 'dark:text-primary-400');
-              tab.classList.add('border-transparent', 'text-slate-500', '');
+              tab.classList.add('border-transparent', 'text-slate-500');
             }
           });
 
@@ -7009,27 +7008,12 @@ aGTM.f.consent_check = function(action) {
         },
 
         /**
-         * Initialisiert Dark Mode
+         * Dark Mode: die Seite hat nur ein dunkles Design (seit 2.2.6 ohne Umschalter).
+         * <html> trägt "dark" schon im Markup; das hier hält es fest, auch wenn ein
+         * älterer Stand darkMode: false im localStorage gespeichert hat.
          */
         initDarkMode() {
-          // Load saved preference
-          const settings = StorageManager.getSettings();
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const isDark = settings.darkMode ?? prefersDark;
-
-          if (isDark) {
-            document.documentElement.classList.add('dark');
-          }
-
-          // Toggle button
-          const toggle = document.getElementById('darkModeToggle');
-          if (toggle) {
-            toggle.onclick = () => {
-              const nowDark = document.documentElement.classList.toggle('dark');
-              StorageManager.saveSettings({ darkMode: nowDark });
-              Logger.debug('App', `Dark Mode: ${nowDark}`);
-            };
-          }
+          document.documentElement.classList.add('dark');
         },
 
         /**

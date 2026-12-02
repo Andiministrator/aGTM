@@ -1,4 +1,4 @@
-# aGTM Configurator v2.2.5
+# aGTM Configurator v2.2.6
 
 > Visual configurator for the [aGTM library](https://github.com/Andiministrator/aGTM) – Google Tag Manager loading after the consent decision.
 >
@@ -69,7 +69,7 @@ The list mirrors the adapters in [`cmp/`](../cmp/): each entry loads `cmp/cc_<ke
 
 | Feature | Description |
 |---------|-------------|
-| Dark mode | SEA Suite dark theme by default, switchable manually |
+| Dark mode | SEA Suite dark theme, always on (no light view since 2.2.6) |
 | Responsive | Desktop, tablet, mobile |
 | Live preview | Consent logic in real time |
 | Syntax highlighting | CodeMirror editor for custom CMP code |
@@ -128,7 +128,7 @@ The entire application including the aGTM logo (Base64) lives in a single `.html
 ```javascript
 /*
   ==========================================================
-  aGTM v1.5 Configuration (Konfigurator v2.2.5)
+  aGTM v1.5 Configuration (Konfigurator v2.2.6)
   ----------------------------------------------------------
   Generated: 2026-12-01
   Customer:  [customer name]
