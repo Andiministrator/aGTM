@@ -1,5 +1,11 @@
 # aGTM Configurator – Changelog
 
+## [2.2.6] - 2026-12-02
+
+#### Fixed
+- **Dark design applied everywhere** – the page only has a dark design, but the `dark` class was set only when a stored setting asked for it (the default was off), so no `dark:` style ever applied: the CMP select, the CMP info box, text inputs and the "Zurück" button showed white with light text. `<html>` now carries `dark` permanently, the sun/moon toggle (which switched to an undesigned light view) is gone, and the few elements from the light template without a `dark:` variant get dark backgrounds via CSS.
+- **Export tab "Minified" clickable again** – switching the export tabs passed an empty class name to `classList.add/remove`, which throws; the tab never changed. Same in the Callbacks tabs.
+
 ## [2.2.5] - 2026-12-01
 
 #### Fixed (texts aligned with library v1.5 behaviour)
