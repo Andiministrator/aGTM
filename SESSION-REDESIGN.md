@@ -407,7 +407,7 @@ Server-side decryption is not implemented (would require a symmetric counterpart
 ### Code locations
 
 - `sgtmClient/src/aGTM-sGTM-Client-jsSourceCode.js`:
-  - `generateCookieUid()` — generates `C.1{lim}{tenant}{lim}{rand12}.{ms}` (since 1.5.1 always `C.1.{tenant}.{rand12}.{ms}`; literal `C.` prefix required by api4sgtm `/promote` validator, then `fipLimiter` for visual consistency with the F-side)
+  - `generateCookieUid()` — generates `C.1.{tenant}.{rand12}.{ms}` since 1.5.1 (up to 1.5: `C.1{lim}{tenant}{lim}{rand12}.{ms}`); literal `C.` prefix required by the api4sgtm `/promote` validator
   - `isFingerprintUid(uid)` — prefix detector for `F{lim}1{lim}`
   - `tryPromote(oldUid, newUid, consent, then)` — POSTs `/promote`, calls `then(newUid)` on 2xx, `then('')` on failure
   - Encrypted-mode guard: `/aGTMconsent` returns 501 when body shape is `{"q":"..."}`

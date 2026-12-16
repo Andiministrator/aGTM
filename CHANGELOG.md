@@ -9,17 +9,17 @@ Two changes to how the sGTM Client identifies a visitor; details in `sgtmClient/
 - **Fingerprint without Client Hints (F-378).** `sec-ch-ua`, `sec-ch-ua-mobile` and
   `sec-ch-ua-platform` are no longer hashed. GA4 hits that the Google tag sends from its
   service worker carry no Client Hints, so the same Chromium browser got two fingerprint IDs
-  within one visit and a visit without consent split into two sessions. **Update
-  `serverside_fingerprint` to v1.4 in the same publish** and publish shortly after 00:00 UTC;
+  within one visit and a visit without consent split into two sessions. **If your container also
+  runs a `serverside_fingerprint` variable, update it to v1.4 in the same publish** (not
+  published here; available from the maintainers on request) and publish shortly after 00:00 UTC;
   visitors without a cookie get a new fingerprint ID once. Both templates share the input
   vectors `test/sgtm/fixtures/fingerprint-vector.json`. Import both as `.tpl` into the
-  existing templates, and update the Client only once `serverside_fingerprint` v1.4 is
-  available.
+  existing templates. Without that variable there is nothing else to update.
 - **One spelling for the cookie ID (F-379).** New cookie IDs are always `C.1.{tenant}.{rand12}.{ms}`,
   independent of the *User ID Separator* (which now only shapes the fingerprint ID). The older
   spellings `C$1$…` (user_id v1.1 / aGTM ≤ 1.4) and `C.1$…` (1.5 with separator `$`) are read,
   used and re-written with dots. Before, a `C$1$…` cookie was never refreshed and ran out, so a
-  returning visitor lost the cookie ID. The session APIs map `$` to `.` on arrival, so their
+  returning visitor lost the cookie ID. Our session APIs (api4sgtm/api4sources) map `$` to `.` on arrival — your own must do the same — so their
   keys do not change. **Anything else that reads the cookie or `aGTM.d.session.uid`
   verbatim** (GA4 `user_id`, CAPI `external_id`, affiliate S2S, your own session API) sees
   each `$`-spelled ID change once to the dot form — map `$` to `.` there first or accept one

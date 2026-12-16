@@ -3398,6 +3398,9 @@ scenarios:
 # handler (uid resolution, encrypted-payload guard, cookie management, response
 # shape) and GET routing (bot 403, unknown container id, non-matching route).
 #
+# Also covered: the fingerprint input string on a /aGTM.js GET (sha256Sync
+# mocked, no response asserted; shared vector, F-378).
+#
 # Deliberately NOT covered here: the /aGTM.js config-building path
 # (buildAndSend) and the response headers it sets.
 #

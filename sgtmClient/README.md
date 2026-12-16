@@ -809,15 +809,16 @@ Please contact me if you found problems or have improvements:
     are skipped, the same Chromium browser got two fingerprint IDs within one visit (page
     request vs. service-worker hit), and a visit without consent split into two sessions.
     Major version, platform and mobile are in the (reduced) User-Agent anyway.
-    **Upgrade note:** update `serverside_fingerprint` to **v1.4 in the same publish** (never
+    **Upgrade note:** if the container also runs `serverside_fingerprint`, update it to **v1.4 in the same publish** (never
     one of the two alone) and publish shortly after 00:00 UTC — visitors without a cookie get
     a new fingerprint ID once, like at a day change. Import both as `.tpl` into the
     **existing** templates (⋮ > Import). A container import with *Merge* matches templates by
     name, so a template whose name changed (e.g. `aGTM v1.5` → `aGTM v1.5.1`) lands as a
     second template while the Client keeps pointing at the old one. Shared input-string vectors
     for both templates: `test/sgtm/fixtures/fingerprint-vector.json` (rules, three vectors; the
-    first is copied into this template's Tests tab). `serverside_fingerprint` v1.4 is released
-    by its own maintainers — update the Client only together with it. Known difference: with an
+    first is copied into this template's Tests tab). If your container does not run a
+    `serverside_fingerprint` variable, there is nothing else to update. The variable is not
+    published in this repository; v1.4 is available from the aGTM maintainers on request. Known difference: with an
     empty *Client IP Address* the Client falls back to the remote address and the variable uses
     no IP, so both must use the same non-empty IP variable.
   - **Changed: the cookie ID is always written with dots**, `C.1.{tenant}.{rand12}.{ms}`,
@@ -825,7 +826,7 @@ Please contact me if you found problems or have improvements:
     spellings are read and re-written in the dot form on the next cookie write: `C$1$…`
     (user_id v1.1 / aGTM ≤ 1.4) and `C.1$…` (1.5 with separator `$`). Before, a `C$1$…`
     cookie failed the cookie whitelist: it was used as the session ID but never refreshed, so
-    it ran out and the returning visitor fell back to the fingerprint. The session APIs map
+    it ran out and the returning visitor fell back to the fingerprint. Our session APIs (api4sgtm/api4sources) map
     every `$` to `.` on arrival, so old and new spelling name the same record.
     **Everything else that reads the cookie or `aGTM.d.session.uid` verbatim** (a GA4
     `user_id`, a CAPI `external_id`, affiliate server-to-server calls, your own session API or
