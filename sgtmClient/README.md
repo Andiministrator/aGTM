@@ -510,7 +510,7 @@ Controls when the user ID cookie is set. Default: `always`.
 
 > **A stored consent is only handed to a visitor whose uid is cookie-bound (since v1.5).**
 > Without a cookie the session is keyed on the server-side fingerprint, which is derived
-> from IP, user agent, client hints and ASN/geo and is therefore *not* per-visitor — two
+> from IP, user agent, language and ASN/geo and is therefore *not* per-visitor — two
 > people behind the same NAT on the same browser build derive the same key, and the second
 > one would receive the first one's consent and get GTM injected without ever having seen a
 > CMP. Such visitors get no preset when a decision is on file — the CMP decides; with
@@ -587,9 +587,9 @@ your own (F-241). An entry starting with `.` or `*` never matches and is logged 
 
 #### Fingerprint Allowed
 
-If checked, a fingerprint-based user ID `F{lim}1{lim}{tenant}{lim}{hash}.{date}` is generated when no cookie is available, used as the Session API key on first visits — and **only** there, never as a cookie value. Once the visitor consents, the Client gives them a stable cookie-based ID `C.1{lim}{tenant}{lim}{rand12}.{ms}` (via the api4sgtm `/promote` endpoint when a Session API is configured, minted locally otherwise) and writes that `C.*` to the cookie — so the persistent identifier is a true random cookie ID, not the daily-rolling fingerprint. `{lim}` is the configured *User ID Separator* (`fip_limiter`, default `$`); it must match the `serverside_fingerprint` variable, and changing it later starts new fingerprint ids. The literal `C.` two-character prefix on the C-side is mandated by api4sgtm. An `F.*` cookie left from an early v1.5 deploy is cleared; the visitor receives a `C.*` with the next consent POST that grants the requirement.
+If checked, a fingerprint-based user ID `F{lim}1{lim}{tenant}{lim}{hash}.{date}` is generated when no cookie is available, used as the Session API key on first visits — and **only** there, never as a cookie value. Once the visitor consents, the Client gives them a stable cookie-based ID `C.1.{tenant}.{rand12}.{ms}` (always with dots since 1.5.1; older spellings `C$1$…` and `C.1$…` are still read and re-written in this form) (via the api4sgtm `/promote` endpoint when a Session API is configured, minted locally otherwise) and writes that `C.*` to the cookie — so the persistent identifier is a true random cookie ID, not the daily-rolling fingerprint. `{lim}` is the configured *User ID Separator* (`fip_limiter`, default `$`); it must match the `serverside_fingerprint` variable, and changing it later starts new fingerprint ids. The literal `C.` two-character prefix on the C-side is mandated by api4sgtm. An `F.*` cookie left from an early v1.5 deploy is cleared; the visitor receives a `C.*` with the next consent POST that grants the requirement.
 
-**The IP in the fingerprint must come from a trusted source** (field *Client IP Address*). Left empty, the Client falls back to `getRemoteAddress()`, which reads `Forwarded` / `X-Forwarded-For` — headers a visitor can send themselves unless every proxy in front of the sGTM overwrites them. Whoever knows a visitor's IP and the other headers that enter the fingerprint (user agent, language, client hints, geo) can then derive that visitor's fingerprint ID and read the session data served for it: session ID, counters, GA4/Microsoft IDs, source, attribution and any other field of the Sources API answer. A stored consent is not served for a fingerprint ID, neither without a cookie (F-156) nor with that ID sent as `F.*` cookie (F-280). Take the IP from a header your own proxy sets and overwrites, e.g. with the variable template *request_header_data* v1.2 (setting *Automatic and safe*). That closes the header path only: the computed ID can still be sent as cookie, so treat the session data of cookieless visitors as readable by whoever can reproduce their request headers. With *debug* on, the Client logs when it uses the fallback; it does not say so in a response header (F-278).
+**The IP in the fingerprint must come from a trusted source** (field *Client IP Address*). Left empty, the Client falls back to `getRemoteAddress()`, which reads `Forwarded` / `X-Forwarded-For` — headers a visitor can send themselves unless every proxy in front of the sGTM overwrites them. Whoever knows a visitor's IP and the other headers that enter the fingerprint (user agent, language, geo) can then derive that visitor's fingerprint ID and read the session data served for it: session ID, counters, GA4/Microsoft IDs, source, attribution and any other field of the Sources API answer. A stored consent is not served for a fingerprint ID, neither without a cookie (F-156) nor with that ID sent as `F.*` cookie (F-280). Take the IP from a header your own proxy sets and overwrites, e.g. with the variable template *request_header_data* v1.2 (setting *Automatic and safe*). That closes the header path only: the computed ID can still be sent as cookie, so treat the session data of cookieless visitors as readable by whoever can reproduce their request headers. With *debug* on, the Client logs when it uses the fallback; it does not say so in a response header (F-278).
 
 #### Consent Service / Purpose / Vendor
 
@@ -802,6 +802,39 @@ Please contact me if you found problems or have improvements:
 > `sgtm-client-1.4.3` … `-1.4.7`; they embed library 1.4.2–1.4.4) — coming from one of them, read
 > them together with the 1.5 entry and the library's `CHANGELOG.md`.
 
+- Version 1.5.1, *16.12.2026*
+  - **Changed: Client Hints (`sec-ch-ua`, `sec-ch-ua-mobile`, `sec-ch-ua-platform`) are no
+    longer part of the fingerprint.** The Google tag sends part of its GA4 hits from a service
+    worker on the sGTM domain, and those requests carry no Client Hints. Because empty fields
+    are skipped, the same Chromium browser got two fingerprint IDs within one visit (page
+    request vs. service-worker hit), and a visit without consent split into two sessions.
+    Major version, platform and mobile are in the (reduced) User-Agent anyway.
+    **Upgrade note:** update `serverside_fingerprint` to **v1.4 in the same publish** (never
+    one of the two alone) and publish shortly after 00:00 UTC — visitors without a cookie get
+    a new fingerprint ID once, like at a day change. Import both as `.tpl` into the
+    **existing** templates (⋮ > Import). A container import with *Merge* matches templates by
+    name, so a template whose name changed (e.g. `aGTM v1.5` → `aGTM v1.5.1`) lands as a
+    second template while the Client keeps pointing at the old one. Shared input-string vectors
+    for both templates: `test/sgtm/fixtures/fingerprint-vector.json` (rules, three vectors; the
+    first is copied into this template's Tests tab). `serverside_fingerprint` v1.4 is released
+    by its own maintainers — update the Client only together with it. Known difference: with an
+    empty *Client IP Address* the Client falls back to the remote address and the variable uses
+    no IP, so both must use the same non-empty IP variable.
+  - **Changed: the cookie ID is always written with dots**, `C.1.{tenant}.{rand12}.{ms}`,
+    whatever *User ID Separator* says (that field now only shapes the fingerprint ID). Older
+    spellings are read and re-written in the dot form on the next cookie write: `C$1$…`
+    (user_id v1.1 / aGTM ≤ 1.4) and `C.1$…` (1.5 with separator `$`). Before, a `C$1$…`
+    cookie failed the cookie whitelist: it was used as the session ID but never refreshed, so
+    it ran out and the returning visitor fell back to the fingerprint. The session APIs map
+    every `$` to `.` on arrival, so old and new spelling name the same record.
+    **Everything else that reads the cookie or `aGTM.d.session.uid` verbatim** (a GA4
+    `user_id`, a CAPI `external_id`, affiliate server-to-server calls, your own session API or
+    webGTM code) sees each `$`-spelled ID change once to the dot form: map `$` to `.` there
+    first, or accept one ID change. A `user_id` variable must read the same way — use a
+    version that normalizes like the Client; one that only accepts `C.` falls back to the
+    fingerprint for `C$1$…` cookies. Known limit: cookie values in any other shape (another
+    separator than `$` or `.`, another prefix than `C`/`F`) are still used as the session key
+    but never refreshed.
 - Version 1.5, *01.12.2026*
   - aGTM Client Template updated to v1.5 (matches the v1.5 redesign of aGTM)
   - **Changed: the UTC day is part of the fingerprint hash** (CNIL criterion 2), not only the

@@ -28,7 +28,7 @@ const CONSENT_OK = { hasResponse: true, services: ',analytics,', purposes: '', v
 const F_COOKIE = 'F$1$t$sha_123.20260803';
 // generateRandom is stubbed to return its lower bound and getTimestampMillis is
 // fixed, so the generated C.* is deterministic.
-const C_EXPECTED = 'C.1$t$123456789012.1785230523000';
+const C_EXPECTED = 'C.1.t.123456789012.1785230523000';
 
 /** Every cookie value this run wrote (deletes excluded). */
 const written = (r) => cookiesWritten(r).map((c) => c.val);
@@ -69,7 +69,7 @@ describe('GET /aGTM.js never writes a fingerprint into the cookie', () => {
   });
 
   test('an existing C.* cookie is still refreshed — the guard must not break the normal path', () => {
-    const c = 'C.1$t$999999999999.1700000000000';
+    const c = 'C.1.t.999999999999.1700000000000';
     const r = runClient({
       data: { gtm: GTM, cookie_name: 'aGTMuid', cookie_mode: 'consent', ...SESSION },
       cookies: [c],
@@ -185,7 +185,7 @@ describe('cookie_mode=never sends no Set-Cookie header at all', () => {
   });
 
   test('a C.* cookie is left alone', () => {
-    expect(never(['C.1$t$999999999999.1700000000000']).cookies).toEqual([]);
+    expect(never(['C.1.t.999999999999.1700000000000']).cookies).toEqual([]);
   });
 });
 
@@ -227,7 +227,7 @@ describe('cookie lifetime', () => {
     // non-positive lifetime, so a mistyped field turned every write into a
     // deletion while the code read as if it were writing. The consent handler
     // always got this right; only the GET path did not.
-    const c = 'C.1$t$999999999999.1700000000000';
+    const c = 'C.1.t.999999999999.1700000000000';
     const r = runClient({
       data: { gtm: GTM, cookie_name: 'aGTMuid', cookie_mode: 'consent', cookie_lifetime: '-1', ...SESSION },
       cookies: [c],

@@ -18,8 +18,8 @@ import { runClient, cookiesWritten, cookiesDeleted } from './client-harness.js';
 const GTM = [{ gtm_id: 'GTM-TEST', gtm_consent: true }];
 const SESSION = { session_api_url: 'https://api.example/tp/session', tenant_id: 't' };
 const F_COOKIE = 'F$1$t$sha_123.20260803';
-const C_COOKIE = 'C.1$t$999999999999.1785230523000';
-const C_EXPECTED = 'C.1$t$123456789012.1785230523000';
+const C_COOKIE = 'C.1.t.999999999999.1785230523000';
+const C_EXPECTED = 'C.1.t.123456789012.1785230523000';
 // The real CCM19 answer after "Einstellungen → only technically necessary → Save".
 const ESSENTIAL_ONLY = ',Google Tag Manager,Shop-A,FAST Tracking,Cookie Consent Manager CCM19,Cloudflare,Brevo (ehemals Sendinblue),';
 const WITH_ANALYTICS = ESSENTIAL_ONLY + 'Google Analytics,';

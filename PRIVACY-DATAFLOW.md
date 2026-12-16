@@ -545,8 +545,8 @@ retention in your ROPA.
 
 | Identifier | Form | Derived from | Lives where | Lifetime |
 |---|---|---|---|---|
-| Fingerprint id | `F$1$<tenant>$<hash>.<YYYYMMDD>` | SHA-256 over IP, User-Agent, `Accept-Language`, `sec-ch-ua*`, GeoIP headers, scheme, sGTM host, the UTC day | server-side only | rolls daily (day in the hash and as suffix) |
-| Stable user id | `C.1$<tenant>$<random>.<ms>` | a random number, minted on a consent signal | the `_tpf` cookie | `cookie_lifetime` (default 365 d) **after the last page view** — renewed on every `/aGTM.js` (`always`) or whenever the recorded consent grants the requirement (`consent`) |
+| Fingerprint id | `F$1$<tenant>$<hash>.<YYYYMMDD>` | SHA-256 over IP, User-Agent, `Accept-Language`, GeoIP headers, scheme, sGTM host, the UTC day (Client Hints `sec-ch-ua*` up to 1.5, removed in 1.5.1) | server-side only | rolls daily (day in the hash and as suffix) |
+| Stable user id | `C.1.<tenant>.<random>.<ms>` (1.5 with separator `$`: `C.1$…`; ≤ 1.4: `C$1$…` — both still read and re-written with dots since 1.5.1) | a random number, minted on a consent signal | the `_tpf` cookie | `cookie_lifetime` (default 365 d) **after the last page view** — renewed on every `/aGTM.js` (`always`) or whenever the recorded consent grants the requirement (`consent`) |
 | Session id | from the Session API | server-side | `aGTM.d.session.sid` | per the API's session window |
 | GA4 session id | from the Session API | server-side | `aGTM.d.session.ga4sid` | per the API's session window |
 | GA4 user id `muidga4` | the Session API, from the user id (hash prefix + time part) | server-side | `aGTM.d.session.muidga4` | prefix follows the user id: up to `cookie_lifetime` (default 365 d) with a `C.*` id, daily with a fingerprint id; a new value per session |
