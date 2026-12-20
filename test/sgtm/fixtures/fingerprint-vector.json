@@ -1,0 +1,64 @@
+{
+  "_comment": "Shared test vectors for the fingerprint input string (F-378). The aGTM sGTM Client (getFingerprintString) and the serverside_fingerprint variable template (v1.4+) must build the SAME string from the same request; only then do page requests and GA4 hits get the same F-ID. GTM cannot read this file: the first vector is COPIED into the Client template's ___TESTS___ (scenario 'Fingerprint input string matches the shared vector'), and test/sgtm/fingerprint-client-hints.test.js fails if that copy drifts. serverside_fingerprint (v1.4, not public) carries vectors 1 and 3 as Tests-tab scenarios; compare them against this file when either side changes. Values are documentation placeholders (IP per RFC 5737, ASN per RFC 5398).",
+  "rules": [
+    "Fixed key order (insertion order, not sorted): fp-day, accept-language, client-ip, sgtm-host, user-agent, x-geoip-asn, x-geoip-country, x-geoip-country-code, x-geoip-org, x-scheme.",
+    "Each non-empty value is appended as key + ':' + value, with no separator between pairs. Empty or missing values are skipped (key and value).",
+    "fp-day = YYYYMMDD of the current UTC day.",
+    "client-ip = the configured client IP variable. sgtm-host = the configured sGTM host.",
+    "Geo: x-geoip-asn = X-Geo-ASN || x-geoip-asn; x-geoip-country = x-geoip-country (no X-Geo counterpart); x-geoip-country-code = X-Geo-Country || x-geoip-country-code; x-geoip-org = X-Geo-ASN-Org || x-geoip-org. The OLD key names are kept on purpose.",
+    "sec-ch-ua, sec-ch-ua-mobile and sec-ch-ua-platform are NOT part of the string (since Client 1.5.1 / serverside_fingerprint 1.4): a service-worker hit carries none of them.",
+    "F-ID = 'F' + limiter + '1' + limiter + tenant + limiter + toBase64(sha256Sync(string)) + '.' + fp-day, with the sandbox APIs sha256Sync and toBase64 exactly as both templates call them."
+  ],
+  "vectors": [
+    {
+      "name": "page request: all fields, Client Hints present (must be ignored), gateway X-Geo-*",
+      "now_ms": 1785230523000,
+      "day": "20260728",
+      "config": { "client_ip": "203.0.113.9", "sgtm_host": "tm.example.com" },
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "accept-language": "de-DE,de;q=0.9",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "x-geo-asn": "64500",
+        "x-geo-asn-org": "Example Net",
+        "x-geo-country": "DE",
+        "x-geoip-country": "Germany",
+        "x-scheme": "https"
+      },
+      "expected": "fp-day:20260728accept-language:de-DE,de;q=0.9client-ip:203.0.113.9sgtm-host:tm.example.comuser-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36x-geoip-asn:64500x-geoip-country:Germanyx-geoip-country-code:DEx-geoip-org:Example Netx-scheme:https"
+    },
+    {
+      "name": "service-worker hit: same request without Client Hints gives the same string",
+      "now_ms": 1785230523000,
+      "day": "20260728",
+      "config": { "client_ip": "203.0.113.9", "sgtm_host": "tm.example.com" },
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "accept-language": "de-DE,de;q=0.9",
+        "x-geo-asn": "64500",
+        "x-geo-asn-org": "Example Net",
+        "x-geo-country": "DE",
+        "x-geoip-country": "Germany",
+        "x-scheme": "https"
+      },
+      "expected": "fp-day:20260728accept-language:de-DE,de;q=0.9client-ip:203.0.113.9sgtm-host:tm.example.comuser-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36x-geoip-asn:64500x-geoip-country:Germanyx-geoip-country-code:DEx-geoip-org:Example Netx-scheme:https"
+    },
+    {
+      "name": "skipped fields and geo fallback: no Accept-Language, no x-scheme, only x-geoip-* (no gateway X-Geo-*)",
+      "now_ms": 1785230523000,
+      "day": "20260728",
+      "config": { "client_ip": "203.0.113.9", "sgtm_host": "tm.example.com" },
+      "headers": {
+        "user-agent": "UA",
+        "x-geoip-asn": "64496",
+        "x-geoip-country": "Germany",
+        "x-geoip-country-code": "DE",
+        "x-geoip-org": "Example Org"
+      },
+      "expected": "fp-day:20260728client-ip:203.0.113.9sgtm-host:tm.example.comuser-agent:UAx-geoip-asn:64496x-geoip-country:Germanyx-geoip-country-code:DEx-geoip-org:Example Org"
+    }
+  ],
+  "known_difference": "Empty client IP variable: the Client falls back to getRemoteAddress(), serverside_fingerprint v1.3 uses no IP at all, so the two never match. Configure the same non-empty client IP variable in both (Client README, Fingerprint Allowed). Whether v1.4 should align is open (F-380)."
+}

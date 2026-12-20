@@ -314,6 +314,8 @@ The fix uses the api4sgtm `/promote` endpoint (atomic Redis TxPipeline: session 
 
 ### UID format (api4sgtm contract)
 
+> **Since 1.5.1 (F-379):** the C-ID is always `C.1.{tenant}.{rand12}.{ms}`, independent of `fipLimiter`; the `{lim}` form below describes 1.5.
+
 The new `C.*` user ID is generated as **`C.1{lim}{tenant}{lim}{rand12}.{ms}`** where `{lim}` is the configured `CFG.fipLimiter` (default `$`). The literal `C.` prefix is mandated by api4sgtm's `/promote` endpoint, which strictly validates `new_user_id` starts with `"C."` (literal dot — see `internal/api/api4sgtm/team-spec.md` §"Promote / Migrate session"). After the version digit `1` the code switches to `fipLimiter` so the C-format mirrors the F-format (`F{lim}1{lim}…`) byte-for-byte after position 2 — visual consistency in cookies, logs, and analytics dumps. With the default `$` limiter the resulting cookie value is e.g. `C.1$cl_example$987654321012.1714900000000`, alongside `F$1$cl_example$<hash>.<date>`.
 
 ### Forward path — `/aGTMconsent` POST handler
@@ -325,7 +327,7 @@ When the browser POSTs a consent diff to `/aGTMconsent` and:
 - `services !== ',aGTMconsent,'` (the server-side auto-denial sentinel — a real CMP never emits this value), AND
 - `cookieMode !== 'never'` (otherwise `C.*` could not be persisted)
 
-…the Client generates `newUid = C.1{lim}{tenant}{lim}{rand12}.{ms}` (see "UID format" above for the rationale on the literal `C.` prefix vs the configurable `{lim}` rest), calls `POST {sessionApiUrl}/{tenant}/{F-uid}/promote` with `{new_user_id: newUid, consent: cpConsent}`, and on 2xx:
+…the Client generates `newUid = C.1{lim}{tenant}{lim}{rand12}.{ms}` (since 1.5.1: `C.1.{tenant}.{rand12}.{ms}`; see "UID format" above for the rationale on the literal `C.` prefix vs the configurable `{lim}` rest), calls `POST {sessionApiUrl}/{tenant}/{F-uid}/promote` with `{new_user_id: newUid, consent: cpConsent}`, and on 2xx:
 
 1. Writes `newUid` into the cookie (regardless of `cookieMode='consent'/'always'` — server-data has migrated, the browser must follow).
 2. Skips the legacy `POST {sessionApiUrl}/{tenant}/{uid}/consent` — `/promote` already wrote the consent atomically.
@@ -352,7 +354,7 @@ The promote paths above heal the *consent* path, but until F-153 the Client kept
 - `/aGTM.js` — `continueAfterSession` wrote `sessionData.uid` unguarded. With `cookieMode='always'` and `fingerprint_allowed` both being **defaults**, every first-time visitor of a freshly created tag received an `F.*` cookie. Once written it renewed itself: `cookieAllowed` was `!!existingCookie` in consent mode, so the cookie kept proving its own admissibility. (Since F-277, v1.5: under `consent` a cookie is set or refreshed only on a consent **on record** that grants the requirement, and the same requirement goes to the browser as `c.uidc` for the `gtm.js` request. Since F-280 an `F.*` cookie no longer counts as browser-bound at all: its value can be computed and forged, so it gets no stored consent and no lazy promote.)
 - `/aGTMconsent` — `writeCookieAndPersist` wrote `finalUid` in the `cookieMode='consent'` branch, which is still the fingerprint whenever no promote ran (no Session API, no explicit consent signal, auto-denial sentinel) or the promote failed.
 
-Why this is more than the format-convention violation named above: the fingerprint is derived from IP + UA + client hints + ASN/geo, so it is **not per-visitor**. Two people behind the same NAT running the same browser share it. Without a cookie that collision is transient (rolling `YYYYMMDD`); as a cookie it froze for `cookie_lifetime`, so the collision became permanent for that browser.
+Why this is more than the format-convention violation named above: the fingerprint is derived from IP + UA + client hints (until 1.5; removed in 1.5.1) + ASN/geo, so it is **not per-visitor**. Two people behind the same NAT running the same browser share it. Without a cookie that collision is transient (rolling `YYYYMMDD`); as a cookie it froze for `cookie_lifetime`, so the collision became permanent for that browser.
 
 Both write sites now use a **whitelist**: only a value starting with the literal `C.` may enter the cookie. A blacklist on the fingerprint shape would not do, because that shape is built from the configurable `fipLimiter` — changing that field would have made every previously written value unrecognisable and reinstated the bug by way of a settings edit. Consequences worth knowing:
 
@@ -405,7 +407,7 @@ Server-side decryption is not implemented (would require a symmetric counterpart
 ### Code locations
 
 - `sgtmClient/src/aGTM-sGTM-Client-jsSourceCode.js`:
-  - `generateCookieUid()` — generates `C.1{lim}{tenant}{lim}{rand12}.{ms}` (literal `C.` prefix required by api4sgtm `/promote` validator, then `fipLimiter` for visual consistency with the F-side)
+  - `generateCookieUid()` — generates `C.1.{tenant}.{rand12}.{ms}` since 1.5.1 (up to 1.5: `C.1{lim}{tenant}{lim}{rand12}.{ms}`); literal `C.` prefix required by the api4sgtm `/promote` validator
   - `isFingerprintUid(uid)` — prefix detector for `F{lim}1{lim}`
   - `tryPromote(oldUid, newUid, consent, then)` — POSTs `/promote`, calls `then(newUid)` on 2xx, `then('')` on failure
   - Encrypted-mode guard: `/aGTMconsent` returns 501 when body shape is `{"q":"..."}`
